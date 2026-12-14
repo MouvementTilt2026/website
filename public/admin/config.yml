@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
-backend: { name: github, repo: OWNER-TO-BE-SET/website, branch: main }
+backend: { name: github, repo: MouvementTilt2026/website, branch: main }
 media_folder: src/assets/uploads
 public_folder: /src/assets/uploads
 locale: fr
