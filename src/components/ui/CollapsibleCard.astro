@@ -1,0 +1,45 @@
+---
+import type { Card } from '../../domain/blocks/page-block';
+import IconBadge from './IconBadge.astro';
+import ToggleArrow from './ToggleArrow.astro';
+
+type Props = Card & { vertical?: boolean };
+
+const { title, text, icon, vertical = false } = Astro.props;
+---
+
+<div class="group/card card-dark flex flex-1 flex-col p-4 md:p-6" data-collapsible>
+  <div
+    class:list={[
+      'relative flex items-start gap-3 md:gap-[1.667vw] 2xl:gap-6',
+      vertical && 'md:flex-col',
+    ]}
+  >
+    <IconBadge icon={icon} />
+    <div class="flex-1">
+      <h3
+        class:list={[
+          'font-esRebond text-acide md:text-vw-20 text-[16px] 2xl:text-[20px]',
+          vertical ? 'md:mb-6' : 'md:mb-2',
+        ]}
+      >
+        {title}
+      </h3>
+      <p class="hidden md:block">{text}</p>
+    </div>
+    <span class="block transition-all duration-300 group-data-open/card:rotate-180 md:hidden">
+      <ToggleArrow />
+    </span>
+    <button
+      type="button"
+      class="absolute inset-0 md:hidden"
+      aria-expanded="false"
+      data-collapsible-toggle
+    >
+      <span class="sr-only">Détails : {title}</span>
+    </button>
+  </div>
+  <p class="mt-4 hidden group-data-open/card:block md:group-data-open/card:hidden">{text}</p>
+</div>
+
+<script src="./collapsible.client.ts"></script>

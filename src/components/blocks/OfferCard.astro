@@ -1,0 +1,30 @@
+---
+import type { Offer } from '../../domain/blocks/page-block';
+import Button from '../ui/Button.astro';
+import IconBadge from '../ui/IconBadge.astro';
+
+type Props = Offer;
+
+const { title, subtitle, text, illustration, button, tag } = Astro.props;
+---
+
+<article class="card-dark md:p-vw-24 flex flex-1 flex-col justify-between p-6 2xl:p-6">
+  <div class="md:gap-vw-24 flex flex-col gap-6 2xl:gap-6">
+    {illustration && (
+      <div class="flex items-start justify-between">
+        <IconBadge icon={illustration} />
+        {tag && <span class="text-fluid-md bg-paleGreen px-1 text-[#102529]">{tag}</span>}
+      </div>
+    )}
+    <div>
+      <h3 class:list={['text-fluid-lg font-esRebond font-bold', !illustration && 'text-fluo']}>
+        {title}
+      </h3>
+      {subtitle && <p class="text-fluid-md text-fluo italic">{subtitle}</p>}
+    </div>
+    <p class="text-fluid-sm whitespace-pre-line">{text}</p>
+  </div>
+  <div class="md:mt-vw-48 mt-12 flex text-center 2xl:mt-12">
+    {button && <Button {...button} class="md:w-full" />}
+  </div>
+</article>

@@ -5,16 +5,16 @@ import DesktopLine from '../../assets/decorations/footer-desktop.svg';
 import MobileLine from '../../assets/decorations/footer-mobile.svg';
 import type { FooterContent } from '../../domain/navigation/navigation';
 import Link from '../ui/Link.astro';
+import Markdown from '../ui/Markdown.astro';
 import Wrapper from '../ui/Wrapper.astro';
 import FooterLinks from './FooterLinks.astro';
 import SocialLinks from './SocialLinks.astro';
 
 interface Props {
   content: FooterContent;
-  legalHtml: string;
 }
 
-const { content, legalHtml } = Astro.props;
+const { content } = Astro.props;
 const [mainColumn, secondColumn] = content.columns;
 ---
 
@@ -44,7 +44,7 @@ const [mainColumn, secondColumn] = content.columns;
     <FooterLinks links={mainColumn?.links ?? []} />
     <div class="2xl:gap-vw-48 flex flex-1 flex-col gap-5 md:gap-12">
       <FooterLinks links={secondColumn?.links ?? []} />
-      <div set:html={legalHtml} />
+      <Markdown content={content.legal} />
     </div>
   </Wrapper>
 </footer>

@@ -1,0 +1,50 @@
+---
+import Lines from '../../assets/decorations/team-2.svg';
+import PersonIcon from '../../assets/icons/person.svg';
+import type { BlockOf } from '../../domain/blocks/page-block';
+import Picture from '../ui/Picture.astro';
+import Wrapper from '../ui/Wrapper.astro';
+
+type Props = BlockOf<'team'>;
+
+const { groups } = Astro.props;
+---
+
+<section class="bg-deepGreen md:py-vw-80 relative overflow-hidden py-12 2xl:py-20">
+  <div
+    class="absolute top-1/2 left-1/2 hidden w-full -translate-x-1/2 -translate-y-1/2 md:block"
+    aria-hidden="true"
+  >
+    <Lines class="h-auto w-full" />
+  </div>
+  <Wrapper class="md:gap-vw-80 relative z-10 flex flex-col gap-20 2xl:gap-20">
+    {groups.map((group) => (
+      <div>
+        <h2 class="text-heading md:mb-vw-48 mb-12 text-center 2xl:mb-12">{group.title}</h2>
+        <ul class="md:gap-vw-56 grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-5 2xl:gap-14">
+          {group.people.map((person) => (
+            <li class="card-dark md:gap-vw-32 md:p-vw-24 flex flex-col items-center justify-center gap-8 p-6 2xl:gap-8 2xl:p-6">
+              <div class="bg-paleGreen flex h-20 w-20 items-center justify-center overflow-hidden rounded-full">
+                {person.photo ? (
+                  <Picture
+                    image={person.photo}
+                    alt={`Photo de ${person.name}`}
+                    sizes="80px"
+                    class="h-full w-full object-cover"
+                  />
+                ) : (
+                  <PersonIcon aria-hidden="true" class="max-w-[40%]" />
+                )}
+              </div>
+              <div class="font-esRebond text-fluid-sm text-center">
+                <p class="text-acide">{person.name},</p>
+                {person.organization && <p class="text-acide">{person.organization},</p>}
+                <p>{person.role}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </Wrapper>
+</section>

@@ -1,0 +1,42 @@
+---
+import type { TimelineEntry } from '../../domain/blocks/page-block';
+import Picture from '../ui/Picture.astro';
+import TextButton from '../ui/TextButton.astro';
+
+type Props = TimelineEntry & { index: number; class?: string | undefined };
+
+const { year, title, image, imageAlt, index, class: className } = Astro.props;
+---
+
+<article
+  class:list={[
+    'group/entry card-dark md:gap-vw-24 md:p-vw-24 flex flex-1 cursor-pointer flex-col gap-6 p-6 2xl:gap-6 2xl:p-6',
+    className,
+  ]}
+  data-timeline-entry={index}
+>
+  <div class="relative h-[221px] md:h-[15.347vw] 2xl:h-[221px]">
+    {image && (
+      <Picture
+        image={image}
+        alt={imageAlt}
+        sizes="(max-width: 768px) 100vw, 30vw"
+        class="h-full w-full object-cover"
+      />
+    )}
+    <p class="md:top-vw-8 md:left-vw-8 text-fluid-md bg-deepGreen text-acide font-esRebond absolute top-2 left-2 rounded-[20px] px-2 py-[6px] 2xl:top-2 2xl:left-2">
+      {year}
+    </p>
+  </div>
+  <h3 class="text-fluid-md font-esRebond group-data-selected/entry:text-acide text-white transition-all duration-300">
+    {title}
+  </h3>
+  <div class="group-data-selected/entry:text-acide flex justify-end text-white transition-all duration-300">
+    <TextButton
+      label="découvrir"
+      direction="right"
+      aria-controls={`timeline-${index}`}
+      aria-pressed="false"
+    />
+  </div>
+</article>

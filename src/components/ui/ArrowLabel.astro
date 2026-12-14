@@ -1,0 +1,18 @@
+---
+import ArrowDown from '../../assets/icons/arrow-down.svg';
+
+interface Props {
+  label: string;
+  context: string;
+}
+
+const { label, context } = Astro.props;
+---
+
+<span class="flex items-center justify-center gap-2 text-nowrap">
+  {label}
+  <span class="sr-only"> : {context}</span>
+  <span class="block w-4 -rotate-90" aria-hidden="true">
+    <ArrowDown class="w-4" />
+  </span>
+</span>

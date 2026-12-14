@@ -1,0 +1,36 @@
+---
+import PlayIcon from '../../assets/icons/play.svg';
+import { youtubeEmbedUrl } from '../../domain/video/youtube';
+import Link from '../ui/Link.astro';
+
+interface Props {
+  url: string;
+  title: string;
+}
+
+const { url, title } = Astro.props;
+const embedUrl = youtubeEmbedUrl(url);
+---
+
+<div
+  class="relative aspect-video w-full bg-black md:w-[41.667vw] 2xl:w-[600px]"
+  data-video={embedUrl}
+  data-title={title}
+>
+  {embedUrl ? (
+    <button
+      type="button"
+      class="absolute inset-0 flex items-center justify-center bg-black/80"
+      data-video-play
+    >
+      <PlayIcon aria-hidden="true" />
+      <span class="sr-only">Lire la vidéo : {title}</span>
+    </button>
+  ) : (
+    <Link href={url} class="absolute inset-0 flex items-center justify-center underline">
+      Voir la vidéo : {title}
+    </Link>
+  )}
+</div>
+
+<script src="./video.client.ts"></script>

@@ -1,0 +1,32 @@
+---
+import type { BlockOf } from '../../domain/blocks/page-block';
+import Capsule from '../ui/Capsule.astro';
+import IconBadge from '../ui/IconBadge.astro';
+import Markdown from '../ui/Markdown.astro';
+import Wrapper from '../ui/Wrapper.astro';
+import HeroCover from './HeroCover.astro';
+
+type Props = BlockOf<'heroDiscover'>;
+
+const { title, cover, cards } = Astro.props;
+---
+
+<section class="bg-lightGreen relative overflow-hidden">
+  <HeroCover image={cover} />
+  <Wrapper class="md:pt-vw-80 md:pb-vw-80 relative z-10 pt-20 pb-10 2xl:pt-20 2xl:pb-20">
+    <div class="md:mb-vw-80 mb-10 flex 2xl:mb-20">
+      <Capsule as="h1">{title}</Capsule>
+    </div>
+    <div class="md:gap-vw-32 flex flex-col gap-8 md:flex-row 2xl:gap-8">
+      {cards.map((card) => (
+        <article class="card-light md:p-vw-24 p-6 md:w-3/12 2xl:p-6">
+          <IconBadge icon={card.icon} class="bg-[#102529] md:mb-vw-24 mb-6 2xl:mb-6" />
+          <h2 class="text-fluid-sm md:mb-vw-8 mb-2 2xl:mb-2">{card.title}</h2>
+          {card.text && (
+            <Markdown content={card.text} class="text-fluid-md [&_strong]:text-acide" />
+          )}
+        </article>
+      ))}
+    </div>
+  </Wrapper>
+</section>

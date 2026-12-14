@@ -1,0 +1,43 @@
+---
+import ArrowDown from '../../assets/icons/arrow-down.svg';
+import type { BlockOf } from '../../domain/blocks/page-block';
+import Picture from '../ui/Picture.astro';
+import Wrapper from '../ui/Wrapper.astro';
+
+type Props = BlockOf<'hero'>;
+
+const { title = '', subtitle, text, image, imageAlt } = Astro.props;
+---
+
+<section class="relative overflow-hidden">
+  <div class="absolute top-0 left-1/2 flex h-full w-[150%] -translate-x-1/2 -translate-y-[150px] items-center justify-center md:w-full">
+    {image && (
+      <Picture
+        image={image}
+        alt={imageAlt}
+        priority
+        sizes="115vw"
+        class="absolute top-1/2 left-1/2 h-auto w-[115%] max-w-none -translate-x-1/2 -translate-y-1/2"
+      />
+    )}
+  </div>
+  <Wrapper class="pt-[117px] md:pt-[8.819vw] 2xl:pt-[125px]">
+    <div class="flex flex-col items-start justify-between">
+      <div class="mb-0 flex flex-col items-start md:mb-[16.806vw] 2xl:mb-[232px]">
+        <p class="bg-deepGreen text-fluid-lg relative z-10 mb-4 md:mb-8">{subtitle}</p>
+        <h1 class="title-h1 md:bg-deepGreen text-fluo relative z-10 mb-4 whitespace-pre-line md:mb-0">
+          {title}
+        </h1>
+      </div>
+      <div class="relative z-10">
+        <p class="text-fluid-md mb-4 md:mb-8 md:w-8/12">{text}</p>
+        <div class="text-acide mb-5 w-[20px] md:w-[2.778vw] 2xl:w-10">
+          <a href="#section2" class="block">
+            <ArrowDown aria-hidden="true" class="h-auto w-full" />
+            <span class="sr-only">Aller à la suite</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </Wrapper>
+</section>

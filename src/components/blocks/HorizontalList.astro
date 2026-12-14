@@ -1,0 +1,36 @@
+---
+import MobileLine from '../../assets/decorations/horizontal-2.svg';
+import WideLine from '../../assets/decorations/horizontal-1.svg';
+import type { BlockOf } from '../../domain/blocks/page-block';
+import Capsule from '../ui/Capsule.astro';
+import CollapsibleCard from '../ui/CollapsibleCard.astro';
+import Drawn from '../ui/Drawn.astro';
+import Section from '../ui/Section.astro';
+import Wrapper from '../ui/Wrapper.astro';
+
+type Props = BlockOf<'horizontalList'>;
+
+const { title, subtitle, cards } = Astro.props;
+---
+
+<Section light>
+  <Drawn class="absolute bottom-0 left-1/2 hidden w-[102%] -translate-x-1/2 translate-y-[10%] justify-center md:flex">
+    <WideLine class="h-auto w-full" />
+  </Drawn>
+  <div class="absolute bottom-0 left-0 h-full w-full md:hidden" aria-hidden="true">
+    <MobileLine class="absolute right-[-10%] bottom-[-10%] h-auto w-[180%]" />
+  </div>
+  <Wrapper class="relative z-20">
+    <div class="flex justify-center text-center">
+      <div class="mb-10 flex flex-col items-center gap-6 md:mb-[3.889vw] md:w-6/12 md:gap-[1.667vw] 2xl:mb-14 2xl:gap-6">
+        {subtitle && <Capsule>{subtitle}</Capsule>}
+        <h2 class="title-section">{title}</h2>
+      </div>
+    </div>
+    <div class="flex flex-col justify-between gap-4 md:flex-row md:gap-[3.889vw] 2xl:gap-14">
+      {cards.map((card) => (
+        <CollapsibleCard {...card} vertical />
+      ))}
+    </div>
+  </Wrapper>
+</Section>

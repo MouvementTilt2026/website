@@ -1,0 +1,21 @@
+---
+import TextButton from './TextButton.astro';
+
+interface Props {
+  class: string;
+  buttonClass?: string;
+}
+
+const { class: className, buttonClass } = Astro.props;
+---
+
+<div class="group/list" data-show-more>
+  <div class={className}>
+    <slot />
+  </div>
+  <div class:list={['mt-8 hidden justify-center group-data-collapsed/list:flex', buttonClass]}>
+    <TextButton label="Tout voir" data-show-more-button />
+  </div>
+</div>
+
+<script src="./show-more.client.ts"></script>

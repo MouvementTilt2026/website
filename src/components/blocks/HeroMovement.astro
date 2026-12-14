@@ -1,0 +1,28 @@
+---
+import type { BlockOf } from '../../domain/blocks/page-block';
+import Accordion from '../ui/Accordion.astro';
+import Capsule from '../ui/Capsule.astro';
+import Wrapper from '../ui/Wrapper.astro';
+import HeroCover from './HeroCover.astro';
+
+type Props = BlockOf<'heroMovement'>;
+
+const { title, subtitle, text, listTitle, cover, cards } = Astro.props;
+---
+
+<section class="relative overflow-hidden">
+  <HeroCover image={cover} />
+  <Wrapper class="md:pt-vw-80 md:pb-vw-80 relative z-10 pt-20 pb-10 2xl:pt-20 2xl:pb-20">
+    <div class="flex flex-col items-start md:w-6/12">
+      <Capsule class="mb-10 text-center md:mb-[2.222vw] md:text-left 2xl:mb-8">{subtitle}</Capsule>
+      <h1 class="title-section md:mb-vw-40 mb-8 text-center md:text-left 2xl:mb-10">{title}</h1>
+      <p class="title-section text-paleGreen md:mb-vw-80 mb-20 2xl:mb-20">{text}</p>
+    </div>
+    <p class="md:mb-vw-24 md:text-vw-16 mb-6 text-[16px] 2xl:mb-6 2xl:text-[16px]">{listTitle}</p>
+    <div class="md:mb-vw-16 flex flex-col gap-4 2xl:mb-4">
+      {cards.map((card) => (
+        <Accordion {...card} />
+      ))}
+    </div>
+  </Wrapper>
+</section>

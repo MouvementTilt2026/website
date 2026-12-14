@@ -1,0 +1,35 @@
+---
+import type { BlockOf } from '../../domain/blocks/page-block';
+import Button from '../ui/Button.astro';
+import Picture from '../ui/Picture.astro';
+import Section from '../ui/Section.astro';
+import Wrapper from '../ui/Wrapper.astro';
+
+type Props = BlockOf<'manifesto'>;
+
+const { title, text, button, image, imageAlt } = Astro.props;
+---
+
+<Section>
+  <Wrapper class="relative z-10 flex flex-col justify-between md:flex-row">
+    <div class="text-center md:w-6/12 md:text-left">
+      <h2 class="title-section text-acide mb-12 md:mb-[3.333vw] 2xl:mb-12">{title}</h2>
+      <p class="text-fluid-lg mb-12 md:mb-[5.556vw] 2xl:mb-20">{text}</p>
+      <div class="md:mb-vw-16 mb-4 2xl:mb-4">
+        <Button {...button} style="fullAcide" />
+      </div>
+    </div>
+    <div class="relative w-full md:w-5/12">
+      <div class="relative h-[300px] w-full md:absolute md:top-1/2 md:left-0 md:h-[41.667vw] md:w-[50.347vw] md:-translate-y-1/2 2xl:h-[600px] 2xl:w-[720px]">
+        {image && (
+          <Picture
+            image={image}
+            alt={imageAlt}
+            sizes="(max-width: 768px) 100vw, 50vw"
+            class="mask-manifesto h-full w-full object-cover"
+          />
+        )}
+      </div>
+    </div>
+  </Wrapper>
+</Section>

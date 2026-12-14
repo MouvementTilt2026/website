@@ -1,0 +1,56 @@
+---
+import PathLine from '../../assets/decorations/video-path-1.svg';
+import PathLineMobile from '../../assets/decorations/video-path-mobile.svg';
+import WideLines from '../../assets/decorations/video-1.svg';
+import MobileLines from '../../assets/decorations/video-2.svg';
+import type { BlockOf } from '../../domain/blocks/page-block';
+import Drawn from '../ui/Drawn.astro';
+import Markdown from '../ui/Markdown.astro';
+import Section from '../ui/Section.astro';
+import Wrapper from '../ui/Wrapper.astro';
+import VideoPlayer from './VideoPlayer.astro';
+
+type Props = BlockOf<'video'>;
+
+const { title, text, url, decoration } = Astro.props;
+---
+
+<Section light>
+  {decoration === 'path' ? (
+    <>
+      <div
+        class="absolute top-0 left-1/2 flex w-[105%] -translate-x-1/2 items-center justify-center"
+        aria-hidden="true"
+      >
+        <PathLine class="hidden h-auto w-full md:block" />
+      </div>
+      <div
+        class="absolute bottom-0 left-1/2 w-[110%] -translate-x-1/2 translate-y-1/2 md:hidden"
+        aria-hidden="true"
+      >
+        <PathLineMobile class="h-auto w-full" />
+      </div>
+    </>
+  ) : (
+    <>
+      <Drawn class="absolute bottom-0 left-0 hidden w-full justify-center md:flex">
+        <WideLines class="h-auto w-full" />
+      </Drawn>
+      <Drawn class="absolute bottom-[-28%] left-1/2 block w-[150vw] -translate-x-[60%] sm:w-[100vw] md:hidden">
+        <MobileLines class="h-auto w-full" />
+      </Drawn>
+    </>
+  )}
+  <Wrapper class="relative z-10">
+    <h2 class="title-section text-acide mb-8 text-center">{title}</h2>
+    {text && (
+      <Markdown
+        content={text}
+        class="md:gap-vw-16 text-fluid-md [&_em]:text-fluo mx-auto flex flex-col gap-4 text-center md:w-7/12 2xl:gap-4 [&_em]:italic"
+      />
+    )}
+    <div class="mt-14 flex justify-center">
+      <VideoPlayer url={url} title={title} />
+    </div>
+  </Wrapper>
+</Section>

@@ -1,0 +1,16 @@
+---
+import type { ButtonLink } from '../../domain/navigation/button';
+import Button from './Button.astro';
+
+interface Props {
+  buttons: ButtonLink[];
+}
+
+const { buttons } = Astro.props;
+---
+
+<div class="mx-auto flex flex-col gap-4 md:gap-[1.667vw] 2xl:gap-6">
+  {buttons.map((button) => (
+    <Button {...button} style="fullAcide" />
+  ))}
+</div>

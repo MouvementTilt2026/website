@@ -1,0 +1,25 @@
+---
+import Decoration from '../../assets/decorations/accordion.svg';
+import type { BlockOf } from '../../domain/blocks/page-block';
+import Accordion from '../ui/Accordion.astro';
+import Section from '../ui/Section.astro';
+import Wrapper from '../ui/Wrapper.astro';
+
+type Props = BlockOf<'accordion'>;
+
+const { title, cards } = Astro.props;
+---
+
+<Section>
+  <div class="absolute top-1/2 left-0 w-full -translate-y-1/2" aria-hidden="true">
+    <Decoration class="h-auto w-full" />
+  </div>
+  <Wrapper class="relative z-50">
+    <h2 class="title-section text-acide mb-12 text-center md:mb-[3.889vw] 2xl:mb-14">{title}</h2>
+    <div class="md:gap-vw-16 flex flex-col gap-4 2xl:gap-4">
+      {cards.map((card) => (
+        <Accordion {...card} titleClass="text-white" />
+      ))}
+    </div>
+  </Wrapper>
+</Section>

@@ -1,0 +1,27 @@
+---
+import MobileLines from '../../assets/decorations/buttons-2.svg';
+import WideLines from '../../assets/decorations/buttons-1.svg';
+import type { CallToActionContent } from '../../domain/blocks/call-to-action';
+import ButtonStack from '../ui/ButtonStack.astro';
+import Drawn from '../ui/Drawn.astro';
+import Wrapper from '../ui/Wrapper.astro';
+
+type Props = Pick<CallToActionContent, 'title' | 'buttons'>;
+
+const { title, buttons } = Astro.props;
+---
+
+<section class="md:py-vw-80 relative overflow-hidden pt-12 pb-20 2xl:py-20">
+  <Drawn class="absolute bottom-0 left-1/2 hidden w-full -translate-x-1/2 translate-y-[15%] justify-center md:flex">
+    <WideLines class="h-auto w-full" />
+  </Drawn>
+  <Drawn class="absolute -bottom-[63px] left-0 w-full md:hidden">
+    <MobileLines class="h-auto w-full" />
+  </Drawn>
+  <Wrapper class="relative z-50">
+    <div class="mx-auto flex flex-col text-center md:w-6/12">
+      <h2 class="title-section mb-10 md:mb-[5.556vw] 2xl:mb-20">{title}</h2>
+      <ButtonStack buttons={buttons} />
+    </div>
+  </Wrapper>
+</section>

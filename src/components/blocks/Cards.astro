@@ -1,0 +1,55 @@
+---
+import WideLine from '../../assets/decorations/cards-1.svg';
+import MobileLine from '../../assets/decorations/cards-2.svg';
+import type { BlockOf } from '../../domain/blocks/page-block';
+import Drawn from '../ui/Drawn.astro';
+import Picture from '../ui/Picture.astro';
+import Section from '../ui/Section.astro';
+import Wrapper from '../ui/Wrapper.astro';
+
+type Props = BlockOf<'cards'>;
+
+const { title, subtitle, dark, showDecoration, cards } = Astro.props;
+---
+
+<Section light={!dark}>
+  {showDecoration && (
+    <>
+      <Drawn class="absolute bottom-0 left-1/2 hidden w-[102%] -translate-x-1/2 translate-y-[40%] md:block">
+        <WideLine class="h-auto w-full" />
+      </Drawn>
+      <Drawn class="absolute top-[40px] left-1/2 h-full w-[200vw] -translate-x-[70%] md:hidden">
+        <MobileLine class="h-auto w-full" />
+      </Drawn>
+    </>
+  )}
+  <Wrapper class="relative z-10">
+    <div class="mb-10 text-center md:mb-[5.556vw] 2xl:mb-20">
+      <h2 class="title-section text-acide">{title}</h2>
+      {subtitle && <p class="text-fluid-md mt-6">{subtitle}</p>}
+    </div>
+    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4 md:gap-[3.889vw] 2xl:gap-14">
+      {cards.map((card) => (
+        <article class="card-dark w-full">
+          <div class="h-[170px] md:h-[11.806vw] 2xl:h-[170px]">
+            {card.image && (
+              <Picture
+                image={card.image}
+                alt={card.imageAlt}
+                sizes="(max-width: 768px) 100vw, 25vw"
+                class="h-full w-full object-cover"
+              />
+            )}
+          </div>
+          <div class="p-4 md:p-[1.667vw] 2xl:p-4">
+            {card.title && <h3 class="text-fluid-lg font-esRebond mb-[0.556vw]">{card.title}</h3>}
+            {card.subtitle && (
+              <p class="text-acide text-fluid-sm mb-[1.667vw] italic 2xl:mb-6">{card.subtitle}</p>
+            )}
+            <p class={card.title ? 'text-fluid-sm' : 'text-fluid-md'}>{card.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </Wrapper>
+</Section>

@@ -1,0 +1,46 @@
+---
+import MobileLine from '../../assets/decorations/columns-2.svg';
+import WideLine from '../../assets/decorations/columns-1.svg';
+import type { BlockOf } from '../../domain/blocks/page-block';
+import IconBadge from '../ui/IconBadge.astro';
+import Section from '../ui/Section.astro';
+import ShowMore from '../ui/ShowMore.astro';
+import Wrapper from '../ui/Wrapper.astro';
+
+type Props = BlockOf<'columnList'>;
+
+const { title, cards } = Astro.props;
+---
+
+<Section light>
+  <div
+    class="absolute top-1/2 left-1/2 hidden w-full -translate-x-1/2 -translate-y-1/2 justify-center md:flex"
+    aria-hidden="true"
+  >
+    <div class="w-full max-w-[1600px]">
+      <WideLine class="h-auto w-full" />
+    </div>
+  </div>
+  <div class="absolute top-[80px] left-1/2 w-[190%] -translate-x-1/2 md:hidden" aria-hidden="true">
+    <MobileLine class="h-auto w-full" />
+  </div>
+  <Wrapper class="relative z-20">
+    <h2 class="title-section mb-10 text-center md:mb-[3.889vw] 2xl:mb-14">{title}</h2>
+    <ShowMore
+      class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-x-[3.889vw] md:gap-y-[1.667vw] 2xl:gap-x-14 2xl:gap-y-6"
+      buttonClass="md:hidden!"
+    >
+      {cards.map((card, index) => (
+        <article
+          class:list={[
+            'card-dark md:p-vw-16 flex flex-col gap-4 p-4 md:flex-row md:gap-[1.667vw] 2xl:gap-6 2xl:p-4',
+            index > 1 && 'max-md:group-data-collapsed/list:hidden',
+          ]}
+        >
+          <IconBadge icon={card.icon} />
+          <p>{card.text}</p>
+        </article>
+      ))}
+    </ShowMore>
+  </Wrapper>
+</Section>

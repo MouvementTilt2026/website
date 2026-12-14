@@ -1,0 +1,41 @@
+---
+import MobileLine from '../../assets/decorations/vertical-2.svg';
+import WideLine from '../../assets/decorations/vertical-1.svg';
+import type { BlockOf } from '../../domain/blocks/page-block';
+import CollapsibleCard from '../ui/CollapsibleCard.astro';
+import Drawn from '../ui/Drawn.astro';
+import Picture from '../ui/Picture.astro';
+import Section from '../ui/Section.astro';
+import Wrapper from '../ui/Wrapper.astro';
+
+type Props = BlockOf<'verticalList'>;
+
+const { title, cards, image, imageAlt } = Astro.props;
+---
+
+<Section>
+  <Drawn class="absolute top-[60px] right-0 z-10 flex w-full translate-x-[39%] justify-center md:top-1/2 md:left-1/2 md:w-[103%] md:-translate-x-1/2 md:-translate-y-1/2">
+    <WideLine class="hidden h-auto w-full md:block" />
+    <MobileLine class="h-auto w-full md:hidden" />
+  </Drawn>
+  <Wrapper>
+    <h2 class="title-section mb-14 md:mb-[3.889vw] 2xl:mb-14">{title}</h2>
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between md:gap-[3.889vw] 2xl:gap-14">
+      <div class="relative z-20 flex flex-col gap-4 md:w-1/2 md:gap-[1.667vw] 2xl:gap-6">
+        {cards.map((card) => (
+          <CollapsibleCard {...card} />
+        ))}
+      </div>
+      <div class="bg-paleGreen relative z-40 mt-10 h-[266px] w-full md:z-0 md:mt-0 md:h-[18.472vw] md:w-[27.778vw] 2xl:h-[374px] 2xl:w-[404px]">
+        {image && (
+          <Picture
+            image={image}
+            alt={imageAlt}
+            sizes="(max-width: 768px) 100vw, 28vw"
+            class="h-full w-full object-cover"
+          />
+        )}
+      </div>
+    </div>
+  </Wrapper>
+</Section>

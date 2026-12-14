@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageAsset } from '../../domain/blocks/page-block';
+
+interface Props {
+  image: ImageAsset;
+  alt?: string | undefined;
+  sizes?: string | undefined;
+  class?: string | undefined;
+  priority?: boolean;
+}
+
+const { image, alt = '', sizes = '100vw', class: className, priority = false } = Astro.props;
+const responsive =
+  image.format === 'svg'
+    ? {}
+    : {
+        widths: [...[320, 640, 960, 1440].filter((width) => width < image.width), image.width],
+        sizes,
+      };
+---
+
+<Image
+  src={image}
+  alt={alt}
+  {...responsive}
+  class={className}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : 'auto'}
+/>

@@ -39,6 +39,7 @@
   --text-vw-16: 1.111vw;
   --text-vw-20: 1.389vw;
   --text-vw-24: 1.667vw;
+  --text-vw-32: 2.222vw;
 }
 
 @layer base {
@@ -63,8 +64,96 @@
       transition: stroke-dashoffset 1s ease-in-out;
     }
 
+    & [data-draw='long'] {
+      transition-duration: 3s;
+    }
+
+    & [data-draw='reverse'] {
+      stroke-dashoffset: -1;
+      transition-duration: 3s;
+    }
+
+    & [data-draw='sweep'] {
+      stroke-dashoffset: -1;
+      transition-duration: 10s;
+    }
+
     &[data-drawn] [data-draw] {
       stroke-dashoffset: 0;
     }
+  }
+}
+
+@utility title-h1 {
+  @apply font-esRebond text-[24px] leading-none font-bold md:text-[4.444vw] 2xl:text-[64px];
+}
+
+@utility title-section {
+  @apply font-esRebond text-[24px] leading-none font-bold md:text-vw-32 2xl:text-[32px];
+}
+
+@utility text-heading {
+  @apply font-esRebond text-[20px] leading-none md:text-vw-32 2xl:text-[32px];
+}
+
+@utility text-fluid-lg {
+  @apply text-[16px] md:text-vw-24 2xl:text-[24px];
+}
+
+@utility text-fluid-md {
+  @apply text-[14px] md:text-vw-20 2xl:text-[20px];
+}
+
+@utility text-fluid-sm {
+  @apply text-[14px] md:text-vw-16 2xl:text-[16px];
+}
+
+@utility card-dark {
+  background: linear-gradient(180deg, rgb(31 56 56 / 98%) 0%, rgb(20 37 37 / 98%) 100%);
+}
+
+@utility card-light {
+  background: linear-gradient(180deg, rgb(46 82 82 / 85%) 0%, rgb(27 50 50 / 85%) 100%);
+}
+
+@utility mask-manifesto {
+  mask-image: url('../assets/decorations/manifesto-mask.svg');
+  mask-repeat: no-repeat;
+  mask-position: right;
+}
+
+@utility rich-text {
+  @apply flex flex-col gap-4 md:gap-vw-16 2xl:gap-4;
+
+  & strong {
+    @apply font-bold;
+  }
+
+  & em {
+    @apply italic;
+  }
+
+  & h2 {
+    @apply title-section;
+  }
+
+  & h3 {
+    @apply font-esRebond text-fluid-lg font-bold;
+  }
+
+  & a {
+    @apply text-[#335353] underline underline-offset-2;
+  }
+
+  & ul {
+    @apply list-inside list-disc space-y-2;
+  }
+
+  & ol {
+    @apply list-inside list-decimal space-y-2;
+  }
+
+  & li {
+    @apply ml-4;
   }
 }

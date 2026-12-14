@@ -1,0 +1,40 @@
+---
+import MobileLine from '../../assets/decorations/companies-2.svg';
+import WideLine from '../../assets/decorations/companies-1.svg';
+import type { BlockOf } from '../../domain/blocks/page-block';
+import Section from '../ui/Section.astro';
+import ShowMore from '../ui/ShowMore.astro';
+import Wrapper from '../ui/Wrapper.astro';
+import AssociationCard from './AssociationCard.astro';
+
+type Props = BlockOf<'companies'>;
+
+const { title, text, associations } = Astro.props;
+const hidden = (index: number) =>
+  index > 3
+    ? 'group-data-collapsed/list:hidden'
+    : index > 1 && 'max-md:group-data-collapsed/list:hidden';
+---
+
+<Section>
+  <div
+    class="absolute top-[10%] left-1/2 hidden w-[120%] -translate-x-1/2 md:block"
+    aria-hidden="true"
+  >
+    <WideLine class="h-auto w-full" />
+  </div>
+  <div class="absolute top-[200px] left-1/2 w-[150%] -translate-x-1/2 md:hidden" aria-hidden="true">
+    <MobileLine class="h-auto w-full" />
+  </div>
+  <Wrapper class="relative z-50">
+    <div class="mx-auto mb-10 w-full text-center md:mb-[3.889vw] md:w-7/12 2xl:mb-14">
+      <h2 class="title-section text-acide mb-4 md:mb-[1.667vw] 2xl:mb-4">{title}</h2>
+      <p class="text-fluid-md">{text}</p>
+    </div>
+    <ShowMore class="grid grid-cols-1 gap-6 md:grid-cols-4 md:gap-[5.556vw] 2xl:gap-20">
+      {associations.map((association, index) => (
+        <AssociationCard {...association} class={hidden(index)} />
+      ))}
+    </ShowMore>
+  </Wrapper>
+</Section>

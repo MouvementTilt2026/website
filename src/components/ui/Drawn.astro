@@ -1,0 +1,13 @@
+---
+interface Props {
+  class: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={['draw-lines', className]} aria-hidden="true" data-draw-on-view>
+  <slot />
+</div>
+
+<script src="./draw-on-view.client.ts"></script>

@@ -1,0 +1,21 @@
+---
+import type { ImageAsset } from '../../domain/blocks/page-block';
+import Picture from '../ui/Picture.astro';
+
+interface Props {
+  image?: ImageAsset | undefined;
+}
+
+const { image } = Astro.props;
+---
+
+<div class="absolute top-0 right-0 w-[70%] md:w-[52%]">
+  {image && (
+    <Picture
+      image={image}
+      priority
+      sizes="(max-width: 768px) 70vw, 52vw"
+      class="h-auto w-full object-contain"
+    />
+  )}
+</div>

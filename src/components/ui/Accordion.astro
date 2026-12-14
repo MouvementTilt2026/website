@@ -1,0 +1,28 @@
+---
+import type { Card } from '../../domain/blocks/page-block';
+import IconBadge from './IconBadge.astro';
+import Markdown from './Markdown.astro';
+import ToggleArrow from './ToggleArrow.astro';
+
+type Props = Card & { titleClass?: string };
+
+const { title, text, icon, titleClass = 'text-acide' } = Astro.props;
+---
+
+<details class="group/accordion card-dark md:p-vw-16 flex flex-1 flex-col p-4 2xl:p-4">
+  <summary class="flex cursor-pointer list-none items-center gap-3 md:gap-[1.667vw] 2xl:gap-6">
+    <IconBadge icon={icon} size="small" class="bg-[#102529]" />
+    <span
+      class:list={[
+        'font-esRebond md:text-vw-20 flex-1 text-left text-[16px] 2xl:text-[20px]',
+        titleClass,
+      ]}
+    >
+      {title}
+    </span>
+    <span class="block transition-all duration-300 group-open/accordion:rotate-180">
+      <ToggleArrow />
+    </span>
+  </summary>
+  {text && <Markdown content={text} class="mt-4" />}
+</details>

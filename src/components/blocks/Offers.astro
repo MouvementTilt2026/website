@@ -1,0 +1,41 @@
+---
+import LeafsDecoration from '../../assets/decorations/offers-leafs.svg';
+import MobileLine from '../../assets/decorations/offers-2.svg';
+import WideLine from '../../assets/decorations/offers-1.svg';
+import type { BlockOf } from '../../domain/blocks/page-block';
+import Capsule from '../ui/Capsule.astro';
+import Drawn from '../ui/Drawn.astro';
+import Section from '../ui/Section.astro';
+import Wrapper from '../ui/Wrapper.astro';
+import OfferCard from './OfferCard.astro';
+
+type Props = BlockOf<'offers'>;
+
+const { title, subtitle, decoration, cards } = Astro.props;
+---
+
+<Section light>
+  {decoration === 'leafs' ? (
+    <div class="absolute bottom-[-1%] left-1/2 w-full -translate-x-1/2" aria-hidden="true">
+      <LeafsDecoration class="h-auto w-full" />
+    </div>
+  ) : (
+    <Drawn class="absolute top-[15%] bottom-auto left-1/2 flex w-[103%] -translate-x-[45%] justify-center overflow-hidden md:top-auto md:bottom-0 md:translate-y-[13%] md:-translate-x-1/2">
+      <WideLine class="hidden h-auto w-full md:block" />
+      <MobileLine class="h-auto w-full md:hidden" />
+    </Drawn>
+  )}
+  <Wrapper class="relative z-50">
+    <div class="flex justify-center text-center">
+      <div class="mb-12 flex flex-col items-center gap-6 md:mb-[3.889vw] md:w-6/12 md:gap-[1.667vw] 2xl:mb-14">
+        {subtitle && <Capsule>{subtitle}</Capsule>}
+        <h2 class="title-section">{title}</h2>
+      </div>
+    </div>
+    <div class="flex flex-col gap-8 md:flex-row md:gap-[3.889vw] 2xl:gap-14">
+      {cards.map((card) => (
+        <OfferCard {...card} />
+      ))}
+    </div>
+  </Wrapper>
+</Section>

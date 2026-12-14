@@ -1,16 +1,18 @@
 ---
-import PageTitle from '../components/ui/PageTitle.astro';
-import { getSecondaryPages } from '../infrastructure/content/page-repository';
+import PageBlocks from '../components/blocks/PageBlocks.astro';
+import { getPages } from '../infrastructure/content/page-repository';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
-  const pages = await getSecondaryPages();
-  return pages.map((page) => ({ params: { slug: page.id }, props: { title: page.data.title } }));
+  const pages = await getPages();
+  return pages
+    .filter((page) => page.slug !== 'home')
+    .map((page) => ({ params: { slug: page.slug }, props: { page } }));
 }
 
-const { title } = Astro.props;
+const { page } = Astro.props;
 ---
 
-<BaseLayout title={title}>
-  <PageTitle title={title} />
+<BaseLayout title={page.seo?.title ?? page.title} description={page.seo?.description}>
+  <PageBlocks blocks={page.blocks} />
 </BaseLayout>

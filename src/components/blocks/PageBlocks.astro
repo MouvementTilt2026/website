@@ -1,0 +1,67 @@
+---
+import type { PageBlock } from '../../domain/blocks/page-block';
+import AccordionList from './AccordionList.astro';
+import ButtonsBanner from './ButtonsBanner.astro';
+import CallToAction from './CallToAction.astro';
+import Cards from './Cards.astro';
+import ColumnList from './ColumnList.astro';
+import Companies from './Companies.astro';
+import Hero from './Hero.astro';
+import Hero2 from './Hero2.astro';
+import HeroDiscover from './HeroDiscover.astro';
+import HeroMovement from './HeroMovement.astro';
+import HorizontalList from './HorizontalList.astro';
+import LinkBanner from './LinkBanner.astro';
+import Logos from './Logos.astro';
+import Manifesto from './Manifesto.astro';
+import Offers from './Offers.astro';
+import Partners from './Partners.astro';
+import RichCards from './RichCards.astro';
+import Team from './Team.astro';
+import Testimonials from './Testimonials.astro';
+import Timeline from './Timeline.astro';
+import VerticalList from './VerticalList.astro';
+import Video from './Video.astro';
+
+interface Props {
+  blocks: PageBlock[];
+}
+
+const components: Record<PageBlock['type'], unknown> = {
+  accordion: AccordionList,
+  callToAction: CallToAction,
+  cards: Cards,
+  columnList: ColumnList,
+  companies: Companies,
+  hero: Hero,
+  hero2: Hero2,
+  heroDiscover: HeroDiscover,
+  heroMovement: HeroMovement,
+  horizontalList: HorizontalList,
+  linkBanner: LinkBanner,
+  logos: Logos,
+  manifesto: Manifesto,
+  offers: Offers,
+  partners: Partners,
+  richCards: RichCards,
+  team: Team,
+  testimonials: Testimonials,
+  timeline: Timeline,
+  verticalList: VerticalList,
+  video: Video,
+};
+
+const componentFor = (block: PageBlock) =>
+  (block.type === 'callToAction' && block.buttons.length > 1
+    ? ButtonsBanner
+    : components[block.type]) as (props: PageBlock) => unknown;
+---
+
+{Astro.props.blocks.map((block, index) => {
+  const Block = componentFor(block);
+  return (
+    <div id={`section${index + 1}`}>
+      <Block {...block} />
+    </div>
+  );
+})}

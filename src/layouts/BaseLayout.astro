@@ -6,13 +6,12 @@ import SkipLink from '../components/ui/SkipLink.astro';
 import { buildPageTitle } from '../domain/seo/page-title';
 import { withBase } from '../domain/url/with-base';
 import { isIndexingDisabled } from '../infrastructure/config/environment';
-import { markdownToHtml } from '../infrastructure/content/markdown';
 import { getFooter, getMenu, getSiteSettings } from '../infrastructure/content/settings-repository';
 import '../styles/global.css';
 
 interface Props {
-  title?: string;
-  description?: string;
+  title?: string | undefined;
+  description?: string | undefined;
   noindex?: boolean;
 }
 
@@ -46,7 +45,7 @@ const asset = (path: string) => withBase(import.meta.env.BASE_URL, path);
       <main id={mainId}>
         <slot />
       </main>
-      <Footer content={footer} legalHtml={markdownToHtml(footer.legal)} />
+      <Footer content={footer} />
     </div>
   </body>
 </html>

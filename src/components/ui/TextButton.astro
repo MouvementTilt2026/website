@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import ArrowDown from '../../assets/icons/arrow-down.svg';
+
+interface Props extends HTMLAttributes<'button'> {
+  label: string;
+  href?: string | undefined;
+  direction?: 'down' | 'right';
+}
+
+const { label, href, direction = 'down', class: className, ...attributes } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const classes = ['uppercase underline underline-offset-2', className];
+---
+
+<Tag href={href} type={href ? undefined : 'button'} class:list={classes} {...attributes}>
+  <span class="flex items-center justify-center gap-2 text-nowrap">
+    {label}
+    <span class:list={['block w-4', direction === 'right' && '-rotate-90']} aria-hidden="true">
+      <ArrowDown class="w-4" />
+    </span>
+  </span>
+</Tag>

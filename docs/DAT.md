@@ -78,6 +78,8 @@ Hors périmètre, restent des liens externes : `ressources.`, `tilters.`, LearnW
 
 ## 6. Sécurité
 
+**Domaines tiers autorisés** : `www.youtube-nocookie.com` (vidéos, seulement après un clic).
+
 - Aucun serveur applicatif, base de données ni secret en production. Le seul secret de la CI est la police (§ 3).
 - CSP posée en `<meta>` par Astro (`astro.config.mjs`), sauf sur `/admin` (ticket T16).
 - **Limite de GitHub Pages** : pas d'en-têtes HTTP personnalisés. `frame-ancestors`, `X-Frame-Options`, `Permissions-Policy` ne peuvent pas être posés. Les obtenir demanderait un intermédiaire (ex. Cloudflare).

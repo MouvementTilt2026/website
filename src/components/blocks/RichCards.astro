@@ -1,0 +1,39 @@
+---
+import Line from '../../assets/decorations/rich-cards-1.svg';
+import type { BlockOf } from '../../domain/blocks/page-block';
+import Drawn from '../ui/Drawn.astro';
+import Markdown from '../ui/Markdown.astro';
+import Picture from '../ui/Picture.astro';
+import Section from '../ui/Section.astro';
+import Wrapper from '../ui/Wrapper.astro';
+
+type Props = BlockOf<'richCards'>;
+
+const { title, cards } = Astro.props;
+---
+
+<Section>
+  <Drawn class="absolute bottom-0 left-1/2 hidden w-[120%] -translate-x-1/2 translate-y-[38%] md:block">
+    <Line class="h-auto w-full" />
+  </Drawn>
+  <Wrapper class="relative z-10">
+    <div class="md:mb-vw-80 mb-10 flex justify-center text-center 2xl:mb-20">
+      <h2 class="title-section md:w-6/12">{title}</h2>
+    </div>
+    <div class="md:gap-vw-56 flex flex-col justify-center gap-8 md:flex-row 2xl:gap-14">
+      {cards.map((card) => (
+        <article class="card-dark md:p-vw-24 p-6 md:w-[28%] 2xl:p-6">
+          <div class="bg-deepGreen md:mb-vw-24 mb-6 flex h-[80px] items-center justify-center md:h-[10.833vw] 2xl:mb-6 2xl:h-[156px]">
+            {card.icon && (
+              <Picture image={card.icon} sizes="20vw" class="h-[40%] w-full object-contain" />
+            )}
+          </div>
+          <h3 class="font-esRebond md:mb-vw-24 md:text-vw-20 mb-6 text-[20px] 2xl:mb-6 2xl:text-[20px]">
+            {card.title}
+          </h3>
+          {card.text && <Markdown content={card.text} class="text-fluid-sm rich-text" />}
+        </article>
+      ))}
+    </div>
+  </Wrapper>
+</Section>

@@ -1,0 +1,55 @@
+---
+import Line from '../../assets/decorations/timeline-1.svg';
+import type { BlockOf } from '../../domain/blocks/page-block';
+import Markdown from '../ui/Markdown.astro';
+import Wrapper from '../ui/Wrapper.astro';
+import TimelineCard from './TimelineCard.astro';
+
+type Props = BlockOf<'timeline'>;
+
+const { title, entries } = Astro.props;
+const tilts = ['-rotate-3', 'rotate-[1.45deg]', 'rotate-[5.14deg]'];
+---
+
+<section class="bg-lightGreen md:py-vw-80 overflow-hidden py-12 2xl:py-20" data-timeline>
+  <Wrapper class="flex flex-col items-center">
+    <h2 class="text-heading mb-8 text-center md:mb-[11.111vw] md:w-7/12 2xl:mb-[160px]">{title}</h2>
+  </Wrapper>
+  <div class="md:mb-vw-80 relative mb-20 2xl:mb-20">
+    <div
+      class="absolute top-[30%] left-1/2 w-[104%] -translate-x-1/2 -translate-y-1/2"
+      aria-hidden="true"
+    >
+      <Line class="h-auto w-full" />
+    </div>
+    <Wrapper class="relative z-10">
+      <div class="flex w-full flex-col gap-6 md:flex-row md:gap-[8.333vw] 2xl:gap-[120px]">
+        {entries.map((entry, index) => (
+          <TimelineCard {...entry} index={index} class={tilts[index % tilts.length]} />
+        ))}
+      </div>
+    </Wrapper>
+  </div>
+  <Wrapper>
+    <div
+      class="flex w-full flex-col gap-4 border border-white/20 p-6 md:p-vw-24 2xl:p-6"
+      data-timeline-panels
+      aria-live="polite"
+    >
+      {entries.map((entry, index) => (
+        <div
+          id={`timeline-${index}`}
+          class="md:gap-vw-40 flex flex-col items-start gap-6 md:flex-row md:justify-between 2xl:gap-10"
+          data-timeline-panel
+        >
+          <p class="text-fluid-md bg-deepGreen text-acide font-esRebond rounded-[20px] px-2 py-[6px]">
+            {entry.year}
+          </p>
+          {entry.text && <Markdown content={entry.text} class="text-fluid-sm rich-text" />}
+        </div>
+      ))}
+    </div>
+  </Wrapper>
+</section>
+
+<script src="./timeline.client.ts"></script>

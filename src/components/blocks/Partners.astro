@@ -1,0 +1,48 @@
+---
+import MobileLine from '../../assets/decorations/partners-2.svg';
+import WideLine from '../../assets/decorations/partners-1.svg';
+import type { BlockOf } from '../../domain/blocks/page-block';
+import Link from '../ui/Link.astro';
+import Picture from '../ui/Picture.astro';
+import Section from '../ui/Section.astro';
+import Wrapper from '../ui/Wrapper.astro';
+
+type Props = BlockOf<'partners'>;
+
+const { title, partners } = Astro.props;
+---
+
+<Section>
+  <div
+    class="absolute bottom-0 left-1/2 hidden w-[110%] -translate-x-1/2 justify-center md:flex"
+    aria-hidden="true"
+  >
+    <WideLine class="h-auto w-full" />
+  </div>
+  <div class="absolute top-[90px] left-1/2 w-[250%] -translate-x-1/2 md:hidden" aria-hidden="true">
+    <MobileLine class="h-auto w-full" />
+  </div>
+  <Wrapper class="relative z-10">
+    <h2 class="title-section text-acide mb-14 text-center md:mb-[5.556vw] 2xl:mb-20">{title}</h2>
+    <div class="flex flex-col justify-center gap-[3.889vw] sm:flex-row 2xl:gap-14">
+      {partners.map((partner) => (
+        <Link
+          href={partner.url}
+          class="card-dark flex flex-col gap-6 p-6 transition-opacity duration-300 hover:opacity-90 md:w-3/12 md:gap-[1.667vw] md:p-[1.667vw] 2xl:gap-6 2xl:p-6"
+        >
+          <div class="flex h-[221px] items-center justify-center bg-white p-10 md:h-[15.347vw] 2xl:h-[221px]">
+            {partner.logo && (
+              <Picture
+                image={partner.logo}
+                alt={partner.name}
+                sizes="20vw"
+                class="h-full w-full object-contain"
+              />
+            )}
+          </div>
+          <p>{partner.text}</p>
+        </Link>
+      ))}
+    </div>
+  </Wrapper>
+</Section>

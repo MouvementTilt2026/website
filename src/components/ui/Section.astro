@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'section'> {
+  light?: boolean;
+}
+
+const { light = false, class: className, ...attributes } = Astro.props;
+---
+
+<section
+  class:list={[
+    'md:py-vw-80 relative overflow-hidden py-12 2xl:py-20',
+    light && 'bg-lightGreen',
+    className,
+  ]}
+  {...attributes}
+>
+  <slot />
+</section>

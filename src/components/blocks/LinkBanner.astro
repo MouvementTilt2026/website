@@ -1,0 +1,40 @@
+---
+import MobileDecoration from '../../assets/decorations/link-banner-mobile.svg';
+import WideDecoration from '../../assets/decorations/link-banner-1.svg';
+import type { BlockOf } from '../../domain/blocks/page-block';
+import Capsule from '../ui/Capsule.astro';
+import IconBadge from '../ui/IconBadge.astro';
+import Link from '../ui/Link.astro';
+import ArrowLabel from '../ui/ArrowLabel.astro';
+import Wrapper from '../ui/Wrapper.astro';
+
+type Props = BlockOf<'linkBanner'>;
+
+const { title, subtitle, links } = Astro.props;
+---
+
+<section class="bg-deepGreen md:py-vw-80 relative overflow-hidden py-20 2xl:py-20">
+  <div class="absolute top-0 left-0 hidden h-full md:block" aria-hidden="true">
+    <WideDecoration class="h-full w-auto" />
+  </div>
+  <div class="absolute top-0 left-0 w-full md:hidden" aria-hidden="true">
+    <MobileDecoration class="h-auto w-full" />
+  </div>
+  <Wrapper class="relative flex flex-col items-center justify-between md:flex-row">
+    <div class="md:gap-vw-16 mb-12 flex flex-col items-start gap-4 md:mb-0 md:w-5/12 2xl:gap-4">
+      {subtitle && <Capsule>{subtitle}</Capsule>}
+      <h2 class="font-esRebond md:text-vw-24 text-[20px] 2xl:text-[24px]">{title}</h2>
+    </div>
+    <ul class="md:gap-vw-56 grid grid-cols-2 gap-6 md:w-5/12 md:grid-cols-3 2xl:gap-14">
+      {links.map((item) => (
+        <li class="md:gap-vw-12 flex flex-col gap-3 2xl:gap-3">
+          <IconBadge icon={item.icon} class="bg-[#102529]" />
+          <p class="md:text-vw-16 text-[16px] 2xl:text-[16px]">{item.label}</p>
+          <Link href={item.href} class="text-fluid-sm uppercase underline">
+            <ArrowLabel label="Télécharger" context={item.label} />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  </Wrapper>
+</section>

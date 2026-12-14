@@ -1,7 +1,14 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const onePagePerTemplate = ['/', '/nous-decouvrir', '/les-membres', '/404'];
+const onePagePerTemplate = [
+  '/',
+  '/nous-decouvrir',
+  '/se-mettre-en-mouvement',
+  '/accompagnement-tilt',
+  '/les-membres',
+  '/404',
+];
 
 for (const url of onePagePerTemplate) {
   test(`${url} has no detectable WCAG 2.1 AA violation`, async ({ page }) => {

@@ -1,0 +1,87 @@
+---
+import DecorationBack from '../../assets/decorations/hero2-1.svg';
+import DecorationFront from '../../assets/decorations/hero2-2.svg';
+import DecorationMobile from '../../assets/decorations/hero2-3.svg';
+import type { BlockOf } from '../../domain/blocks/page-block';
+import Button from '../ui/Button.astro';
+import Capsule from '../ui/Capsule.astro';
+import Markdown from '../ui/Markdown.astro';
+import Picture from '../ui/Picture.astro';
+import TextButton from '../ui/TextButton.astro';
+import Wrapper from '../ui/Wrapper.astro';
+
+type Props = BlockOf<'hero2'>;
+
+const { title, subtitle, text, button, image, imageAlt, secondImage, secondImageAlt } = Astro.props;
+const frame = 'absolute z-10 h-[17.778vw] w-[23.611vw] bg-white 2xl:h-[256px] 2xl:w-[340px]';
+const mobileFrame = 'absolute z-10 h-[125px] w-[168px] bg-white';
+---
+
+<section class="relative overflow-hidden">
+  <Wrapper class="flex justify-between">
+    <div class="flex flex-col justify-between pt-10 pb-10 md:w-6/12 md:pt-[5.556vw] md:pb-[2.778vw] 2xl:pt-20 2xl:pb-10">
+      <div class="flex flex-col items-center md:items-start">
+        <Capsule class="mb-4 text-center md:mb-[2.222vw] md:text-left 2xl:mb-8">{subtitle}</Capsule>
+        <h1 class="title-section text-acide text-center md:mb-10 md:text-left">{title}</h1>
+        <div class="-translate-y-[6%] md:hidden">
+          <DecorationMobile aria-hidden="true" class="w-[200%] -translate-x-[18%]" />
+          <div class:list={[mobileFrame, 'top-[23%] left-0']}>
+            {image && (
+              <Picture
+                image={image}
+                alt={imageAlt}
+                priority
+                sizes="168px"
+                class="h-full w-full object-cover"
+              />
+            )}
+          </div>
+          <div class:list={[mobileFrame, 'right-0 bottom-[23%]']}>
+            {secondImage && (
+              <Picture
+                image={secondImage}
+                alt={secondImageAlt}
+                priority
+                sizes="168px"
+                class="h-full w-full object-cover"
+              />
+            )}
+          </div>
+        </div>
+        {text && (
+          <Markdown
+            content={text}
+            class="md:gap-vw-24 mt-[-100px] mb-10 flex flex-col gap-6 md:mt-0 md:mb-[3.889vw] 2xl:mb-14 2xl:gap-6 [&_strong]:font-bold max-md:[&_p:first-child]:pr-[75px]"
+          />
+        )}
+        {button && (
+          <div class="w-full md:w-auto">
+            <Button {...button} style="fullAcide" />
+          </div>
+        )}
+      </div>
+      <div class="mt-[8.889vw] hidden md:block 2xl:mt-[128px]">
+        <TextButton href="#section2" label="En savoir plus" />
+      </div>
+    </div>
+    <div class="absolute bottom-0 left-1/2 hidden h-full w-6/12 -translate-x-[9%] md:block">
+      <DecorationBack aria-hidden="true" />
+      <div class:list={[frame, 'top-[5.5vw] right-[4vw] 2xl:top-20 2xl:right-[57.5px]']}>
+        {image && (
+          <Picture image={image} alt={imageAlt} sizes="24vw" class="h-full w-full object-cover" />
+        )}
+      </div>
+      <div class:list={[frame, 'top-[26vw] left-[13vw] 2xl:top-[374.4px] 2xl:left-[187px]']}>
+        {secondImage && (
+          <Picture
+            image={secondImage}
+            alt={secondImageAlt}
+            sizes="24vw"
+            class="h-full w-full object-cover"
+          />
+        )}
+      </div>
+      <DecorationFront aria-hidden="true" />
+    </div>
+  </Wrapper>
+</section>

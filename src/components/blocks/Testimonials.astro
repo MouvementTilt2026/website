@@ -1,0 +1,58 @@
+---
+import MobileLine from '../../assets/decorations/testimonials-2.svg';
+import WideLine from '../../assets/decorations/testimonials-1.svg';
+import type { BlockOf } from '../../domain/blocks/page-block';
+import Drawn from '../ui/Drawn.astro';
+import Picture from '../ui/Picture.astro';
+import Section from '../ui/Section.astro';
+import Wrapper from '../ui/Wrapper.astro';
+
+type Props = BlockOf<'testimonials'>;
+
+const { title, testimonials } = Astro.props;
+---
+
+<Section>
+  <Drawn class="absolute top-1/2 left-1/2 hidden w-[115%] -translate-x-1/2 -translate-y-1/2 justify-center md:flex">
+    <WideLine class="h-auto w-full" />
+  </Drawn>
+  <Drawn class="absolute top-0 left-1/2 flex h-full w-[110%] -translate-x-1/2 flex-col justify-center md:hidden">
+    <MobileLine class="h-auto w-full" />
+    <MobileLine class="h-auto w-full" />
+  </Drawn>
+  <Wrapper class="relative z-10">
+    <h2 class="title-section text-acide mb-10 text-center md:mb-[3.333vw] 2xl:mb-12">{title}</h2>
+    <div class="flex flex-col gap-8 md:flex-row md:gap-[3.889vw] 2xl:gap-14">
+      {testimonials.map((item) => (
+        <figure class="card-dark flex flex-1 flex-col gap-6 p-6 md:gap-[1.667vw] md:p-[1.667vw] 2xl:gap-6 2xl:p-6">
+          <div class="flex items-center justify-between">
+            <div class="bg-paleGreen h-20 w-20 overflow-hidden rounded-full md:h-[5.556vw] md:w-[5.556vw] 2xl:h-20 2xl:w-20">
+              {item.photo && (
+                <Picture
+                  image={item.photo}
+                  alt={`Photo de ${item.author}`}
+                  sizes="80px"
+                  class="h-full w-full object-cover"
+                />
+              )}
+            </div>
+            <div class="h-14 w-1/2 md:h-[5.556vw] 2xl:h-20">
+              {item.logo && (
+                <Picture
+                  image={item.logo}
+                  alt={item.organization}
+                  sizes="200px"
+                  class="h-full w-full object-contain"
+                />
+              )}
+            </div>
+          </div>
+          <blockquote class="text-fluid-sm">{item.quote}</blockquote>
+          <figcaption class="font-bold">
+            <span class="text-acide font-esRebond">{item.author},</span> {item.organization}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </Wrapper>
+</Section>

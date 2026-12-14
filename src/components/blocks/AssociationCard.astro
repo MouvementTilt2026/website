@@ -1,0 +1,30 @@
+---
+import ArrowRight from '../../assets/icons/arrow-right.svg';
+import type { Association } from '../../domain/blocks/page-block';
+import Link from '../ui/Link.astro';
+import Picture from '../ui/Picture.astro';
+
+type Props = Association & { class?: string | false | undefined };
+
+const { name, summary, website, image, imageAlt = name, class: className } = Astro.props;
+---
+
+<article class:list={['card-dark p-4 md:p-[1.667vw] 2xl:p-6', className]}>
+  <div class="mb-6 flex md:mb-[2.222vw] 2xl:mb-8">
+    <div class="aspect-square h-[8.333vw] bg-white p-2 2xl:h-[120px]">
+      {image && (
+        <Picture image={image} alt={imageAlt} sizes="120px" class="h-full w-full object-contain" />
+      )}
+    </div>
+  </div>
+  <h3 class="font-esRebond md:text-vw-20 mb-2 text-[16px] 2xl:text-[20px]">{name}</h3>
+  <p class="mb-4 whitespace-pre-line">{summary}</p>
+  {website && (
+    <Link href={website} class="uppercase underline underline-offset-2">
+      <span class="flex items-center gap-2">
+        Voir le site <span class="sr-only">de {name}</span>
+        <ArrowRight aria-hidden="true" />
+      </span>
+    </Link>
+  )}
+</article>

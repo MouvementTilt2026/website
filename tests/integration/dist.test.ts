@@ -2,7 +2,10 @@ import { existsSync, globSync, readFileSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const base = (process.env['BASE_PATH'] ?? '/').replace(/\/+$/, '');
-const pages = globSync('dist/**/*.html').filter((file) => !file.startsWith('dist/admin/'));
+const isRedirect = (file: string) => readFileSync(file, 'utf8').includes('http-equiv="refresh"');
+const pages = globSync('dist/**/*.html').filter(
+  (file) => !file.startsWith('dist/admin/') && !isRedirect(file),
+);
 
 const isFile = (path: string) => existsSync(path) && statSync(path).isFile();
 

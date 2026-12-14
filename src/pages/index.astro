@@ -1,11 +1,12 @@
 ---
-import PageTitle from '../components/ui/PageTitle.astro';
-import { getSiteSettings } from '../infrastructure/content/settings-repository';
+import PageBlocks from '../components/blocks/PageBlocks.astro';
+import { getPages } from '../infrastructure/content/page-repository';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const site = getSiteSettings();
+const home = (await getPages()).find((page) => page.slug === 'home');
+if (!home) throw new Error('Missing content file: src/content/pages/home.json');
 ---
 
-<BaseLayout>
-  <PageTitle title={site.name} />
+<BaseLayout description={home.seo?.description}>
+  <PageBlocks blocks={home.blocks} />
 </BaseLayout>
