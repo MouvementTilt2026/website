@@ -11,14 +11,15 @@ x-app: &app
 services:
   dev:
     <<: *app
-    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
+    # A server lock left by a stopped container would prevent the next one from starting.
+    command: sh -c "npm ci && rm -f .astro/dev.json && npm run dev -- --host 0.0.0.0"
     ports:
       - '127.0.0.1:4321:4321'
 
   preview:
     <<: *app
     profiles: [preview]
-    command: sh -c "npm ci && npm run build && npm run preview -- --host 0.0.0.0 --port 4322"
+    command: sh -c "npm ci && rm -f .astro/preview.json && npm run build && npm run preview -- --host 0.0.0.0 --port 4322"
     ports:
       - '127.0.0.1:4322:4322'
 
