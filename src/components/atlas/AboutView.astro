@@ -1,14 +1,18 @@
 ---
+import type { Contributor } from '../../domain/atlas/approach';
 import Link from '../ui/Link.astro';
+import Markdown from '../ui/Markdown.astro';
 import { viewHref } from '../../domain/atlas/route';
 import AtlasIcon from './AtlasIcon.astro';
 import { panel, primaryPill } from './pill';
 
-const paragraphs = [
-  "À l'heure où les acteurs associatifs cherchent à consolider leurs modèles économiques et où les financements se raréfient, le Mouvement Tilt s'est interrogé, fin 2025, sur la place des associations dans un paysage en pleine recomposition.",
-  "Animé par la volonté de mettre en lumière des associations porteuses de modèles socio-économiques innovants, afin d'inspirer d'autres acteurs aussi bien associatifs que privés, le Mouvement Tilt a lancé un Tour de France des initiatives inspirantes. Entre janvier et juillet 2026, une enquêtrice est ainsi partie à la rencontre de dix-sept structures associatives à travers la France, à bord d'un van électrique.",
-  "Cette enquête de terrain a donné naissance à 17 fiches d'inspiration, aujourd'hui publiées sur cette plateforme, ainsi qu'à un rapport de synthèse présentant les principaux enseignements de la tournée.",
-];
+interface Props {
+  story: string[];
+  contributors: Contributor[];
+}
+
+const { story, contributors } = Astro.props;
+
 const goals = [
   {
     tag: '#Inspirer',
@@ -46,24 +50,6 @@ const contributions = [
   'Nous les contactons et organisons une rencontre en ligne pour poser toutes nos questions.',
   "Nous validons la fiche avec l'association, puis nous la publions dans l'atlas.",
 ];
-const people = [
-  {
-    name: 'Autrice',
-    role: 'Autrice du rapport',
-    text: [
-      "Formée à la communication puis aux enjeux de la transition écologique, elle aborde les transitions de manière systémique et humaine, en mêlant analyse, créativité et réflexion sur la résilience. Au sein du Mouvement Tilt, elle prend la route pour comprendre le cheminement des associations et partager leurs récits afin d'inspirer le passage à l'action.",
-    ],
-  },
-  {
-    name: 'Contributrice',
-    role: 'Contributrice',
-    text: [
-      'Fondatrice du cabinet ',
-      'circl.earth',
-      " et spécialiste de l'économie régénérative, autrice de nombreux rapports sur cette thématique.",
-    ],
-  },
-];
 const title = 'text-heading mt-[34px] mb-3.5 text-[22px]';
 const block = 'bg-foret-clair light:bg-surface-2 rounded-card p-[30px]';
 const tag =
@@ -93,7 +79,7 @@ const tag =
       </li>
     ))}
   </ul>
-  {paragraphs.map((paragraph) => (
+  {story.map((paragraph) => (
     <p class="mb-3 max-w-[900px] text-[14.5px]">{paragraph}</p>
   ))}
 
@@ -161,14 +147,12 @@ const tag =
     </Link>
   </div>
   <ul class="mt-4 grid grid-cols-2 gap-4 max-[761px]:grid-cols-1">
-    {people.map(({ name, role, text }) => (
+    {contributors.map(({ name, role, bio }) => (
       <li class="bg-surface border-line border-l-kaki rounded-card border border-l-5 px-[22px] py-5">
         <h4 class="text-heading mb-2 text-lg">
           {name} <span class="text-muted font-poppins text-xs font-medium">· {role}</span>
         </h4>
-        <p class="text-muted text-[13.5px]">
-          {text.map((part, index) => (index % 2 ? <strong>{part}</strong> : part))}
-        </p>
+        <Markdown content={bio} class="text-muted text-[13.5px]" />
       </li>
     ))}
   </ul>

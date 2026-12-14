@@ -144,3 +144,16 @@ export const resource = z.strictObject({
 });
 
 export const postPageCallToAction = z.strictObject(callToAction(z.boolean()));
+
+export const toolTeamMember = ({ image }: SchemaContext) =>
+  z.strictObject({
+    name: text,
+    role: text,
+    linkedin: href,
+    contactReason: text,
+    photo: image(),
+    photoCredit: optionalText,
+    order,
+  });
+
+export const atlasContributor = z.strictObject({ name: text, role: text, bio: text, order });

@@ -1,13 +1,16 @@
 import { ArrowRight, CheckCircle2, Info, ShieldCheck } from 'lucide-react';
+import type { TeamMember } from '../../../domain/robustasso/team';
 import type { Step } from '../steps';
 import { AboutTilt, type AboutImages } from './AboutTilt';
 import { Journey } from './Journey';
 
 export const Intro = ({
   images,
+  team,
   onStart,
 }: {
   images: AboutImages;
+  team: TeamMember[];
   onStart: (step: Step) => void;
 }) => (
   <div className="animate-in fade-in slide-in-from-bottom-4 mx-auto max-w-4xl space-y-8 p-4 duration-700 md:p-8">
@@ -72,7 +75,7 @@ export const Intro = ({
           </button>
         </div>
 
-        <AboutTilt images={images} />
+        <AboutTilt images={images} team={team} />
       </div>
     </div>
   </div>

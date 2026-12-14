@@ -1361,6 +1361,67 @@ collections:
           - { name: text, label: Description, widget: text, hint: Texte affiché dans ce bloc }
         hint: Les pratiques présentées sur la fiche
     description: Les associations présentées dans l’Atlas.
+  - name: atlasContributors
+    label: 'Atlas : auteurs de la démarche'
+    label_singular: personne
+    folder: src/content/atlas-contributors
+    format: json
+    create: true
+    slug: '{{name}}'
+    identifier_field: name
+    fields:
+      - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
+      - { name: role, label: Rôle, widget: string, hint: Affiché après le nom }
+      - { name: bio, label: Présentation, widget: markdown, hint: Quelques phrases }
+      - {
+          name: order,
+          label: Ordre d’affichage,
+          widget: number,
+          value_type: int,
+          min: 0,
+          hint: 0 = en premier,
+        }
+  - name: toolTeam
+    label: 'Robust’Asso : équipe'
+    label_singular: personne
+    folder: src/content/tool-team
+    format: json
+    create: true
+    slug: '{{name}}'
+    identifier_field: name
+    media_folder: /src/assets/robustasso
+    public_folder: /src/assets/robustasso
+    fields:
+      - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
+      - { name: role, label: Rôle, widget: string, hint: Fonction de la personne }
+      - {
+          name: linkedin,
+          label: Profil LinkedIn,
+          widget: string,
+          hint: 'Adresse complète, commençant par https://',
+        }
+      - {
+          name: contactReason,
+          label: Pourquoi la contacter,
+          widget: text,
+          hint: Une ou deux phrases,
+        }
+      - { name: photo, label: Photo, widget: image, hint: Portrait carré }
+      - {
+          name: photoCredit,
+          label: Crédit photo,
+          widget: string,
+          required: false,
+          hint: Affiché sous le rôle,
+        }
+      - {
+          name: order,
+          label: Ordre d’affichage,
+          widget: number,
+          value_type: int,
+          min: 0,
+          hint: 0 = en premier,
+        }
   - { divider: true }
   - name: sections
     label: Textes de rubriques
@@ -1389,6 +1450,15 @@ collections:
                 widget: text
                 required: false
                 hint: Résumé affiché par les moteurs de recherche ; 160 caractères au plus
+      - name: atlasApproach
+        label: 'Atlas : démarche'
+        file: src/content/settings/atlas-approach.json
+        fields:
+          - name: story
+            label: Paragraphes
+            widget: list
+            hint: La genèse du projet, un paragraphe par ligne
+            field: { name: paragraph, label: Paragraphe, widget: text, hint: Texte affiché }
       - name: accessibility
         label: Page « Accessibilité »
         file: src/content/settings/accessibility.json

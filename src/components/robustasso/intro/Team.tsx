@@ -1,41 +1,7 @@
 import { ArrowRight } from 'lucide-react';
+import type { TeamMember } from '../../../domain/robustasso/team';
 
-export type TeamImages = Record<'founder' | 'programmeLead' | 'trainer', string>;
-
-const members: {
-  name: string;
-  role: string;
-  linkedin: string;
-  contactReason: string;
-  image: keyof TeamImages;
-}[] = [
-  {
-    name: 'Membre 1',
-    role: 'Fondatrice du Mouvement Tilt',
-    linkedin: 'https://www.linkedin.com/company/mouvement-tilt/',
-    contactReason:
-      'la contacter si vous avez des questions en tant que fondation / fonds de dotation ou si vous souhaitez devenir partenaire (mécénat de compétences, relai médias, etc.)',
-    image: 'founder',
-  },
-  {
-    name: 'Membre 2',
-    role: 'Responsable du programme',
-    linkedin: 'https://www.linkedin.com/company/mouvement-tilt/',
-    contactReason:
-      "la contacter si vous avez des questions en tant qu'association et sur les contenus de cet outil d'autodiag",
-    image: 'programmeLead',
-  },
-  {
-    name: 'Membre 3',
-    role: 'Consultante et formatrice',
-    linkedin: 'https://www.linkedin.com/company/mouvement-tilt/',
-    contactReason:
-      "la contacter si vous avez des questions sur l'ingénierie et la conception d'outil d'autodiag personnalisé",
-    image: 'trainer',
-  },
-];
-
-export const Team = ({ images }: { images: TeamImages }) => (
+export const Team = ({ members }: { members: TeamMember[] }) => (
   <div>
     <h3 className="mb-4 text-lg font-bold text-[#1A2F2F]">L'équipe Tilt</h3>
     <div className="space-y-8">
@@ -48,7 +14,7 @@ export const Team = ({ images }: { images: TeamImages }) => (
           >
             <div className="relative aspect-square overflow-hidden">
               <img
-                src={images[member.image]}
+                src={member.photo}
                 alt={member.name}
                 className="h-full w-full scale-105 object-cover grayscale transition-all duration-500 group-hover:scale-100 group-hover:grayscale-0"
               />
@@ -70,7 +36,9 @@ export const Team = ({ images }: { images: TeamImages }) => (
                   {member.role}
                 </p>
               </div>
-              <p className="text-[10px] text-slate-400 italic">Crédit photo</p>
+              {member.photoCredit && (
+                <p className="text-[10px] text-slate-400 italic">{member.photoCredit}</p>
+              )}
               <div className="mt-auto rounded-2xl border border-slate-100 bg-slate-50 p-4">
                 <div className="flex items-start gap-3">
                   <ArrowRight size={16} className="mt-1 shrink-0 text-[#BC5B2E]" />

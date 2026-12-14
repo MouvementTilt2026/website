@@ -47,6 +47,8 @@ export const blogPage = z.strictObject({ title: text, text, seo: textSeo });
 
 export const resourcesPage = z.strictObject({ title: text, text: optionalText, seo: textSeo });
 
+export const atlasApproach = z.strictObject({ story: z.array(text).min(1) });
+
 export const accessibility = z.strictObject({ title: text, text, seo: textSeo });
 
 export const postPage = z.strictObject({ callToAction: postPageCallToAction });

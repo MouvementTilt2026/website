@@ -1,11 +1,14 @@
 import { ExternalLink } from 'lucide-react';
 import { Disclosure } from '../ui/Disclosure';
 import { Mission } from './Mission';
-import { Team, type TeamImages } from './Team';
+import type { TeamMember } from '../../../domain/robustasso/team';
+import { Team } from './Team';
 
-export type AboutImages = TeamImages & { logo: string };
+export interface AboutImages {
+  logo: string;
+}
 
-export const AboutTilt = ({ images }: { images: AboutImages }) => (
+export const AboutTilt = ({ images, team }: { images: AboutImages; team: TeamMember[] }) => (
   <div className="mt-24 space-y-12 border-t border-slate-100 pt-16">
     <div className="flex justify-center">
       <img src={images.logo} alt="Le Mouvement Tilt" className="h-20 w-auto object-contain" />
@@ -18,7 +21,7 @@ export const AboutTilt = ({ images }: { images: AboutImages }) => (
     >
       <div className="space-y-8 px-5 pb-6 md:px-6">
         <Mission />
-        <Team images={images} />
+        <Team members={team} />
       </div>
     </Disclosure>
 

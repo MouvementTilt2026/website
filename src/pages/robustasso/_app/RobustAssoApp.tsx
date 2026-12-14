@@ -1,6 +1,7 @@
 import { buildWorkbook, type WorkbookKind } from '../../../application/robustasso/workbooks';
 import { RobustAsso, type RobustAssoImages } from '../../../components/robustasso/RobustAsso';
 import type { Evaluation } from '../../../domain/robustasso/evaluation';
+import type { TeamMember } from '../../../domain/robustasso/team';
 import {
   loadEvaluation,
   saveEvaluation,
@@ -11,7 +12,11 @@ const exportWorkbook = async (kind: WorkbookKind, evaluation: Evaluation) => {
   await saveWorkbook(buildWorkbook(kind, evaluation));
 };
 
-export const RobustAssoApp = (props: { images: RobustAssoImages; source: string }) => (
+export const RobustAssoApp = (props: {
+  images: RobustAssoImages;
+  team: TeamMember[];
+  source: string;
+}) => (
   <RobustAsso
     {...props}
     load={loadEvaluation}

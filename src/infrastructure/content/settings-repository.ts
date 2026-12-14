@@ -1,4 +1,5 @@
 import accessibilityFile from '../../content/settings/accessibility.json';
+import atlasApproachFile from '../../content/settings/atlas-approach.json';
 import bannerFile from '../../content/settings/banner.json';
 import blogPageFile from '../../content/settings/blog-page.json';
 import footerFile from '../../content/settings/footer.json';
@@ -25,6 +26,7 @@ const footer: FooterContent = schema.footer.parse(footerFile);
 const banner: Banner = schema.banner.parse(bannerFile);
 const membersPage: MembersPage = schema.membersPage.parse(membersPageFile);
 const blogPage: BlogPage = schema.blogPage.parse(blogPageFile);
+const atlasStory = schema.atlasApproach.parse(atlasApproachFile).story;
 const accessibility: TextPage = schema.accessibility.parse(accessibilityFile);
 const postPage = schema.postPage.parse(postPageFile);
 const resourcesPage: ResourcesPage = schema.resourcesPage.parse(resourcesPageFile);
@@ -46,3 +48,5 @@ export const getPostCallToAction = (): CallToActionContent => postPage.callToAct
 export const getResourcesPage = () => resourcesPage;
 
 export const getAccessibilityStatement = () => accessibility;
+
+export const getAtlasStory = () => atlasStory;

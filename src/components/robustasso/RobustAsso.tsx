@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { WorkbookKind } from '../../application/robustasso/workbooks';
 import type { Evaluation } from '../../domain/robustasso/evaluation';
+import type { TeamMember } from '../../domain/robustasso/team';
 import { AssessmentForm } from './assessment/AssessmentForm';
 import { Critique } from './critique/Critique';
 import { Dashboard } from './dashboard/Dashboard';
@@ -18,13 +19,21 @@ export interface RobustAssoImages extends AboutImages {
 
 export interface RobustAssoProps {
   images: RobustAssoImages;
+  team: TeamMember[];
   source: string;
   load: () => Evaluation;
   save: (evaluation: Evaluation) => void;
   exportWorkbook: (kind: WorkbookKind, evaluation: Evaluation) => void;
 }
 
-export const RobustAsso = ({ images, source, load, save, exportWorkbook }: RobustAssoProps) => {
+export const RobustAsso = ({
+  images,
+  team,
+  source,
+  load,
+  save,
+  exportWorkbook,
+}: RobustAssoProps) => {
   const [step, setStep] = useState<Step>('intro');
   const [evaluation, setEvaluation] = useState(load);
 
@@ -46,7 +55,7 @@ export const RobustAsso = ({ images, source, load, save, exportWorkbook }: Robus
   };
 
   const screens: Record<Step, () => React.JSX.Element> = {
-    intro: () => <Intro images={images} onStart={goTo} />,
+    intro: () => <Intro images={images} team={team} onStart={goTo} />,
     critique: () => <Critique onNext={() => goTo('risks')} />,
     risks: () => (
       <AssessmentForm
