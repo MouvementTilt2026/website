@@ -5,7 +5,7 @@ export default defineConfig({
     reporters: 'dot',
     projects: [
       { test: { name: 'unit', include: ['tests/unit/**/*.test.ts'] } },
-      // Lit dist/ : lancer « npm run build » avant.
+      // Reads dist/: run the build first.
       { test: { name: 'integration', include: ['tests/integration/**/*.test.ts'] } },
     ],
   },

@@ -1,4 +1,4 @@
-name: Qualité du site en ligne
+name: Live site quality
 
 on:
   schedule:
@@ -23,8 +23,8 @@ jobs:
           configPath: .lighthouserc.json
           uploadArtifacts: true
 
-  liens:
-    name: Liens externes
+  links:
+    name: External links
     if: vars.SITE_URL != ''
     runs-on: ubuntu-latest
     steps:

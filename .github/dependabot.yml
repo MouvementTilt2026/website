@@ -4,9 +4,9 @@ updates:
     directory: /
     schedule: { interval: weekly }
     groups:
-      mineures: { update-types: [minor, patch] }
+      minor-and-patch: { update-types: [minor, patch] }
     ignore:
-      # Non supporté par @astrojs/check et typescript-eslint (voir docs/DAT.md).
+      # Unsupported by @astrojs/check and typescript-eslint for now.
       - dependency-name: typescript
         versions: ['>=7']
   - package-ecosystem: github-actions

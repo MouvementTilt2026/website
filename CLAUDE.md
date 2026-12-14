@@ -7,6 +7,9 @@ Souvent une personne **non développeuse** : répondre en français simple, prop
 
 ## Règles
 - Design identique à l'existant : aucune modification visuelle non demandée.
+- Clean code et clean architecture (`domain` → `application` → `infrastructure` → affichage).
+- Code en anglais, **sans commentaire** sauf raison non déductible du code. Textes affichés et documentation en français.
+- Composants réutilisables dans `src/components/`, styles en Tailwind uniquement.
 - `main` = production. Pousser seulement avec accord ; le code passe par une pull request.
 - Dépôt public : aucun secret.
 - Documentation mise à jour avec chaque développement (skill `livrer`).
@@ -27,6 +30,8 @@ Après un changement de `package.json`, relancer `dev` (il refait `npm ci`).
 |---|---|
 | Contenu éditable | `src/content/`, schémas dans `src/content.config.ts` |
 | Pages, gabarits | `src/pages/`, `src/layouts/` |
+| Composants réutilisables | `src/components/` |
+| Règles métier, accès au contenu | `src/domain/`, `src/infrastructure/` |
 | Administration | `public/admin/config.yml` |
 | Cahier des charges | `docs/cahier-des-charges/` (lire seulement le ticket en cours) |
 
@@ -36,4 +41,4 @@ Tout champ ajouté au schéma doit l'être aussi dans `public/admin/config.yml`,
 Lire les fichiers utiles seulement, lancer le test ciblé avant `check`, pas de sous-agents sauf demande.
 
 ## Skills
-`contenu`, `images`, `rgaa`, `seo`, `securite`, `tests`, `livrer`.
+`code` (avant toute modification de code), `contenu`, `images`, `rgaa`, `seo`, `securite`, `tests`, `livrer`.

@@ -1,48 +1,49 @@
-import { existsSync, globSync, readFileSync } from 'node:fs';
+import { existsSync, globSync, readFileSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-// Contrôles transverses sur le site construit : ils valent pour toute page ajoutée.
 const base = (process.env['BASE_PATH'] ?? '/').replace(/\/+$/, '');
-const pages = globSync('dist/**/*.html').filter((f) => !f.startsWith('dist/admin/'));
-const read = (f: string) => readFileSync(f, 'utf8');
+const pages = globSync('dist/**/*.html').filter((file) => !file.startsWith('dist/admin/'));
+
+const isFile = (path: string) => existsSync(path) && statSync(path).isFile();
 
 const resolves = (url: string) => {
   const path = decodeURI(url.split(/[?#]/)[0]!).slice(base.length) || '/';
-  return ['', 'index.html', '.html'].some((suffix) => {
-    const file = `dist${path.replace(/\/$/, '/')}${suffix}`;
-    return existsSync(file) && !file.endsWith('/');
-  });
+  return [path, `${path}/index.html`, `${path}.html`].some((candidate) =>
+    isFile(`dist${candidate}`),
+  );
 };
 
-describe.each(pages)('%s', (page) => {
-  const html = read(page);
+const capture = (html: string, pattern: RegExp) =>
+  [...html.matchAll(pattern)].map((match) => match[1]!);
 
-  it('a les balises SEO et de langue indispensables', () => {
+describe.each(pages)('%s', (page) => {
+  const html = readFileSync(page, 'utf8');
+
+  it('has the required language and SEO tags', () => {
     expect(html).toContain('<html lang="fr"');
     expect(html).toMatch(/<title>[^<]+<\/title>/);
     expect(html).toMatch(/<meta name="description" content="[^"]+"/);
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
   });
 
-  it('n’a aucun lien ou fichier interne cassé', () => {
-    const urls = [...html.matchAll(/(?:href|src)="(\/(?!\/)[^"]*)"/g)].map((m) => m[1]!);
-    expect(urls.filter((u) => !resolves(u))).toEqual([]);
+  it('has no broken internal link or asset', () => {
+    const urls = capture(html, /(?:href|src)="(\/(?!\/)[^"]*)"/g);
+    expect(urls.filter((url) => !resolves(url))).toEqual([]);
   });
 
-  it('ne sert que des images webp ou svg', () => {
-    const images = [...html.matchAll(/<img[^>]+src="([^"]+)"/g)].map((m) => m[1]!);
-    expect(images.filter((src) => !/\.(webp|svg)($|\?)|^data:/.test(src))).toEqual([]);
+  it('only serves webp or svg images', () => {
+    const sources = capture(html, /<img[^>]+src="([^"]+)"/g);
+    expect(sources.filter((src) => !/\.(webp|svg)($|\?)|^data:/.test(src))).toEqual([]);
   });
 });
 
-it('publie sitemap, robots.txt, 404, version et administration', () => {
-  for (const f of [
+it('publishes sitemap, robots.txt, 404, version and admin', () => {
+  const expected = [
     'sitemap-index.xml',
     'robots.txt',
     '404.html',
     'version.json',
     'admin/sveltia-cms.js',
-  ]) {
-    expect(existsSync(`dist/${f}`), f).toBe(true);
-  }
+  ];
+  expect(expected.filter((file) => !isFile(`dist/${file}`))).toEqual([]);
 });

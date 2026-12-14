@@ -10,6 +10,7 @@
 - Workflows CI, mise en production, sécurité, qualité ; Dependabot.
 - `CLAUDE.md`, skills, co-signature sans adresse Anthropic.
 - README, DAT, DEX.
+- Règles de code : clean architecture contrôlée par ESLint, anglais, composants réutilisables, Tailwind.
 
 ## Critères d'acceptation
 - [x] `docker compose up -d dev` sert le site et l'administration

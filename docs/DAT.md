@@ -26,7 +26,27 @@ Visiteur ◄── mouvement-tilt.com ◄── GitHub Pages (fichiers statiques
 | Hébergement | GitHub Pages | Gratuit pour un dépôt public |
 | Développement | Docker Compose, Node 26 LTS | Même environnement partout |
 
-## 4. Adresses cibles
+## 4. Architecture du code
+
+Clean architecture, dépendances orientées vers le domaine :
+
+```
+pages / layouts ──► infrastructure ──► application ──► domain
+      │                                                  ▲
+      └──► components ───────────────────────────────────┘
+```
+
+| Dossier de `src/` | Rôle |
+|---|---|
+| `domain/` | Types et règles métier, sans dépendance |
+| `application/` | Cas d'usage (créé au premier besoin) |
+| `infrastructure/` | Contenu Astro, variables d'environnement |
+| `components/` | Bibliothèque réutilisable : `ui/` (briques), `blocks/` (blocs de page), puis par domaine |
+| `layouts/`, `pages/` | Gabarits et routes |
+
+`content.config.ts` (schémas) reste à la racine de `src/`, imposé par Astro. ESLint bloque les imports qui franchissent ces frontières. Design en Tailwind, jetons dans `src/styles/global.css`. Code en anglais.
+
+## 5. Adresses cibles
 
 | Adresse | Contenu |
 |---|---|
@@ -40,7 +60,7 @@ Visiteur ◄── mouvement-tilt.com ◄── GitHub Pages (fichiers statiques
 
 Hors périmètre, restent des liens externes : `ressources.`, `tilters.`, LearnWorlds.
 
-## 5. Sécurité
+## 6. Sécurité
 
 - Aucun serveur applicatif, base de données ni secret en production.
 - CSP posée en `<meta>` par Astro (`astro.config.mjs`), sauf sur `/admin` (ticket T16).
@@ -48,7 +68,7 @@ Hors périmètre, restent des liens externes : `ressources.`, `tilters.`, LearnW
 - Écriture du contenu : droits GitHub. La double authentification est à exiger sur l'organisation.
 - CI : actions épinglées par SHA, permissions minimales, `npm audit`, recherche de secrets, CodeQL, Dependabot.
 
-## 6. Qualité
+## 7. Qualité
 
 | Contrôle | Quand |
 |---|---|
@@ -58,7 +78,7 @@ Hors périmètre, restent des liens externes : `ressources.`, `tilters.`, LearnW
 | Sécurité | idem, et chaque lundi |
 | Lighthouse et liens externes sur le site en ligne | Chaque lundi |
 
-## 7. Versions : exceptions à « la dernière version »
+## 8. Versions : exceptions à « la dernière version »
 
 | Librairie | Retenue | Dernière | Raison |
 |---|---|---|---|
@@ -67,7 +87,7 @@ Hors périmètre, restent des liens externes : `ressources.`, `tilters.`, LearnW
 
 Alerte connue (14/12/2026) : 5 vulnérabilités *modérées* via `svgo` (dépendance d'Astro et de Sveltia), utilisé au build et dans l'administration sur les fichiers de l'équipe. Pas de correctif en amont ; la CI bloque à partir du niveau *élevé*.
 
-## 8. Décisions
+## 9. Décisions
 
 | Décision | Choix |
 |---|---|

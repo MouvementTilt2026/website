@@ -1,12 +1,11 @@
 ---
-import { getEntry } from 'astro:content';
-import Base from '../layouts/Base.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSiteSettings } from '../infrastructure/content/settings-repository';
 
-// Page provisoire : remplacée par la reprise du site (tickets T04 à T06).
-const { data: site } = (await getEntry('reglages', 'site'))!;
+const site = await getSiteSettings();
 ---
 
-<Base>
-  <h1>{site.nom}</h1>
+<BaseLayout>
+  <h1>{site.name}</h1>
   <p>{site.description}</p>
-</Base>
+</BaseLayout>

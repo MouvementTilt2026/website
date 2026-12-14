@@ -9,7 +9,7 @@ export default defineConfig({
   trailingSlash: 'ignore',
   integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },
-  // GitHub Pages ne permet pas d'en-têtes HTTP : la CSP est posée en <meta>.
+  // GitHub Pages cannot send HTTP headers, so the CSP is delivered as a <meta> tag.
   security: {
     csp: {
       directives: [

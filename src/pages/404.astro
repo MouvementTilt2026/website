@@ -1,11 +1,11 @@
 ---
-import Base from '../layouts/Base.astro';
-import { withBase } from '../lib/seo';
+import InternalLink from '../components/ui/InternalLink.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<Base title="Page introuvable" noindex>
+<BaseLayout title="Page introuvable" noindex>
   <h1>Page introuvable</h1>
   <p>
-    <a href={withBase(import.meta.env.BASE_URL, '/')}>Retour à l'accueil</a>
+    <InternalLink href="/">Retour à l'accueil</InternalLink>
   </p>
-</Base>
+</BaseLayout>

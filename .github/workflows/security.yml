@@ -1,4 +1,4 @@
-name: Sécurité
+name: Security
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  dependances:
+  dependencies:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -21,12 +21,12 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: npm audit --audit-level=high
-      - run: npm audit signatures || echo "::warning::Signatures npm non vérifiables"
+      - run: npm audit signatures || echo "::warning::npm signatures could not be verified"
       - if: github.event_name == 'pull_request'
         uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
 
-  secrets:
-    name: Recherche de secrets
+  secret-scan:
+    name: Secret scan
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

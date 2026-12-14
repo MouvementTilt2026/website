@@ -2,6 +2,7 @@
 
 ## Contenu
 - `/robustasso/` : évaluation, matrice des risques, plan d'action, suites, impression PDF, export Excel.
+- Réorganisation en clean architecture (scores dans `domain/`), code et commentaires en anglais.
 - Application React intégrée à Astro ; suppression des composants et librairies inutilisés.
 - `xlsx` publié sur npm (0.18.5) est vulnérable et abandonné sur ce canal : le remplacer par une librairie maintenue, à fichier exporté équivalent.
 - React, Tailwind, graphiques : versions à jour.

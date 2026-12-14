@@ -1,4 +1,4 @@
-name: Mise en production
+name: Deploy
 
 on:
   push:

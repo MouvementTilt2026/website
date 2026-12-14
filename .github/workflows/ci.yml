@@ -8,8 +8,8 @@ permissions:
   contents: read
 
 jobs:
-  verifier:
-    name: Lint, types, tests, build
+  verify:
+    name: Lint, types, tests and build
     runs-on: ubuntu-latest
     env:
       SITE_URL: ${{ vars.SITE_URL }}
@@ -25,17 +25,17 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
-      - name: Parcours et accessibilité
+      - name: Journeys and accessibility
         run: |
           npx playwright install --with-deps chromium
           npm run test:e2e
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
-          name: rapport-playwright
+          name: playwright-report
           path: playwright-report/
           retention-days: 7
-      - name: Conserver le site construit
+      - name: Keep the built site
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site
@@ -43,7 +43,7 @@ jobs:
           retention-days: 3
 
   documentation:
-    name: Rappel documentation
+    name: Documentation reminder
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
@@ -57,5 +57,5 @@ jobs:
           changed=$(git diff --name-only "$BASE"...HEAD)
           if echo "$changed" | grep -qvE '^(src/content/|src/assets/|public/|docs/|tests/)' \
             && ! echo "$changed" | grep -qE '^(docs/|README\.md)'; then
-            echo "::warning::Code ou configuration modifié sans mise à jour de la documentation."
+            echo "::warning::Code or configuration changed without a documentation update."
           fi

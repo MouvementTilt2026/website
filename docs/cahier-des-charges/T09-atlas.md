@@ -2,7 +2,7 @@
 
 ## Contenu
 - `/atlas/` : carte, filtres, recherche, fiches, export CSV, téléchargements (PDF, zip), liens directs `#/asso/<slug>`.
-- Découpage du fichier unique en composants et données ; polices auto-hébergées.
+- Découpage du fichier unique : données, règles (`domain/atlas`) et composants ; polices auto-hébergées.
 - Aucune valeur saisie insérée en HTML sans échappement.
 
 ## Critères d'acceptation

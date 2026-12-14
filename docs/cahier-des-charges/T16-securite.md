@@ -7,7 +7,7 @@
 - Vérifier la présence des mentions légales et de la politique de confidentialité.
 
 ## Limite
-GitHub Pages n'autorise pas les en-têtes HTTP (voir DAT §5).
+GitHub Pages n'autorise pas les en-têtes HTTP (voir DAT §6).
 
 ## À valider
 Accepter cette limite (recommandé) ou ajouter Cloudflare devant le site ?

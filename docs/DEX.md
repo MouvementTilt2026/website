@@ -10,7 +10,7 @@
 | Gandi | Domaine et DNS | À confirmer | 18/08/2027 |
 
 ## Mise en ligne
-- Tout commit sur `main` lance « Mise en production » (onglet *Actions*). Compter quelques minutes.
+- Tout commit sur `main` lance « Deploy » (onglet *Actions*). Compter quelques minutes.
 - En cas d'échec, **le site reste dans sa version précédente**. GitHub envoie un e-mail à l'auteur.
 - Version en ligne : `https://<site>/version.json`.
 
@@ -24,8 +24,8 @@ Depuis le site GitHub : ouvrir la pull request fusionnée, bouton *Revert*.
 ## Surveillance hebdomadaire
 | Quoi | Où |
 |---|---|
-| Vulnérabilités | workflow « Sécurité », alertes Dependabot |
-| Performance, accessibilité, liens morts | workflow « Qualité du site en ligne » |
+| Vulnérabilités | workflow « Security », alertes Dependabot |
+| Performance, accessibilité, liens morts | workflow « Live site quality » |
 | Mises à jour | pull requests Dependabot : fusionner si la CI est verte |
 
 GitHub désactive les tâches planifiées d'un dépôt public sans activité depuis 60 jours : les réactiver dans *Actions*.

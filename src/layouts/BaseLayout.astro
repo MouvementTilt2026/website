@@ -1,0 +1,39 @@
+---
+import SeoHead from '../components/seo/SeoHead.astro';
+import SkipLink from '../components/ui/SkipLink.astro';
+import { buildPageTitle } from '../domain/seo/page-title';
+import { isIndexingDisabled } from '../infrastructure/config/environment';
+import { getSiteSettings } from '../infrastructure/content/settings-repository';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const site = await getSiteSettings();
+const { title, description = site.description, noindex = false } = Astro.props;
+const mainId = 'contenu';
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <SeoHead
+      title={buildPageTitle(site.name, title)}
+      description={description}
+      canonical={new URL(Astro.url.pathname, Astro.site)}
+      noindex={noindex || isIndexingDisabled()}
+    />
+  </head>
+  <body>
+    <SkipLink targetId={mainId} />
+    <main id={mainId}>
+      <slot />
+    </main>
+  </body>
+</html>

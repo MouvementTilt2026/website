@@ -1,11 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-// Ajouter ici une page par gabarit (pas chaque article ni chaque membre).
-const gabarits = ['/', '/404'];
+const onePagePerTemplate = ['/', '/404'];
 
-for (const url of gabarits) {
-  test(`${url} : aucune violation WCAG 2.1 AA détectable`, async ({ page }) => {
+for (const url of onePagePerTemplate) {
+  test(`${url} has no detectable WCAG 2.1 AA violation`, async ({ page }) => {
     await page.goto(url);
     const { violations } = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
@@ -16,7 +15,7 @@ for (const url of gabarits) {
   });
 }
 
-test('le lien d’évitement mène au contenu', async ({ page }) => {
+test('skip link is the first focusable element', async ({ page }) => {
   await page.goto('/');
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Aller au contenu' })).toBeFocused();

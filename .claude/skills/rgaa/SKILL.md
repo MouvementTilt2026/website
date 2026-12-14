@@ -18,7 +18,7 @@ description: Règles d'accessibilité RGAA 4.1 à appliquer quand on crée ou mo
 - Vidéo : titre sur l'`iframe`, sous-titres ou transcription.
 
 ## Vérifier
-- Automatique : `docker compose --profile test run --rm e2e` (axe). Ajouter un gabarit nouveau à la liste de `tests/e2e/accessibilite.spec.ts`.
+- Automatique : `docker compose --profile test run --rm e2e` (axe). Ajouter un gabarit nouveau à la liste de `tests/e2e/accessibility.spec.ts`.
 - L'automatique ne couvre qu'une partie du RGAA : contrôler aussi au clavier, au zoom 200 % et en 320 px de large.
 
 ## Design

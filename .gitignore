@@ -8,5 +8,4 @@ playwright-report/
 .env.*
 !.env.example
 .claude/settings.local.json
-# copié depuis node_modules par scripts/copy-cms.mjs
 public/admin/sveltia-cms.js
