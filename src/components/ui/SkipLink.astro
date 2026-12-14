@@ -6,6 +6,9 @@ interface Props {
 const { targetId } = Astro.props;
 ---
 
-<a class="sr-only focus:not-sr-only" href={`#${targetId}`}>
+<a
+  class="focus:bg-fluo sr-only focus:not-sr-only focus:absolute focus:z-[1000] focus:p-4 focus:text-black"
+  href={`#${targetId}`}
+>
   Aller au contenu
 </a>

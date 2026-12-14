@@ -15,7 +15,7 @@
 
 ## Points d'attention
 - Dépôt public : code, contenu et brouillons sont visibles de tous.
-- La police **ES Rebond Grotesque** est commerciale : vérifier que la licence autorise sa présence dans un dépôt public.
+- La police **ES Rebond Grotesque** est commerciale : elle reste hors du dépôt, fournie par le secret `ES_REBOND_FONT_BASE64` (voir le README). La licence doit couvrir l’usage web.
 - Après la bascule, une publication est directement en production : les vérifications se font en local, et la CI bloque un contenu invalide.
 
 ## Critères d'acceptation

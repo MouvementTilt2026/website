@@ -1,0 +1,23 @@
+{
+  "name": "Les structures qui peuvent m’aider",
+  "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod  tempor incididunt ut labore .",
+  "seoText": "Bénéficiez d’un accompagnement adapté pour engager ou structurer la transition écologique de votre organisation. Des acteurs spécialisés (comme le Mouvement Tilt ;)) vous apportent méthodes, appui stratégique et ressources pour passer de l’intention à l’action, à votre rythme et selon vos besoins.",
+  "mainLevel": false,
+  "order": 3,
+  "links": [
+    {
+      "name": "Ressources pour l’ESS en transition",
+      "source": "CRDLA - Transformation écologique",
+      "description": "Cette page du Centre de ressources DLA (Dispositif Local d’Accompagnement) dédié à la transformation écologique rassemble une sélection riche de guides, outils, études et retours d’expérience pour accompagner les structures de l’économie sociale et solidaire dans leur transition. Elle est conçue pour aider les accompagnateurs, porteurs de projets et responsables associatifs à mieux comprendre les enjeux environnementaux et à structurer leur démarche.\n\n<br>\n\nOrganisée par thématiques (gouvernance, modèles économiques, bilan carbone, numérique responsable…), cette base documentaire constitue un véritable point d’appui pour avancer de manière concrète et outillée. Une ressource incontournable pour ancrer durablement l’écologie dans les stratégies des acteurs de l’intérêt général",
+      "url": "https://crdla-transformation-ecologique.org/ressources/",
+      "tags": ["diagnostic-initial", "plan-d-action", "mesure"]
+    },
+    {
+      "name": "Faire de la transition écologique, un bien commun.",
+      "source": "MOUVEMENT TILT - Accompagnement à la transformation écologique",
+      "description": "Le Mouvement Tilt accompagne les structures de l’intérêt général – associations et fondations – dans leur transformation écologique, en les aidant à repenser leurs pratiques, leurs missions et leurs modèles à la lumière des limites planétaires. En mobilisant mécènes, experts et acteurs de terrain, le Mouvement Tilt crée des passerelles, partage des ressources et anime des parcours collectifs pour faire évoluer durablement les manières d’agir au service du vivant.\n\n<br>\n\nPensé comme un espace d’élan, d’apprentissage et d’alliances, le Mouvement Tilt vise à renforcer les capacités des acteurs engagés et à soutenir les dynamiques de convergence entre social et écologie. Le site est une viritable bibliothèque de ressources, d'outils et de propositions pour embarquer tous ceux qui veulent faire basculer leur organisation vers une action plus juste, durable et systémique.",
+      "url": "https://mouvement-tilt.com/",
+      "tags": ["diagnostic-initial", "mesure", "plan-d-action", "sensibilisation"]
+    }
+  ]
+}

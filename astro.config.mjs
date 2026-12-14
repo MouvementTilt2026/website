@@ -8,7 +8,7 @@ export default defineConfig({
   base: process.env.BASE_PATH || '/',
   trailingSlash: 'ignore',
   integrations: [sitemap()],
-  vite: { plugins: [tailwindcss()] },
+  vite: { plugins: [tailwindcss()], build: { assetsInlineLimit: 0 } },
   // GitHub Pages cannot send HTTP headers, so the CSP is delivered as a <meta> tag.
   security: {
     csp: {

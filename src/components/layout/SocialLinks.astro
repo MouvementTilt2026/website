@@ -1,0 +1,36 @@
+---
+import LinkedInIcon from '../../assets/icons/linkedin.svg';
+import YouTubeIcon from '../../assets/icons/youtube.svg';
+import type { Social, SocialNetwork } from '../../domain/navigation/navigation';
+import Link from '../ui/Link.astro';
+
+interface Props {
+  socials: Social[];
+}
+
+const { socials } = Astro.props;
+const icons: Partial<Record<SocialNetwork, typeof LinkedInIcon>> = {
+  linkedin: LinkedInIcon,
+  youtube: YouTubeIcon,
+};
+const names: Record<SocialNetwork, string> = {
+  linkedin: 'LinkedIn',
+  instagram: 'Instagram',
+  youtube: 'YouTube',
+  x: 'X',
+};
+---
+
+<ul class="text-fluo flex items-center gap-2 text-[30px] md:text-[2vw] 2xl:text-[30px]">
+  {socials.map(({ network, url }) => {
+    const Icon = icons[network];
+    return (
+      <li>
+        <Link href={url} class="block">
+          {Icon && <Icon aria-hidden="true" width="1em" height="1em" />}
+          <span class:list={{ 'sr-only': Icon }}>{names[network]}</span>
+        </Link>
+      </li>
+    );
+  })}
+</ul>

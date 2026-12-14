@@ -15,6 +15,8 @@ concurrency:
 jobs:
   ci:
     uses: ./.github/workflows/ci.yml
+    secrets:
+      ES_REBOND_FONT_BASE64: ${{ secrets.ES_REBOND_FONT_BASE64 }}
 
   deploy:
     needs: ci

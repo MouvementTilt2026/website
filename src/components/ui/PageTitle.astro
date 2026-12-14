@@ -1,0 +1,15 @@
+---
+import Wrapper from './Wrapper.astro';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<Wrapper class="py-20">
+  <h1 class="font-esRebond text-[24px] leading-none font-bold md:text-[4.444vw] 2xl:text-[64px]">
+    {title}
+  </h1>
+</Wrapper>

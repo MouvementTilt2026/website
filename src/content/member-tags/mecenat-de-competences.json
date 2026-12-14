@@ -1,0 +1,7 @@
+{
+  "name": "Mécénat de compétences",
+  "kind": "other",
+  "description": "Distingue les partenaires qui mobilisent leurs équipes pour apporter expertises et savoir-faire au service des associations accompagnées par le Mouvement Tilt.",
+  "order": 1,
+  "icon": "/src/assets/uploads/mecenat.svg"
+}

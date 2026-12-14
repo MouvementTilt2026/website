@@ -1,0 +1,41 @@
+---
+import type { CallToActionContent } from '../../domain/blocks/call-to-action';
+import Button from '../ui/Button.astro';
+import Wrapper from '../ui/Wrapper.astro';
+import CallToActionLines from './CallToActionLines.astro';
+
+type Props = CallToActionContent;
+
+const { title, accent, text, buttons, dark = false, decorationColor } = Astro.props;
+const lineColor =
+  decorationColor === 'kaki' ? 'text-paleGreen' : dark ? 'text-lightGreen' : 'text-deepGreen';
+---
+
+<section
+  class:list={[
+    'md:py-vw-80 relative overflow-hidden pt-8 pb-20 2xl:py-20',
+    dark ? 'bg-deepGreen' : 'bg-lightGreen',
+  ]}
+>
+  <Wrapper class="relative flex flex-col items-center justify-between md:flex-row">
+    <div class:list={['mb-12 md:mb-0 md:w-1/2 md:text-left', accent ? 'text-left' : 'text-center']}>
+      <h2 class="font-esRebond md:text-vw-24 text-[20px] 2xl:text-[24px]">{title}</h2>
+      {accent && (
+        <p class="font-esRebond text-acide md:text-vw-24 mt-5 text-[20px] 2xl:text-[24px]">
+          {accent}
+        </p>
+      )}
+      {text && (
+        <p class="md:mt-vw-16 md:text-vw-16 mt-4 text-[14px] 2xl:mt-4 2xl:text-[16px]">{text}</p>
+      )}
+    </div>
+    <div class="relative w-full text-center md:w-1/2">
+      <div class="relative z-10">
+        {buttons.map((button) => (
+          <Button {...button} style="fullAcide" />
+        ))}
+      </div>
+      <CallToActionLines class={lineColor} />
+    </div>
+  </Wrapper>
+</section>

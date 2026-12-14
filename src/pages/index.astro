@@ -1,11 +1,11 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import PageTitle from '../components/ui/PageTitle.astro';
 import { getSiteSettings } from '../infrastructure/content/settings-repository';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
-const site = await getSiteSettings();
+const site = getSiteSettings();
 ---
 
 <BaseLayout>
-  <h1>{site.name}</h1>
-  <p>{site.description}</p>
+  <PageTitle title={site.name} />
 </BaseLayout>

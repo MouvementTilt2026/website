@@ -1,9 +1,13 @@
 ---
+import Footer from '../components/layout/Footer.astro';
+import Header from '../components/layout/Header.astro';
 import SeoHead from '../components/seo/SeoHead.astro';
 import SkipLink from '../components/ui/SkipLink.astro';
 import { buildPageTitle } from '../domain/seo/page-title';
+import { withBase } from '../domain/url/with-base';
 import { isIndexingDisabled } from '../infrastructure/config/environment';
-import { getSiteSettings } from '../infrastructure/content/settings-repository';
+import { markdownToHtml } from '../infrastructure/content/markdown';
+import { getFooter, getMenu, getSiteSettings } from '../infrastructure/content/settings-repository';
 import '../styles/global.css';
 
 interface Props {
@@ -12,9 +16,11 @@ interface Props {
   noindex?: boolean;
 }
 
-const site = await getSiteSettings();
+const site = getSiteSettings();
+const footer = getFooter();
 const { title, description = site.description, noindex = false } = Astro.props;
 const mainId = 'contenu';
+const asset = (path: string) => withBase(import.meta.env.BASE_URL, path);
 ---
 
 <!doctype html>
@@ -23,6 +29,9 @@ const mainId = 'contenu';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#1A2F2F" />
+    <link rel="icon" href={asset('/favicon.ico')} sizes="48x48" />
+    <link rel="icon" href={asset('/icon.svg')} type="image/svg+xml" />
     <SeoHead
       title={buildPageTitle(site.name, title)}
       description={description}
@@ -32,8 +41,12 @@ const mainId = 'contenu';
   </head>
   <body>
     <SkipLink targetId={mainId} />
-    <main id={mainId}>
-      <slot />
-    </main>
+    <div class="border-lightGreen relative mx-auto w-full max-w-[1440px] border-x">
+      <Header entries={getMenu()} />
+      <main id={mainId}>
+        <slot />
+      </main>
+      <Footer content={footer} legalHtml={markdownToHtml(footer.legal)} />
+    </div>
   </body>
 </html>

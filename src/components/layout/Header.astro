@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/brand/logo.svg';
+import CloseIcon from '../../assets/icons/close.svg';
+import MenuIcon from '../../assets/icons/menu.svg';
+import type { MenuEntry } from '../../domain/navigation/navigation';
+import Link from '../ui/Link.astro';
+import Wrapper from '../ui/Wrapper.astro';
+import MainNavigation from './MainNavigation.astro';
+
+interface Props {
+  entries: MenuEntry[];
+}
+
+const { entries } = Astro.props;
+const menuId = 'menu-principal';
+---
+
+<header class="group/header sticky top-0 z-[999] w-full" data-menu>
+  <div class="bg-deepGreen relative mx-auto w-full max-w-[1440px]">
+    <Wrapper class="md:h-vw-80 flex h-[64px] justify-between md:items-stretch 2xl:h-20">
+      <div class="flex items-center">
+        <Link href="/" class="relative z-20">
+          <Image
+            src={logo}
+            alt="Le Mouvement Tilt, accueil"
+            loading="eager"
+            class="md:h-[3.472vw] h-[32px] w-auto 2xl:h-[50px]"
+          />
+        </Link>
+      </div>
+      <div
+        id={menuId}
+        class="bg-deepGreen invisible absolute top-0 left-0 z-10 flex h-screen w-full flex-col items-center justify-start overflow-y-auto pb-12 opacity-0 transition-all duration-300 group-data-open/header:visible group-data-open/header:opacity-100 md:visible md:relative md:h-auto md:w-auto md:justify-center md:overflow-visible md:pb-0 md:opacity-100"
+      >
+        <div class="bg-deepGreen sticky top-0 left-0 z-10 h-[64px] w-full shrink-0 md:hidden"></div>
+        <MainNavigation entries={entries} />
+      </div>
+      <div class="relative z-20 flex h-full items-center justify-center md:hidden">
+        <button
+          type="button"
+          class="text-acide flex items-center gap-1 uppercase"
+          aria-expanded="false"
+          aria-controls={menuId}
+          data-menu-toggle
+        >
+          Menu
+          <span class="text-[25px] group-data-open/header:hidden">
+            <MenuIcon aria-hidden="true" width="25" height="16" />
+          </span>
+          <span class="hidden text-[25px] group-data-open/header:block">
+            <CloseIcon aria-hidden="true" width="1em" height="1em" />
+          </span>
+        </button>
+      </div>
+    </Wrapper>
+  </div>
+</header>
+
+<script src="./menu.client.ts"></script>

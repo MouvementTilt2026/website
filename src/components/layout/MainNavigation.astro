@@ -1,0 +1,31 @@
+---
+import type { MenuEntry } from '../../domain/navigation/navigation';
+import Link from '../ui/Link.astro';
+import SubMenu from './SubMenu.astro';
+
+interface Props {
+  entries: MenuEntry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<nav
+  aria-label="Menu principal"
+  class="text-fluo md:text-vw-16 flex w-[85%] flex-col gap-[3.556vw] text-[20px] uppercase md:h-full md:w-auto md:flex-row md:items-stretch 2xl:gap-[48.5px] 2xl:text-[16px]"
+>
+  <Link href="/" class="md:hidden">
+    Accueil
+  </Link>
+  {entries.map((entry, index) =>
+    entry.links?.length ? (
+      <SubMenu id={`sous-menu-${index}`} label={entry.label} links={entry.links} />
+    ) : (
+      <div class="relative flex items-center">
+        <Link href={entry.href ?? '/'} class="text-nowrap">
+          {entry.label}
+        </Link>
+      </div>
+    ),
+  )}
+</nav>

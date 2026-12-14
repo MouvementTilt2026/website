@@ -1,0 +1,7 @@
+{
+  "name": "Membre Marbre",
+  "kind": "rank",
+  "description": "Soutien financier : à partir de 50 000 € annuels pluriannuels \nET / OU\nEngagement humain : implication très forte et durable dans la gouvernance stratégique, mobilisation d’équipes ou apport continu et conséquent d’expertises en pro-bono",
+  "order": 3,
+  "icon": "/src/assets/uploads/marbre.svg"
+}

@@ -1,13 +1,19 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { z } from 'astro/zod';
+import * as collection from './infrastructure/content/schemas/collections';
 
-const settings = defineCollection({
-  loader: glob({ pattern: '*.json', base: './src/content/settings' }),
-  schema: z.object({
-    name: z.string().min(1),
-    description: z.string().min(50).max(160),
+const folder = (name: string) => glob({ pattern: '*.json', base: `./src/content/${name}` });
+
+export const collections = {
+  pages: defineCollection({ loader: folder('pages'), schema: collection.page }),
+  posts: defineCollection({ loader: folder('posts'), schema: collection.post }),
+  members: defineCollection({ loader: folder('members'), schema: collection.member }),
+  associations: defineCollection({
+    loader: folder('associations'),
+    schema: collection.association,
   }),
-});
-
-export const collections = { settings };
+  memberTags: defineCollection({ loader: folder('member-tags'), schema: collection.memberTag }),
+  postTags: defineCollection({ loader: folder('post-tags'), schema: collection.tag }),
+  resourceTags: defineCollection({ loader: folder('resource-tags'), schema: collection.tag }),
+  resources: defineCollection({ loader: folder('resources'), schema: collection.resource }),
+};

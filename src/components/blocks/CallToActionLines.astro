@@ -1,0 +1,38 @@
+---
+import { narrowLines, wideLines } from './call-to-action-lines';
+
+interface Props {
+  class: string;
+}
+
+const { class: color } = Astro.props;
+---
+
+<div
+  class:list={[
+    'draw-lines absolute top-1/2 left-[25%] z-0 hidden w-[43.194vw] -translate-y-[42%] md:block',
+    color,
+  ]}
+  data-draw-on-view
+>
+  <svg viewBox="0 0 637 340" fill="none" stroke="currentColor" stroke-width="18" aria-hidden="true">
+    {wideLines.map((d) => (
+      <path d={d} pathLength="1" data-draw />
+    ))}
+  </svg>
+</div>
+<div
+  class:list={[
+    'draw-lines absolute -bottom-[20%] left-0 z-0 w-full translate-y-full md:hidden',
+    color,
+  ]}
+  data-draw-on-view
+>
+  <svg viewBox="0 0 358 112" fill="none" stroke="currentColor" stroke-width="12" aria-hidden="true">
+    {narrowLines.map(({ d, animated }) => (
+      <path d={d} pathLength="1" data-draw={animated ? '' : undefined} />
+    ))}
+  </svg>
+</div>
+
+<script src="./draw-on-view.client.ts"></script>

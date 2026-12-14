@@ -1,0 +1,10 @@
+{
+  "name": "Fondation Caritas France",
+  "summary": "La Fondation Caritas France est la première fondation abritante dédiée à la lutte contre la pauvreté et l’exclusion",
+  "website": "https://www.fondationcaritasfrance.org/",
+  "tiltText": "Créée en 2009 par le Secours Catholique, la Fondation Caritas France est une fondation reconnue d’utilité publique et abritante.\n\nElle complète les moyens d’action du Secours Catholique pour lutter plus efficacement et durablement contre les inégalités et les situations d’exclusion en France et dans le monde, notamment en permettant à des familles de créer leurs propres fondations.\n\nVéritable « conseillère en gestion de générosité », la Fondation Caritas France accompagne plus de 100 fondateurs abrités sous son égide dans la concrétisation de leurs projets.\n\nEn parallèle, elle finance et conseille des initiatives de lutte contre la pauvreté en France et à l’international : projets répondant aux besoins essentiels des personnes les plus fragiles, projets innovants, initiatives de l’Économie Sociale et Solidaire… Depuis 2009, plus de 43 millions d’euros ont ainsi été consacrés au financement de projets.",
+  "joinedYear": "2024",
+  "order": 4,
+  "logo": "/src/assets/uploads/caritas.webp",
+  "tags": ["membre-granite"]
+}

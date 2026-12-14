@@ -1,0 +1,20 @@
+---
+import type { NavigationLink } from '../../domain/navigation/navigation';
+import Link from '../ui/Link.astro';
+
+interface Props {
+  links: NavigationLink[];
+}
+
+const { links } = Astro.props;
+---
+
+<ul class="text-acide md:gap-vw-24 md:text-vw-16 flex flex-1 flex-col items-start gap-4 text-[16px] uppercase 2xl:gap-6 2xl:text-[16px]">
+  {links.map((link) => (
+    <li>
+      <Link href={link.href} class="text-nowrap">
+        {link.label}
+      </Link>
+    </li>
+  ))}
+</ul>

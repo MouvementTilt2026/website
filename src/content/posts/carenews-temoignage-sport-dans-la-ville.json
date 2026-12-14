@@ -1,0 +1,19 @@
+{
+  "title": "Témoignage de Sport dans la Ville (Carenews)",
+  "createdAt": "2026-01-13T15:52:25.371Z",
+  "publishedAt": "2026-12-02T10:20:18.048Z",
+  "draft": false,
+  "thumbnail": "/src/assets/uploads/image-sport-dans-la-ville.webp",
+  "tags": ["temoignages"],
+  "blocks": [
+    {
+      "type": "image",
+      "image": "/src/assets/uploads/image-sport-dans-la-ville-2.webp",
+      "caption": "Atelier de permaculture avec les jeunes de Sport dans la Ville lors d'un séjour dans le centre de vacances et de formation du Domain de Chabotte, en Drôme Provençale. Crédit : Sport dans la ville"
+    },
+    {
+      "type": "text",
+      "text": "\"**Sport dans la Ville : Quand le sport s’ouvre à la transition écologique avec le Mouvement Tilt !**\n\nDepuis près de 30 ans, Sport dans la Ville agit pour l’insertion sociale et professionnelle des jeunes des quartiers à travers le sport. L’association, présente sur 80 terrains dans 40 villes françaises, a toujours eu un objectif clair : utiliser le sport comme levier d’émancipation et d’ouverture. Mais depuis peu, un nouveau terrain de jeu s’ouvre à elle : celui de la transition écologique. Accompagnée par le Mouvement Tilt, elle fait entrer l’écologie dans le vestiaire du sport.\"\n\n<br>\n\n**👉 Retrouvez l'article complet de Carenews publié par la Fondation groupe EDF le 12 janvier 2026** [**ici**](https://www.carenews.com/fondation-groupe-edf/news/sport-dans-la-ville-quand-le-sport-s-ouvre-a-la-transition-ecologique)**.**"
+    }
+  ]
+}

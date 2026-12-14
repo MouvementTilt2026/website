@@ -1,0 +1,7 @@
+{
+  "name": "Membre Granite",
+  "kind": "rank",
+  "description": "Soutien financier : à partir de 30 000 € annuels en pluriannuel \nET / OU\nEngagement humain : participation active à la gouvernance, membre du CA, implication forte dans des groupes de travail, apport d’expertise en pro bono.",
+  "order": 4,
+  "icon": "/src/assets/uploads/granite.svg"
+}

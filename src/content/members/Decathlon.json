@@ -1,0 +1,10 @@
+{
+  "name": "Fondation Decathlon",
+  "summary": "La Fondation Decathlon a pour objectif de rendre les bienfaits du sport accessibles aux personnes en situation de vulnérabilité.",
+  "website": "https://www.fondationdecathlon.com/",
+  "tiltText": "Créée en 2005, la Fondation Decathlon a pour mission de rendre accessibles les bienfaits du sport aux personnes en situation de vulnérabilité. Elle agit localement aux côtés d’associations, avec l’implication durable des collaborateurs de Decathlon, convaincus que le sport est un levier puissant pour favoriser l’inclusion et la solidarité.\n\nLa Fondation considère que, lorsqu’il est associé à l’éducation et au soutien social, le sport a un réel pouvoir de transformation pour les personnes fragilisées. En cohérence avec les Objectifs de Développement Durable (ODD), elle priorise désormais trois grands axes d’intervention : l’inclusion des jeunes, l’émancipation des filles et des femmes, ainsi que l’amélioration de la santé des personnes vulnérables.",
+  "joinedYear": "2025",
+  "order": 15,
+  "logo": "/src/assets/uploads/decathlon-foundation-blanc.webp",
+  "tags": ["membre-gres"]
+}

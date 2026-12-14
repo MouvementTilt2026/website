@@ -1,0 +1,44 @@
+{
+  "name": "Formation Gratuites",
+  "pageTitle": "Transition écologique : les formations gratuites",
+  "seoText": "Formez-vous gratuitement aux grands enjeux écologiques grâce à des contenus accessibles gratuitement en ligne. Climat, biodiversité, énergie, limites planétaires ou transformation des organisations : développez une culture commune et systémique pour engager durablement votre structure dans la transition.\n\n<br>\n\n<br>",
+  "mainLevel": false,
+  "order": 10,
+  "links": [
+    {
+      "name": "Quelles pistes de solutions pour un monde soutenable ?",
+      "source": "Learning Planet Institute",
+      "description": "Cette ressource proposée par le Learning Planet Institute explore les grandes transitions à engager pour construire un monde soutenable. À travers une approche systémique, elle met en lumière les leviers d’action possibles face aux crises écologiques, sociales et démocratiques, en s’appuyant sur des travaux de recherche, des initiatives inspirantes et des réflexions interdisciplinaires.\n\n<br>\n\nElle constitue un point de départ stimulant pour toute organisation souhaitant mieux comprendre les enjeux globaux et s’inscrire dans une dynamique de transformation profonde. Une lecture accessible et structurante, utile pour élargir ses repères et nourrir la vision de long terme de toute démarche associative engagée.",
+      "url": "https://www.learningplanetinstitute.org/quelles-pistes-de-solutions-pour-un-monde-soutenable",
+      "tags": ["videos", "sensibilisation", "plan-d-action"]
+    },
+    {
+      "name": "Le B.A.-BA du climat et de la biodiversité",
+      "source": "CNED",
+      "description": "Le CNED propose un module gratuit et accessible à tous pour comprendre les fondamentaux du changement climatique et de l’érosion de la biodiversité. À travers des contenus pédagogiques clairs et interactifs, cette ressource permet de s’approprier les notions-clés, les causes, les impacts et les enjeux de ces deux grandes crises écologiques.\n\n<br>\n\nC’est un excellent point d’entrée pour toute personne ou structure associative souhaitant initier une démarche de sensibilisation ou monter en compétence sur les bases scientifiques et les ordres de grandeur liés à la transition écologique. Idéal pour démarrer, aligner les équipes et ancrer une culture commune.",
+      "url": "https://www.cned.fr/transition-ecologique/ba-ba-du-climat-et-de-la-biodiversite",
+      "tags": ["multi-media", "sensibilisation"]
+    },
+    {
+      "name": "Comprendre les enjeux de l’Anthropocène",
+      "source": "Anthropocene.info",
+      "description": "Anthropocene.info est une plateforme de vulgarisation scientifique qui décrypte les grands enjeux liés à l’Anthropocène, cette ère géologique marquée par l’impact massif des activités humaines sur la planète. Elle propose des contenus accessibles, visuels et documentés pour mieux comprendre les dynamiques environnementales, sociales et économiques de notre époque.\n\n<br>\n\nPensée comme une porte d’entrée vers la complexité du monde contemporain, cette ressource offre des repères solides pour nourrir la réflexion stratégique des structures engagées dans la transition écologique. Un outil précieux pour renforcer la culture écologique commune et élargir le champ de conscience.",
+      "url": "https://www.anthropocene.info/earth-statement.html",
+      "tags": ["videos", "infographies", "sensibilisation"]
+    },
+    {
+      "name": "MOOC Energie Climat",
+      "source": "Avenir Climatique",
+      "description": "Ce module de formation en ligne développé par Avenir Climatique propose un parcours pédagogique clair et structuré pour comprendre les liens entre consommation d’énergie, émissions de gaz à effet de serre et changement climatique. Il s’adresse à toutes celles et ceux qui souhaitent acquérir une vision d’ensemble des enjeux climatiques et énergétiques actuels.\n\n<br>\n\nAdapté aux débutants comme aux curieux plus avancés, ce MOOC offre une base solide pour engager une réflexion collective au sein des associations et pour mieux orienter ses choix en matière de transition écologique. Une ressource incontournable pour monter en compétence de façon autonome et engagée.",
+      "url": "https://avenirclimatique.org/mooc-energie-climat/",
+      "tags": ["videos", "sensibilisation", "plan-d-action"]
+    },
+    {
+      "name": "Comprendre la crise climatique et réinventer l’entreprise",
+      "source": "C3D",
+      "description": "Conçu par le C3D en partenariat avec des experts de la transition, ce MOOC invite à prendre la mesure de la crise écologique et à repenser en profondeur le rôle des organisations. Il s’adresse principalement aux professionnels, mais reste accessible à toute structure souhaitant s’engager dans une démarche de transformation.\n\n<br>\n\nÀ travers une approche systémique et concrète, ce parcours propose des clés de lecture pour mieux comprendre les limites planétaires, les enjeux climatiques et les responsabilités des acteurs économiques. Un outil structurant pour initier un changement de culture et questionner le sens de l’action dans un monde en transition.",
+      "url": "https://www.cddd.fr/mooc-comprendre-crise-ecologique-reinventer-entreprise-c3d-pre/",
+      "tags": ["videos", "sensibilisation", "plan-d-action"]
+    }
+  ]
+}

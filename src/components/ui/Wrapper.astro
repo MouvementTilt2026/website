@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'div'>;
+
+const { class: className, ...attributes } = Astro.props;
+---
+
+<div class:list={['w-full px-[5.556vw] 2xl:px-[80px]', className]} {...attributes}>
+  <slot />
+</div>

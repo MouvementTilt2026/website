@@ -10,6 +10,11 @@
 Les deux articles dépubliés sont migrés **en brouillon** : éditables, absents du site et du sitemap. Le dépôt étant public, leur texte y reste lisible.
 
 ## Critères d'acceptation
-- [ ] Même nombre d'éléments par type qu'à la source
-- [ ] Aucune image manquante, aucune adresse S3 ou ImageKit restante
-- [ ] Le build échoue sur un contenu invalide, avec un message compréhensible
+- [x] Même nombre d'éléments par type qu'à la source
+- [x] Aucune image manquante, aucune adresse S3 ou ImageKit restante
+- [x] Le build échoue sur un contenu invalide, avec un message compréhensible
+
+## Réalisé
+4 pages, 6 articles et 2 brouillons, 17 membres, 31 associations, 13 rubriques de ressources, 178 images.
+
+Seule correction apportée au contenu : les adresses web sans `https://` ou précédées d’une espace, qui menaient à des liens cassés.

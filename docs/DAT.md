@@ -22,6 +22,8 @@ Visiteur ◄── mouvement-tilt.com ◄── GitHub Pages (fichiers statiques
 | Styles | Tailwind CSS 4 | Le site d'origine utilise Tailwind |
 | Contenu | Fichiers dans `src/content/`, schémas Zod | Versionné ; une saisie invalide bloque la mise en ligne |
 | Administration | Sveltia CMS, auto-hébergé | Formulaires sans serveur |
+| Police Poppins | `@fontsource/poppins`, auto-hébergée | Aucun appel à Google |
+| Texte enrichi | Markdown, rendu par `marked` au build | Lisible et modifiable dans l’administration |
 | Images | `src/assets/`, converties en webp (Sveltia à l'envoi, Astro au build) | Pas de S3 ni d'ImageKit |
 | Hébergement | GitHub Pages | Gratuit pour un dépôt public |
 | Développement | Docker Compose, Node 26 LTS | Même environnement partout |
@@ -46,6 +48,20 @@ pages / layouts ──► infrastructure ──► application ──► domain
 
 `content.config.ts` (schémas) reste à la racine de `src/`, imposé par Astro. ESLint bloque les imports qui franchissent ces frontières. Design en Tailwind, jetons dans `src/styles/global.css`. Code en anglais.
 
+### Contenu
+
+| Dossier de `src/content/` | Contenu |
+|---|---|
+| `pages/` | Une page par fichier, composée de blocs (`type`) |
+| `posts/` | Actualités, blocs de texte et d’image ; `draft` masque l’article |
+| `members/`, `associations/`, `resources/` | Une fiche par fichier |
+| `member-tags/`, `post-tags/`, `resource-tags/` | Catégories |
+| `settings/` | Réglages, menu, pied de page, bandeau, textes de rubriques |
+
+Les collections sont validées par `content.config.ts`, les réglages par `infrastructure/content/settings-repository.ts`. Les champs sont décrits deux fois, à tenir alignés : `infrastructure/content/schemas/` et `public/admin/config.yml`. Les images sont dans `src/assets/uploads/`.
+
+**Police ES Rebond Grotesque** : commerciale, elle n’est pas dans le dépôt. `scripts/install-font.mjs` la recrée au build depuis le secret GitHub `ES_REBOND_FONT_BASE64`. Le site publié sert ce fichier aux visiteurs : la licence doit couvrir l’usage web.
+
 ## 5. Adresses cibles
 
 | Adresse | Contenu |
@@ -62,7 +78,7 @@ Hors périmètre, restent des liens externes : `ressources.`, `tilters.`, LearnW
 
 ## 6. Sécurité
 
-- Aucun serveur applicatif, base de données ni secret en production.
+- Aucun serveur applicatif, base de données ni secret en production. Le seul secret de la CI est la police (§ 3).
 - CSP posée en `<meta>` par Astro (`astro.config.mjs`), sauf sur `/admin` (ticket T16).
 - **Limite de GitHub Pages** : pas d'en-têtes HTTP personnalisés. `frame-ancestors`, `X-Frame-Options`, `Permissions-Policy` ne peuvent pas être posés. Les obtenir demanderait un intermédiaire (ex. Cloudflare).
 - Écriture du contenu : droits GitHub. La double authentification est à exiger sur l'organisation.

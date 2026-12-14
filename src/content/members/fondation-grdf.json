@@ -1,0 +1,10 @@
+{
+  "name": "Fondation GRDF",
+  "summary": "La Fondation GRDF, pour un développement économique et social des territoires, soutenable et inclusif",
+  "website": "https://fondationgrdf.fr/",
+  "tiltText": "Abritée par la Fondation de France, la Fondation GRDF a été créée le 26 janvier 2020.\n\nElle a pour vocation de soutenir et d’accompagner des initiatives de développement économique et social d’intérêt général, en prise avec les enjeux, les besoins et les fragilités des territoires, afin de faire progresser l’inclusion et le développement durable.\n\nElle agit à travers quatre domaines d’action :\n\n\\- l’entrepreneuriat social ;\n\n\\- l’insertion sociale et professionnelle ;\n\n\\- les synergies entre les territoires ruraux et les territoires urbains ;\n\n\\- la transition écologique.\n\n<br>",
+  "joinedYear": "2024",
+  "order": 8,
+  "logo": "/src/assets/uploads/grdf.webp",
+  "tags": ["membre-granite"]
+}

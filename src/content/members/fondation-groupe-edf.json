@@ -1,0 +1,10 @@
+{
+  "name": "Fondation Groupe EDF",
+  "summary": "Dans un monde où trop de gens peinent à trouver leur place dans la société, la Fondation groupe EDF agit pour l'égalité des chances. Elle ouvre des portes à ceux qui veulent s’émanciper et les accompagne pour révéler leur potentiel.",
+  "website": "https://fondation.edf.com/",
+  "tiltText": "Depuis 1987, la Fondation agit pour une société plus juste et plus responsable. Ses champs d’intervention ont évolué en fonction des besoins de la société et des attentes des salariés du groupe. Devenue Fondation groupe EDF en 2020, elle est soutenue par quatre membres fondateurs : EDF SA, EDF Renouvelables, Dalkia et Enedis. \n\nAujourd’hui, elle s’engage résolument à « Éclairer les avenirs ».\n\nAvec ses équipes, elle aide des jeunes de tous horizons ainsi que des adultes en difficulté à révéler leur potentiel, en soutenant des associations engagées pour une société plus juste et plus responsable. Éducation, formation, éveil à l’esprit critique grâce à l’art et à la culture, écocitoyenneté.",
+  "joinedYear": "2024",
+  "order": 9,
+  "logo": "/src/assets/uploads/edf.webp",
+  "tags": ["membre-granite"]
+}

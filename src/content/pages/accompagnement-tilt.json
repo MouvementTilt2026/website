@@ -1,0 +1,223 @@
+{
+  "title": "L’accompagnement Tilt",
+  "blocks": [
+    {
+      "type": "callToAction",
+      "title": "Vous avez une question, un besoin particulier ou simplement envie d'échanger ?",
+      "dark": true,
+      "decorationColor": "normal",
+      "buttons": [
+        {
+          "label": "Contactez-nous !",
+          "href": "https://haphfh3nbbo.typeform.com/to/iua0TPuS",
+          "style": "fullAcide"
+        }
+      ]
+    },
+    {
+      "type": "hero2",
+      "title": "L’accompagnement Tilt",
+      "subtitle": "Pour le monde associatif",
+      "text": "Vous souhaitez intégrer durablement la question environnementale dans votre association pour mieux répondre aux attentes sociétales et à l’impératif écologique ?\n\nLe Mouvement Tilt vous propose des **accompagnements collectifs, gratuits, accessibles et adaptés aux réalités du monde associatif**, mené par un réseau d’experts, pour définir et déployer une véritable stratégie de transformation écologique et solidaire.\n\nRejoignez le Mouvement et amplifiez l’impact de vos actions en alliant objectifs sociaux, préservation et régénération des écosystèmes.\n\n**Pour ne rien manquer de nos accompagnements, évènements et nouvelles ressources, inscrivez-vous à notre infolettre :**",
+      "button": {
+        "label": "Recevoir les actualités",
+        "href": "https://haphfh3nbbo.typeform.com/to/iua0TPuS",
+        "style": "fullAcide"
+      },
+      "image": "/src/assets/uploads/cohorte-2.webp",
+      "secondImage": "/src/assets/uploads/20250626-134104.webp"
+    },
+    {
+      "type": "offers",
+      "title": "Pour intégrer l'environnement dans vos activités et trouver votre cap",
+      "subtitle": "Deux chemins qui font Tilt ",
+      "decoration": "path",
+      "cards": [
+        {
+          "title": "Tilt'Odyssée",
+          "subtitle": "#Collectif #Autonomie #Hybride #Gratuit",
+          "text": "7 mois minimum d’accompagnement à la transformation écologique et solidaire pour les associations d’intérêt général employeuses pouvant mobiliser 10 % d’un ETP.\n\nProchaines cohortes :\n\n• Cohorte 4 à partir de février 2027 à Lyon (recrutement en cours : lien ci-dessous)\n\n• Cohorte 5 à partir de septembre 2027 à Marseille (recrutement à partir de mars 2027)",
+          "tag": "2 jours / mois",
+          "button": {
+            "label": "REJOINDRE LA COHORTE 4",
+            "href": "https://canva.link/tilt-odyssee-c4",
+            "style": "fullAcide"
+          },
+          "illustration": "/src/assets/uploads/auto-stories-24dp-e8-eaed-fill-0-wght400-grad-0-opsz24-1-12.svg"
+        },
+        {
+          "title": "Tilt'Envol",
+          "subtitle": "#Collectif #Autonomie #En ligne #Gratuit",
+          "text": "6 mois d'accompagnement à la transformation écologique et solidaire pour les associations d'intérêt général de moins de 20 salariés ou non employeuses souhaitant établir un premier diagnostic et plan d’action.\n\nProchaines cohortes : \n\n• Cohorte 2 à partir de janvier 2027 en ligne (recrutement en cours : lien ci-dessous)\n\n• Cohorte 3 à partir de septembre 2027 en ligne (recrutement à partir de mars 2027)",
+          "tag": "4 heures / mois",
+          "button": {
+            "label": "REJOINDRE LA COHORTE 2",
+            "href": "https://canva.link/tilt-envol-c2",
+            "style": "fullAcide"
+          },
+          "illustration": "/src/assets/uploads/auto-stories-24dp-e8-eaed-fill-0-wght400-grad-0-opsz24-1-4.svg"
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "Les étapes clés de Tilt'Odyssée et Tilt'Envol",
+      "subtitle": "Ensemble, cheminons vers un futur désirable",
+      "dark": false,
+      "showDecoration": false,
+      "cards": [
+        {
+          "title": "1 - Sensibilisation",
+          "subtitle": "# Éveiller les consciences, réenchanter les possibles",
+          "text": "Un temps de formation dédié à engager intellectuellement et émotionnellement les participants dans le processus de transition.",
+          "image": "/src/assets/uploads/sensibilisation.svg"
+        },
+        {
+          "title": "2 - Diagnostic initial",
+          "subtitle": "#  Éclairer le présent, dessiner le chemin de la transformation",
+          "text": "Cette étape vise à mettre en lumière les actions menées, à comprendre les défis spécifiques de l'organisation et à évaluer sa maturité concernant les enjeux de la transition écologique.",
+          "image": "/src/assets/uploads/diag.svg"
+        },
+        {
+          "title": "3 - Mesure",
+          "subtitle": "# Mesurer pour agir, agir pour transformer",
+          "text": "Accompagnement et outils pour réaliser votre Bilan Carbone, une étape clé pour évaluer votre point de départ et planifier les prochaines étapes de votre transition écologique.",
+          "image": "/src/assets/uploads/mesure.svg"
+        },
+        {
+          "title": "4 - Plan d’action",
+          "subtitle": "# Se mettre en action avec enthousiasme",
+          "text": "Définition et mise en œuvre d'une stratégie de transition afin d’agir, pas à pas, pour conduire les transformations nécessaires.",
+          "image": "/src/assets/uploads/plan.svg"
+        }
+      ]
+    },
+    {
+      "type": "offers",
+      "title": "Pour se rencontrer et partager sur vos besoins",
+      "subtitle": "Et d'autres sentiers à explorer",
+      "decoration": "path",
+      "cards": [
+        {
+          "title": "1h pour Tilter",
+          "subtitle": "#Indiduel #Sur-mesure #En ligne #Gratuit",
+          "text": "Un projet, une question ou un besoin particulier pour faire avancer la transformation écologique et solidaire de votre association ?\n\nOu simplement l'envie d'échanger ?\n\nN'hésitez pas à nous contacter. Nous serons ravis de répondre à vos interrogations ou de vous orienter vers les bonnes ressources et partenaires.",
+          "tag": "Juste 1 heure",
+          "button": {
+            "label": "PRENDRE RENDEZ-VOUS",
+            "href": "https://airtable.com/appfdbp86uYIMGyPH/pag8RQAIyVQHyCLEd/form",
+            "style": "fullAcide"
+          },
+          "illustration": "/src/assets/uploads/auto-stories-24dp-e8-eaed-fill-0-wght400-grad-0-opsz24-1-5.svg"
+        },
+        {
+          "title": "Tilt'Évènements",
+          "subtitle": "#Thémarique #Découverte #Rencontres",
+          "text": "Des ateliers en ligne, des webinaires ou encore des journées en région pour avancer dans la transformation écologique et solidaire du monde associatif.\n\nProchains évènements : \n\n• Bientôt à Paris et à Marseille : Les journées déclic dédiées à la transition écologique des associations (1 jour)",
+          "tag": "Entre 1h et 1 jour",
+          "button": {
+            "label": "S'inscrire aux prochains évènements",
+            "href": "https://luma.com/evenements-tilt",
+            "style": "fullAcide"
+          },
+          "illustration": "/src/assets/uploads/auto-stories-24dp-e8-eaed-fill-0-wght400-grad-0-opsz24-1-7.svg"
+        }
+      ]
+    },
+    {
+      "type": "callToAction",
+      "title": "Vous souhaitez commencer votre transition écologique et solidaire dès maintenant ?",
+      "dark": true,
+      "buttons": [
+        {
+          "label": "Rendez-vous sur La Tilt'othèque",
+          "href": "https://ressources.mouvement-tilt.com/",
+          "style": "fullAcide"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "title": "Parole aux Alumnis - Leurs témoignages en 3 min",
+      "text": "Découvrez tous les témoignages de nos bénéficiaires [ici](https://www.youtube.com/@MouvementTilt).",
+      "url": "https://youtu.be/U08fjNAgEw0?si=bmIJLAtxDE1TkW89",
+      "decoration": "leafs"
+    },
+    {
+      "type": "companies",
+      "title": "Ils et elles ont fait Tilt !",
+      "text": "Découvrez les 31 associations accompagnées par le Mouvement Tilt",
+      "associations": [
+        "insite",
+        "les-concerts-de-poche",
+        "les-restos-du-coeur",
+        "sport-dans-la-ville",
+        "epal-asso",
+        "association-pour-l-amitie",
+        "campus-de-la-transition",
+        "foyer-notre-dame-des-sans-abri",
+        "maison-pour-tous-un-nouveau-monde",
+        "mjc-confluence",
+        "surfrider-foundation-europe",
+        "veni-verdi",
+        "ecole-des-poles-temoins-polaires",
+        "for-my-planet",
+        "garage-kuabo-programme-vitamine-t",
+        "la-terre-en-partage",
+        "parkour59",
+        "apfe-association-promotion-formation-emploi",
+        "action-education",
+        "association-saint-benoit-labre",
+        "envie-lorraine",
+        "espoir73",
+        "essor",
+        "freres-des-hommes",
+        "iter-mobilier-maine",
+        "kan-ar-mor",
+        "la-boite-d-a-cote",
+        "la-prod-factory",
+        "les-entretiens-de-l-excellence",
+        "phare-pole-hainaut-cambresis-des-acteurs-reunis-de-l-economie-sociale-et-solidaire",
+        "rebonds"
+      ]
+    },
+    {
+      "type": "columnList",
+      "title": "Entrer en transition avec le soutien du Mouvement Tilt :",
+      "cards": [
+        {
+          "text": "C’est entrer dans une dynamique collective enrichissante et apprenante, avec des opportunités de partage de connaissances et de réseautage.",
+          "icon": "/src/assets/uploads/network.svg"
+        },
+        {
+          "text": "C'est aligner vos actions avec vos valeurs et ajouter une dimension de soutenabilité forte aux projets que vous réalisez.",
+          "icon": "/src/assets/uploads/give.svg"
+        },
+        {
+          "text": "C’est apporter sens et cohérence aux équipes salariées et bénévoles, renforçant ainsi leur engagement, adhésion et fidélité. Ce faisant, c’est aussi augmenter l’attractivité de votre organisation et valoriser son image.",
+          "icon": "/src/assets/uploads/group.svg"
+        },
+        {
+          "text": "C’est aussi mobiliser les forces vives de votre organisation (administrateurs, salariés, bénévoles) et ses parties prenantes dans un projet fédérateur d’amélioration continue, intégrant davantage les enjeux environnementaux liés à votre action.",
+          "icon": "/src/assets/uploads/good.svg"
+        },
+        {
+          "text": "C'est contribuer à réduire l'empreinte environnementale de vos actions et participer aux objectifs mondiaux, européens ou nationaux d'atténuation du dérèglement climatique et plus largement du respect des limites planétaires.",
+          "icon": "/src/assets/uploads/leaf2.svg"
+        },
+        {
+          "text": "C’est anticiper et se préparer aux évolutions réglementaires de votre secteur, en intégrant davantage la prise en compte de l’empreinte environnementale des organisations.",
+          "icon": "/src/assets/uploads/rank.svg"
+        },
+        {
+          "text": "C’est prendre du recul sur votre stratégie, intégrer des leviers d’adaptation et, en fin de compte, rendre votre structure plus résiliente face aux enjeux sociaux et environnementaux.",
+          "icon": "/src/assets/uploads/mountain.svg"
+        },
+        {
+          "text": "À moyen terme, c'est aussi s’ouvrir à l'opportunité d'intégrer des KPI carbone, ainsi que la valorisation des contributions positives qui renforceront votre performance extra-financière et votre impact.",
+          "icon": "/src/assets/uploads/chart.svg"
+        }
+      ]
+    }
+  ]
+}

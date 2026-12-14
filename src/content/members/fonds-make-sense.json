@@ -1,0 +1,10 @@
+{
+  "name": "Fonds MakeSense",
+  "summary": "Financer l'impact",
+  "website": "https://france.makesense.org/entrepreneurs/se-faire-financer/",
+  "tiltText": "Le Fonds Makesense finance et accompagne les projets qui permettent de répondre aux besoins fondamentaux de chacun et chacune tout en respectant les limites planétaires. \n\n*\"Nous croyons en des modèles solides, robustes, portés par des équipes engagées, qui veulent transformer concrètement la société vers plus de justice, de résilience et de durabilité.\"*\n\n*\"Nous sommes convaincu·es que la réussite des startups à impact passe par un accompagnement exigeant, aligné avec leurs enjeux. C’est pourquoi chaque projet que nous soutenons bénéficie d’un accompagnement sur-mesure, assuré par l’équipe de l’accélérateur makesense aux compétences diversifiées.\"*",
+  "joinedYear": "2026",
+  "order": 7,
+  "logo": "/src/assets/uploads/logo-makesense-blanc.webp",
+  "tags": ["membre-gres"]
+}

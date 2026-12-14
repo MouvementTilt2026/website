@@ -1,0 +1,29 @@
+{
+  "name": "Formation Payantes",
+  "seoText": "Développez vos compétences avec des formations payantes dédiées à la transition écologique. Pensées pour les structures de l’intérêt général, elles abordent les enjeux systémiques, les stratégies de transformation et les leviers d’action concrets pour faire évoluer durablement vos pratiques.",
+  "mainLevel": false,
+  "order": 9,
+  "links": [
+    {
+      "name": "Agir pour une société soutenable",
+      "source": "SATOR",
+      "description": "Sator est une plateforme d’apprentissage et d’accompagnement dédiée à la transformation écologique des organisations. Elle propose des formations en ligne, ressources pédagogiques, ateliers et accompagnements collectifs, centrés sur les enjeux environnementaux, systémiques et socio-écologiques. Son approche croise rigueur scientifique et pédagogie accessible pour aider les structures à intégrer ces enjeux dans leurs pratiques.\n\n<br>\n\nLa plateforme s’adresse aux associations, entreprises, collectivités et collectifs citoyens désireux de comprendre en profondeur les causes des crises écologiques et de s’engager dans des transformations concrètes. Un espace riche et stimulant pour gagner en lucidité, en méthode et en capacité d’action.",
+      "url": "https://www.sator.fr/",
+      "tags": ["sensibilisation", "multi-media"]
+    },
+    {
+      "name": "Visée régénérative",
+      "source": "Butterfly - Climate School",
+      "description": "La Butterfly School invite tous les acteurs du changement à questionner la culture de leur organisation et leur business model, pour innover dans le respect des limites planétaires et renforcer leur adaptabilité aux enjeux environnementaux et sociaux.\n\n<br>\n\nElle propose des contenus immersifs, pédagogiques et vulgarisés pour permettre à chacun – citoyen, salarié, bénévole ou dirigeant – de mieux comprendre les causes, les impacts et les leviers d’action liés à la transition écologique.\n\n<br>\n\nConçue pour être utilisée dans tous types d’organisations, cette ressource est particulièrement utile pour initier une culture commune autour des enjeux climat-biodiversité et pour engager des dynamiques collectives. Un outil efficace pour sensibiliser, embarquer et faire grandir les équipes dans une approche positive et structurante.",
+      "url": "https://axaclimateschool.com/fr/our-products/butterfly-school/",
+      "tags": ["multi-media"]
+    },
+    {
+      "name": "De multiples formations pour se saisir des enjeux et passer à l'action",
+      "source": "ADEME - Catalogue de formations",
+      "description": "L’ADEME propose un large catalogue de formations en ligne pour comprendre et agir face aux enjeux du changement climatique. Regroupées sur cette page thématique, ces formations s’adressent aussi bien aux professionnels, aux collectivités, qu’aux acteurs associatifs souhaitant monter en compétence, structurer une stratégie climat ou mettre en œuvre des actions concrètes.\n\n<br>\n\nAccessibles gratuitement, ces modules abordent une grande variété de sujets : transition bas carbone, adaptation territoriale, évaluation des émissions, mobilisation des parties prenantes, etc. Une porte d’entrée riche et bien structurée pour construire un parcours de formation à la carte, selon ses besoins et son niveau d’avancement.",
+      "url": "https://formations.ademe.fr/recherche-de-formation.html?stab=0&start=0&folid=26&search=&theme=32&reseau[]=&",
+      "tags": ["sensibilisation", "plan-d-action"]
+    }
+  ]
+}

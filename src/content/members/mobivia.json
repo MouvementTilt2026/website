@@ -1,0 +1,11 @@
+{
+  "name": "Mobivia Foundation",
+  "summary": "Mobivia Foundation soutient humainement et financièrement des projets d’intérêt général facilitant l’insertion sociale et professionnelle par la mobilité durable.",
+  "website": "https://www.mobivia.com/mobivia-foundation/",
+  "tiltText": "Mobivia Foundation, anciennement Fondation Norauto, fait partie depuis mai 2023 de l’écosystème Mobivia, un groupe présent dans 17 pays à travers 11 marques engagées autour d’une valeur fondamentale : le partage. Elle agit pour l’intérêt général en soutenant des initiatives solidaires centrées sur une cause commune essentielle à ses métiers : la mobilité.\n\nConvaincue que la mobilité est essentielle à l’autonomie, l’émancipation individuelle et l’insertion sociale et professionnelle, la fondation relève également les défis environnementaux associés à cette problématique. Elle encourage ainsi des solutions de mobilité innovantes et durables, intégrant pleinement les enjeux sociaux et environnementaux liés à la transition écologique.\n\nGrâce à l’implication des collaborateurs du groupe, Mobivia Foundation soutient et accompagne des projets d’intérêt général favorisant l’insertion des personnes fragilisées. Son ambition est d’aider ces initiatives à s’engager dans des dynamiques vertueuses, en les accompagnant vers des choix toujours plus durables et en soutenant activement leur propre démarche de transition.",
+  "joinedYear": "2023",
+  "order": 11,
+  "logo": "/src/assets/uploads/mobivia.webp",
+  "tags": ["membre-granite"],
+  "associations": ["epal-asso"]
+}

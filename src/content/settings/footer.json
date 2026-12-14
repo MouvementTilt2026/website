@@ -1,0 +1,56 @@
+{
+  "headline": "Faisons de la transformation écologique un chemin commun.",
+  "legal": "Site édité par le MOUVEMENT TILT - \n\nSIREN 924111107 - RNA W011006235\n\n<br>\n\nEco-conçue, cette page génère 0,11 g de CO2 par visite, soit moins que 90% des pages. \n\nSource : [https://www.websitecarbon.com](https://www.websitecarbon.com/website/tilt-front-vercel-app/)",
+  "socials": [
+    {
+      "network": "linkedin",
+      "url": "https://www.linkedin.com/company/mouvement-tilt/"
+    },
+    {
+      "network": "youtube",
+      "url": "https://www.youtube.com/@MouvementTilt/playlists"
+    }
+  ],
+  "columns": [
+    {
+      "links": [
+        {
+          "label": "Accueil",
+          "href": "/"
+        },
+        {
+          "label": "découvrir le mouvement",
+          "href": "/nous-decouvrir"
+        },
+        {
+          "label": "L'accompagnement Tilt",
+          "href": "/accompagnement-tilt"
+        },
+        {
+          "label": "les ressources",
+          "href": "https://ressources.mouvement-tilt.com/"
+        },
+        {
+          "label": "les membres du mouvement",
+          "href": "/les-membres"
+        },
+        {
+          "label": "se mettre en mouvement",
+          "href": "/se-mettre-en-mouvement"
+        }
+      ]
+    },
+    {
+      "links": [
+        {
+          "label": "Blog",
+          "href": "/blog"
+        },
+        {
+          "label": "Contact & infolettre",
+          "href": "https://haphfh3nbbo.typeform.com/to/iua0TPuS"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Fondation Groupe SNCF",
+  "summary": "Depuis 25 ans, la Fondation SNCF soutient des projets associatifs en faveur de publics fragilisés.",
+  "website": "https://www.groupe-sncf.com/fr/engagements/mecenat-sponsoring/fondation",
+  "tiltText": "La Fondation groupe SNCF répond aux grands enjeux sociaux et environnementaux, en cohérence avec les valeurs du groupe : engagement, efficacité et ouverture. Elle accompagne notamment les jeunes dans la construction de leur avenir, par le soutien scolaire, l’aide à l’orientation ou encore en les incitant à devenir acteurs de projets solidaires et citoyens. Parallèlement, elle encourage l’engagement des jeunes en faveur de l’environnement à travers des projets locaux, concrets et durables.\n\nPour agir efficacement et au plus près des réalités, la Fondation s’appuie sur un réseau de 15 correspondants régionaux qui identifient les besoins des territoires et nouent des partenariats avec les acteurs associatifs locaux. Elle propose également aux associations partenaires un mécénat de compétences mobilisant plusieurs milliers de salariés SNCF, faisant de leur implication bénévole une expérience humaine enrichissante, créatrice de lien social et de solidarité.\n\nEnfin, portée par le rayonnement international du groupe SNCF, la Fondation soutient et co-construit des projets d’intérêt général, liés à la jeunesse et à l’environnement, en collaboration étroite avec les équipes et les réseaux associatifs locaux à l’étranger.",
+  "joinedYear": "2023",
+  "order": 0,
+  "logo": "/src/assets/uploads/logo-groupe-sncf-white-rgb.webp",
+  "tags": ["membre-granite"]
+}

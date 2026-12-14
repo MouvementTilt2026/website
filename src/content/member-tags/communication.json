@@ -1,0 +1,7 @@
+{
+  "name": "Communication",
+  "kind": "group",
+  "description": "Distingue les partenaires qui participent à la stratégie de communication de Tilt, relaient ses messages et représentent le mouvement lors d’événements.",
+  "order": 0,
+  "icon": "/src/assets/uploads/vector-1-4.svg"
+}

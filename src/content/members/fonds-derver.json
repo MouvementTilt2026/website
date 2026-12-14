@@ -1,0 +1,10 @@
+{
+  "name": "Fonds DERVER",
+  "summary": "Fond, familial, engagé pour soutenir des projets en faveur des populations fragiles",
+  "website": "https://www.banquetransatlantique.com/fr/philanthropie/nos-fonds-philanthropiques-heberges.html",
+  "tiltText": "Créé en 2014, fonds familial\n\nMissions : soutenir des projets en faveur des populations en difficulté. Il est notamment sensible aux projets qui soutiennent le développement du Limousin et a financé des projets dans les domaines de la santé, de l’éducation, de l’entrepreneuriat, de la solidarité, de l’environnement et de la culture.\n\nExemples de projets soutenus : Wake Up Café, ADIE Limoges, Association Petits Princes, Habitat & Humanisme, Institut Imagine, 1001 fontaines, Surfrider Foundation Europe",
+  "joinedYear": "2025",
+  "order": 14,
+  "logo": "/src/assets/uploads/logo-derver.webp",
+  "tags": ["membre-ardoise"]
+}

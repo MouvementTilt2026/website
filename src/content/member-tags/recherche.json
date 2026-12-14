@@ -1,0 +1,7 @@
+{
+  "name": "Recherche",
+  "kind": "group",
+  "description": "Distingue les partenaires qui contribuent à la production de connaissances, d’outils ou de retours d’expérience pour faire avancer les pratiques de transformation écologique dans l’intérêt général.",
+  "order": 2,
+  "icon": "/src/assets/uploads/vector-9.svg"
+}

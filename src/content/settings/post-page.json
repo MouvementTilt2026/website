@@ -1,0 +1,15 @@
+{
+  "callToAction": {
+    "title": "Le Mouvement Tilt c’est quoi ?",
+    "text": "Grâce au soutien de la communauté philanthrope, le Mouvement Tilt élabore et déploye des parcours d'accompagnement à la transformation écologique, accessibles gratuitement à tous les acteurs de l'intérêt général.",
+    "dark": true,
+    "decorationColor": "kaki",
+    "buttons": [
+      {
+        "label": "En savoir plus",
+        "href": "/nous-decouvrir",
+        "style": "fullAcide"
+      }
+    ]
+  }
+}

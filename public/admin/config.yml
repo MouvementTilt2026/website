@@ -8,6 +8,9 @@ media_folder: src/assets/uploads
 public_folder: /src/assets/uploads
 locale: fr
 
+output:
+  omit_empty_optional_fields: true
+
 media_libraries:
   default:
     config:
@@ -20,10 +23,794 @@ media_libraries:
         svg:
           optimize: true
 
-singletons:
-  - name: site
-    label: Réglages du site
-    file: src/content/settings/site.json
+collections:
+  - name: 'pages'
+    label: 'Pages'
+    label_singular: 'page'
+    folder: 'src/content/pages'
+    format: 'json'
+    create: true
+    slug: '{{title}}'
+    identifier_field: 'title'
     fields:
-      - { name: name, label: Nom du site, widget: string }
-      - { name: description, label: Description (référencement), widget: text }
+      - { name: 'title', label: 'Titre', widget: 'string' }
+      - name: 'seo'
+        label: 'Référencement'
+        widget: 'object'
+        required: false
+        fields:
+          - { name: 'title', label: 'Titre', widget: 'string', required: false }
+          - { name: 'description', label: 'Description', widget: 'text', required: false }
+          - { name: 'image', label: 'Image de partage', widget: 'image', required: false }
+          - name: 'imageAlt'
+            label: 'Image de partage : texte alternatif'
+            widget: 'string'
+            required: false
+      - name: 'blocks'
+        label: 'Blocs'
+        widget: 'list'
+        types:
+          - name: 'hero'
+            label: 'Bannière principale'
+            fields:
+              - { name: 'title', label: 'Titre', widget: 'string', required: false }
+              - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
+              - { name: 'text', label: 'Texte', widget: 'text', required: false }
+              - { name: 'image', label: 'Image', widget: 'image', required: false }
+              - name: 'imageAlt'
+                label: 'Image : texte alternatif'
+                widget: 'string'
+                required: false
+          - name: 'hero2'
+            label: 'Bannière avec deux images'
+            fields:
+              - { name: 'title', label: 'Titre', widget: 'string', required: false }
+              - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
+              - { name: 'text', label: 'Texte', widget: 'markdown', required: false }
+              - name: 'button'
+                label: 'Bouton'
+                widget: 'object'
+                required: false
+                fields:
+                  - { name: 'label', label: 'Texte', widget: 'string' }
+                  - { name: 'href', label: 'Adresse', widget: 'string' }
+                  - name: 'style'
+                    label: 'Apparence'
+                    widget: 'select'
+                    required: false
+                    options:
+                      - { label: 'Plein vert clair', value: 'fullAcide' }
+                      - { label: 'Plein foncé', value: 'fullDark' }
+                      - { label: 'Plein vert moyen', value: 'fullLight' }
+                      - { label: 'Plein vert pâle', value: 'fullPaleGreen' }
+                      - { label: 'Contour', value: 'borderAcide' }
+              - { name: 'image', label: 'Première image', widget: 'image' }
+              - name: 'imageAlt'
+                label: 'Première image : texte alternatif'
+                widget: 'string'
+                required: false
+              - { name: 'secondImage', label: 'Seconde image', widget: 'image' }
+              - name: 'secondImageAlt'
+                label: 'Seconde image : texte alternatif'
+                widget: 'string'
+                required: false
+          - name: 'heroDiscover'
+            label: 'Bannière « Nous découvrir »'
+            fields:
+              - { name: 'title', label: 'Titre', widget: 'string', required: false }
+              - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
+              - { name: 'cover', label: 'Image', widget: 'image' }
+              - name: 'coverAlt'
+                label: 'Image : texte alternatif'
+                widget: 'string'
+                required: false
+              - name: 'cards'
+                label: 'Cartes'
+                widget: 'list'
+                fields:
+                  - { name: 'title', label: 'Titre', widget: 'string', required: false }
+                  - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
+                  - { name: 'text', label: 'Texte', widget: 'markdown', required: false }
+                  - { name: 'icon', label: 'Icône', widget: 'image', required: false }
+                  - name: 'iconAlt'
+                    label: 'Icône : texte alternatif'
+                    widget: 'string'
+                    required: false
+          - name: 'heroMovement'
+            label: 'Bannière « Se mettre en mouvement »'
+            fields:
+              - { name: 'title', label: 'Titre', widget: 'string', required: false }
+              - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
+              - { name: 'text', label: 'Texte', widget: 'text', required: false }
+              - name: 'listTitle'
+                label: 'Titre de la liste'
+                widget: 'string'
+                required: false
+              - { name: 'cover', label: 'Image', widget: 'image' }
+              - name: 'coverAlt'
+                label: 'Image : texte alternatif'
+                widget: 'string'
+                required: false
+              - name: 'cards'
+                label: 'Cartes'
+                widget: 'list'
+                fields:
+                  - { name: 'title', label: 'Titre', widget: 'string', required: false }
+                  - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
+                  - { name: 'text', label: 'Texte', widget: 'markdown', required: false }
+                  - { name: 'icon', label: 'Icône', widget: 'image', required: false }
+                  - name: 'iconAlt'
+                    label: 'Icône : texte alternatif'
+                    widget: 'string'
+                    required: false
+          - name: 'accordion'
+            label: 'Accordéon'
+            fields:
+              - { name: 'title', label: 'Titre', widget: 'string' }
+              - name: 'cards'
+                label: 'Cartes'
+                widget: 'list'
+                fields:
+                  - { name: 'title', label: 'Titre', widget: 'string', required: false }
+                  - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
+                  - { name: 'text', label: 'Texte', widget: 'markdown', required: false }
+                  - { name: 'icon', label: 'Icône', widget: 'image', required: false }
+                  - name: 'iconAlt'
+                    label: 'Icône : texte alternatif'
+                    widget: 'string'
+                    required: false
+          - name: 'offers'
+            label: 'Offres'
+            fields:
+              - { name: 'title', label: 'Titre', widget: 'string', required: false }
+              - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
+              - name: 'decoration'
+                label: 'Décoration'
+                widget: 'select'
+                required: false
+                options:
+                  - { label: 'Feuilles', value: 'leafs' }
+                  - { label: 'Chemin', value: 'path' }
+              - name: 'cards'
+                label: 'Cartes'
+                widget: 'list'
+                fields:
+                  - { name: 'title', label: 'Titre', widget: 'string', required: false }
+                  - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
+                  - { name: 'text', label: 'Texte', widget: 'markdown', required: false }
+                  - { name: 'icon', label: 'Icône', widget: 'image', required: false }
+                  - name: 'iconAlt'
+                    label: 'Icône : texte alternatif'
+                    widget: 'string'
+                    required: false
+                  - { name: 'tag', label: 'Étiquette', widget: 'string', required: false }
+                  - name: 'button'
+                    label: 'Bouton'
+                    widget: 'object'
+                    required: false
+                    fields:
+                      - { name: 'label', label: 'Texte', widget: 'string' }
+                      - { name: 'href', label: 'Adresse', widget: 'string' }
+                      - name: 'style'
+                        label: 'Apparence'
+                        widget: 'select'
+                        required: false
+                        options:
+                          - { label: 'Plein vert clair', value: 'fullAcide' }
+                          - { label: 'Plein foncé', value: 'fullDark' }
+                          - { label: 'Plein vert moyen', value: 'fullLight' }
+                          - { label: 'Plein vert pâle', value: 'fullPaleGreen' }
+                          - { label: 'Contour', value: 'borderAcide' }
+                  - name: 'illustration'
+                    label: 'Illustration'
+                    widget: 'image'
+                    required: false
+                  - name: 'illustrationAlt'
+                    label: 'Illustration : texte alternatif'
+                    widget: 'string'
+                    required: false
+          - name: 'cards'
+            label: 'Cartes illustrées'
+            fields:
+              - { name: 'title', label: 'Titre', widget: 'string', required: false }
+              - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
+              - { name: 'dark', label: 'Fond foncé', widget: 'boolean', default: false }
+              - name: 'showDecoration'
+                label: 'Afficher la décoration'
+                widget: 'boolean'
+                default: false
+              - name: 'cards'
+                label: 'Cartes'
+                widget: 'list'
+                fields:
+                  - { name: 'title', label: 'Titre', widget: 'string', required: false }
+                  - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
+                  - { name: 'text', label: 'Texte', widget: 'markdown', required: false }
+                  - { name: 'icon', label: 'Icône', widget: 'image', required: false }
+                  - name: 'iconAlt'
+                    label: 'Icône : texte alternatif'
+                    widget: 'string'
+                    required: false
+                  - { name: 'image', label: 'Image', widget: 'image', required: false }
+                  - name: 'imageAlt'
+                    label: 'Image : texte alternatif'
+                    widget: 'string'
+                    required: false
+          - name: 'richCards'
+            label: 'Cartes de texte'
+            fields:
+              - { name: 'title', label: 'Titre', widget: 'string' }
+              - name: 'cards'
+                label: 'Cartes'
+                widget: 'list'
+                fields:
+                  - { name: 'title', label: 'Titre', widget: 'string', required: false }
+                  - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
+                  - { name: 'text', label: 'Texte', widget: 'markdown', required: false }
+                  - { name: 'icon', label: 'Icône', widget: 'image', required: false }
+                  - name: 'iconAlt'
+                    label: 'Icône : texte alternatif'
+                    widget: 'string'
+                    required: false
+          - name: 'verticalList'
+            label: 'Liste verticale'
+            fields:
+              - { name: 'title', label: 'Titre', widget: 'string' }
+              - name: 'cards'
+                label: 'Cartes'
+                widget: 'list'
+                fields:
+                  - { name: 'title', label: 'Titre', widget: 'string', required: false }
+                  - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
+                  - { name: 'text', label: 'Texte', widget: 'markdown', required: false }
+                  - { name: 'icon', label: 'Icône', widget: 'image', required: false }
+                  - name: 'iconAlt'
+                    label: 'Icône : texte alternatif'
+                    widget: 'string'
+                    required: false
+              - { name: 'image', label: 'Image', widget: 'image' }
+              - name: 'imageAlt'
+                label: 'Image : texte alternatif'
+                widget: 'string'
+                required: false
+          - name: 'horizontalList'
+            label: 'Liste horizontale'
+            fields:
+              - { name: 'title', label: 'Titre', widget: 'string', required: false }
+              - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
+              - name: 'cards'
+                label: 'Cartes'
+                widget: 'list'
+                fields:
+                  - { name: 'title', label: 'Titre', widget: 'string', required: false }
+                  - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
+                  - { name: 'text', label: 'Texte', widget: 'markdown', required: false }
+                  - { name: 'icon', label: 'Icône', widget: 'image', required: false }
+                  - name: 'iconAlt'
+                    label: 'Icône : texte alternatif'
+                    widget: 'string'
+                    required: false
+          - name: 'columnList'
+            label: 'Liste en colonnes'
+            fields:
+              - { name: 'title', label: 'Titre', widget: 'string' }
+              - name: 'cards'
+                label: 'Cartes'
+                widget: 'list'
+                fields:
+                  - { name: 'title', label: 'Titre', widget: 'string', required: false }
+                  - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
+                  - { name: 'text', label: 'Texte', widget: 'markdown', required: false }
+                  - { name: 'icon', label: 'Icône', widget: 'image', required: false }
+                  - name: 'iconAlt'
+                    label: 'Icône : texte alternatif'
+                    widget: 'string'
+                    required: false
+          - name: 'team'
+            label: 'Équipe'
+            fields:
+              - name: 'groups'
+                label: 'Groupes'
+                widget: 'list'
+                fields:
+                  - { name: 'title', label: 'Titre', widget: 'string' }
+                  - name: 'people'
+                    label: 'Personnes'
+                    widget: 'list'
+                    fields:
+                      - { name: 'name', label: 'Nom', widget: 'string' }
+                      - name: 'organization'
+                        label: 'Structure'
+                        widget: 'string'
+                        required: false
+                      - { name: 'role', label: 'Rôle', widget: 'string', required: false }
+                      - { name: 'photo', label: 'Photo', widget: 'image', required: false }
+                      - name: 'photoAlt'
+                        label: 'Photo : texte alternatif'
+                        widget: 'string'
+                        required: false
+          - name: 'testimonials'
+            label: 'Témoignages'
+            fields:
+              - { name: 'title', label: 'Titre', widget: 'string' }
+              - name: 'testimonials'
+                label: 'Témoignages'
+                widget: 'list'
+                fields:
+                  - { name: 'quote', label: 'Citation', widget: 'text' }
+                  - { name: 'author', label: 'Auteur', widget: 'string' }
+                  - name: 'organization'
+                    label: 'Structure'
+                    widget: 'string'
+                    required: false
+                  - { name: 'photo', label: 'Photo', widget: 'image' }
+                  - name: 'photoAlt'
+                    label: 'Photo : texte alternatif'
+                    widget: 'string'
+                    required: false
+                  - { name: 'logo', label: 'Logo', widget: 'image' }
+                  - name: 'logoAlt'
+                    label: 'Logo : texte alternatif'
+                    widget: 'string'
+                    required: false
+          - name: 'partners'
+            label: 'Partenaires'
+            fields:
+              - { name: 'title', label: 'Titre', widget: 'string' }
+              - name: 'partners'
+                label: 'Partenaires'
+                widget: 'list'
+                fields:
+                  - { name: 'name', label: 'Nom', widget: 'string' }
+                  - { name: 'text', label: 'Texte', widget: 'text' }
+                  - { name: 'url', label: 'Site web', widget: 'string' }
+                  - { name: 'logo', label: 'Logo', widget: 'image' }
+                  - name: 'logoAlt'
+                    label: 'Logo : texte alternatif'
+                    widget: 'string'
+                    required: false
+          - name: 'logos'
+            label: 'Logos'
+            fields:
+              - { name: 'title', label: 'Titre', widget: 'string', required: false }
+              - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
+              - { name: 'dark', label: 'Fond foncé', widget: 'boolean', default: false }
+              - name: 'logos'
+                label: 'Logos'
+                widget: 'list'
+                fields:
+                  - { name: 'name', label: 'Nom', widget: 'string' }
+                  - { name: 'url', label: 'Site web', widget: 'string' }
+                  - { name: 'logo', label: 'Logo', widget: 'image' }
+                  - name: 'logoAlt'
+                    label: 'Logo : texte alternatif'
+                    widget: 'string'
+                    required: false
+          - name: 'companies'
+            label: 'Associations accompagnées'
+            fields:
+              - { name: 'title', label: 'Titre', widget: 'string' }
+              - { name: 'text', label: 'Texte', widget: 'text', required: false }
+              - name: 'associations'
+                label: 'Associations'
+                widget: 'relation'
+                collection: 'associations'
+                value_field: '{{slug}}'
+                display_fields: ['name']
+                search_fields: ['name']
+                multiple: true
+          - name: 'callToAction'
+            label: 'Appel à l’action'
+            fields:
+              - { name: 'title', label: 'Titre', widget: 'string' }
+              - { name: 'text', label: 'Texte', widget: 'text', required: false }
+              - { name: 'dark', label: 'Fond foncé', widget: 'boolean', default: false }
+              - name: 'decorationColor'
+                label: 'Couleur de la décoration'
+                widget: 'select'
+                required: false
+                options: [{ label: 'Normale', value: 'normal' }, { label: 'Kaki', value: 'kaki' }]
+              - name: 'buttons'
+                label: 'Boutons'
+                widget: 'list'
+                fields:
+                  - { name: 'label', label: 'Texte', widget: 'string' }
+                  - { name: 'href', label: 'Adresse', widget: 'string' }
+                  - name: 'style'
+                    label: 'Apparence'
+                    widget: 'select'
+                    required: false
+                    options:
+                      - { label: 'Plein vert clair', value: 'fullAcide' }
+                      - { label: 'Plein foncé', value: 'fullDark' }
+                      - { label: 'Plein vert moyen', value: 'fullLight' }
+                      - { label: 'Plein vert pâle', value: 'fullPaleGreen' }
+                      - { label: 'Contour', value: 'borderAcide' }
+          - name: 'linkBanner'
+            label: 'Bandeau de liens'
+            fields:
+              - { name: 'title', label: 'Titre', widget: 'string', required: false }
+              - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
+              - name: 'links'
+                label: 'Liens'
+                widget: 'list'
+                fields:
+                  - { name: 'label', label: 'Texte', widget: 'string' }
+                  - { name: 'href', label: 'Adresse', widget: 'string' }
+                  - { name: 'icon', label: 'Icône', widget: 'image' }
+                  - name: 'iconAlt'
+                    label: 'Icône : texte alternatif'
+                    widget: 'string'
+                    required: false
+          - name: 'manifesto'
+            label: 'Manifeste'
+            fields:
+              - { name: 'title', label: 'Titre', widget: 'string' }
+              - { name: 'text', label: 'Texte', widget: 'text' }
+              - name: 'button'
+                label: 'Bouton'
+                widget: 'object'
+                fields:
+                  - { name: 'label', label: 'Texte', widget: 'string' }
+                  - { name: 'href', label: 'Adresse', widget: 'string' }
+                  - name: 'style'
+                    label: 'Apparence'
+                    widget: 'select'
+                    required: false
+                    options:
+                      - { label: 'Plein vert clair', value: 'fullAcide' }
+                      - { label: 'Plein foncé', value: 'fullDark' }
+                      - { label: 'Plein vert moyen', value: 'fullLight' }
+                      - { label: 'Plein vert pâle', value: 'fullPaleGreen' }
+                      - { label: 'Contour', value: 'borderAcide' }
+              - { name: 'image', label: 'Image', widget: 'image' }
+              - name: 'imageAlt'
+                label: 'Image : texte alternatif'
+                widget: 'string'
+                required: false
+          - name: 'timeline'
+            label: 'Frise chronologique'
+            fields:
+              - { name: 'title', label: 'Titre', widget: 'string' }
+              - name: 'entries'
+                label: 'Étapes'
+                widget: 'list'
+                fields:
+                  - { name: 'year', label: 'Année', widget: 'string' }
+                  - { name: 'title', label: 'Titre', widget: 'string' }
+                  - { name: 'text', label: 'Texte', widget: 'markdown', required: false }
+                  - { name: 'image', label: 'Image', widget: 'image' }
+                  - name: 'imageAlt'
+                    label: 'Image : texte alternatif'
+                    widget: 'string'
+                    required: false
+          - name: 'video'
+            label: 'Vidéo'
+            fields:
+              - { name: 'title', label: 'Titre', widget: 'string' }
+              - { name: 'text', label: 'Texte', widget: 'markdown', required: false }
+              - { name: 'url', label: 'Adresse de la vidéo', widget: 'string' }
+              - name: 'decoration'
+                label: 'Décoration'
+                widget: 'select'
+                required: false
+                options:
+                  - { label: 'Feuilles', value: 'leafs' }
+                  - { label: 'Chemin', value: 'path' }
+  - name: 'posts'
+    label: 'Actualités'
+    label_singular: 'actualité'
+    folder: 'src/content/posts'
+    format: 'json'
+    create: true
+    slug: '{{title}}'
+    identifier_field: 'title'
+    fields:
+      - { name: 'title', label: 'Titre', widget: 'string' }
+      - { name: 'summary', label: 'Résumé', widget: 'text', required: false }
+      - { name: 'createdAt', label: 'Date de création (ordre d’affichage)', widget: 'datetime' }
+      - { name: 'publishedAt', label: 'Date affichée', widget: 'datetime' }
+      - { name: 'draft', label: 'Brouillon (non publié)', widget: 'boolean', default: true }
+      - { name: 'thumbnail', label: 'Vignette', widget: 'image' }
+      - name: 'thumbnailAlt'
+        label: 'Vignette : texte alternatif'
+        widget: 'string'
+        required: false
+      - name: 'tags'
+        label: 'Thématiques'
+        widget: 'relation'
+        collection: 'postTags'
+        value_field: '{{slug}}'
+        display_fields: ['name']
+        search_fields: ['name']
+        multiple: true
+      - name: 'blocks'
+        label: 'Contenu'
+        widget: 'list'
+        types:
+          - name: 'text'
+            label: 'Texte'
+            fields: [{ name: 'text', label: 'Texte', widget: 'markdown' }]
+          - name: 'image'
+            label: 'Image'
+            fields:
+              - name: 'caption'
+                label: 'Texte à côté de l’image'
+                widget: 'text'
+                required: false
+              - { name: 'image', label: 'Image', widget: 'image', required: false }
+              - name: 'imageAlt'
+                label: 'Image : texte alternatif'
+                widget: 'string'
+                required: false
+  - name: 'members'
+    label: 'Membres'
+    label_singular: 'membre'
+    folder: 'src/content/members'
+    format: 'json'
+    create: true
+    slug: '{{name}}'
+    identifier_field: 'name'
+    fields:
+      - { name: 'name', label: 'Nom', widget: 'string' }
+      - { name: 'summary', label: 'Présentation', widget: 'text', required: false }
+      - { name: 'website', label: 'Site web', widget: 'string', required: false }
+      - { name: 'tiltText', label: 'Pourquoi Tilt', widget: 'markdown', required: false }
+      - { name: 'joinedYear', label: 'Année d’arrivée', widget: 'string' }
+      - name: 'order'
+        label: 'Ordre d’affichage'
+        widget: 'number'
+        value_type: 'int'
+        min: 0
+        required: false
+      - { name: 'logo', label: 'Logo', widget: 'image' }
+      - { name: 'logoAlt', label: 'Logo : texte alternatif', widget: 'string', required: false }
+      - name: 'tags'
+        label: 'Catégories'
+        widget: 'relation'
+        required: false
+        collection: 'memberTags'
+        value_field: '{{slug}}'
+        display_fields: ['name']
+        search_fields: ['name']
+        multiple: true
+      - name: 'associations'
+        label: 'Associations en cordée'
+        widget: 'relation'
+        required: false
+        collection: 'associations'
+        value_field: '{{slug}}'
+        display_fields: ['name']
+        search_fields: ['name']
+        multiple: true
+  - name: 'associations'
+    label: 'Associations'
+    label_singular: 'association'
+    folder: 'src/content/associations'
+    format: 'json'
+    create: true
+    slug: '{{name}}'
+    identifier_field: 'name'
+    fields:
+      - { name: 'name', label: 'Nom', widget: 'string' }
+      - { name: 'summary', label: 'Présentation', widget: 'text', required: false }
+      - { name: 'website', label: 'Site web', widget: 'string', required: false }
+      - { name: 'image', label: 'Logo', widget: 'image', required: false }
+      - { name: 'imageAlt', label: 'Logo : texte alternatif', widget: 'string', required: false }
+  - name: 'memberTags'
+    label: 'Catégories de membres'
+    label_singular: 'catégorie'
+    folder: 'src/content/member-tags'
+    format: 'json'
+    create: true
+    slug: '{{name}}'
+    identifier_field: 'name'
+    fields:
+      - { name: 'name', label: 'Nom', widget: 'string' }
+      - name: 'kind'
+        label: 'Type'
+        widget: 'select'
+        options:
+          - { label: 'Niveau', value: 'rank' }
+          - { label: 'Groupe', value: 'group' }
+          - { label: 'Autre', value: 'other' }
+      - { name: 'description', label: 'Description', widget: 'text', required: false }
+      - { name: 'order', label: 'Ordre d’affichage', widget: 'number', value_type: 'int', min: 0 }
+      - { name: 'icon', label: 'Icône', widget: 'image', required: false }
+      - { name: 'iconAlt', label: 'Icône : texte alternatif', widget: 'string', required: false }
+  - name: 'postTags'
+    label: 'Thématiques des actualités'
+    label_singular: 'thématique'
+    folder: 'src/content/post-tags'
+    format: 'json'
+    create: true
+    slug: '{{name}}'
+    identifier_field: 'name'
+    fields:
+      - { name: 'name', label: 'Nom', widget: 'string' }
+      - { name: 'order', label: 'Ordre d’affichage', widget: 'number', value_type: 'int', min: 0 }
+      - { name: 'icon', label: 'Icône', widget: 'image', required: false }
+      - { name: 'iconAlt', label: 'Icône : texte alternatif', widget: 'string', required: false }
+  - name: 'resourceTags'
+    label: 'Thématiques des ressources'
+    label_singular: 'thématique'
+    folder: 'src/content/resource-tags'
+    format: 'json'
+    create: true
+    slug: '{{name}}'
+    identifier_field: 'name'
+    fields:
+      - { name: 'name', label: 'Nom', widget: 'string' }
+      - { name: 'order', label: 'Ordre d’affichage', widget: 'number', value_type: 'int', min: 0 }
+      - { name: 'icon', label: 'Icône', widget: 'image', required: false }
+      - { name: 'iconAlt', label: 'Icône : texte alternatif', widget: 'string', required: false }
+  - name: 'resources'
+    label: 'Ressources'
+    label_singular: 'rubrique'
+    folder: 'src/content/resources'
+    format: 'json'
+    create: true
+    slug: '{{name}}'
+    identifier_field: 'name'
+    fields:
+      - { name: 'name', label: 'Nom', widget: 'string' }
+      - { name: 'pageTitle', label: 'Titre de page', widget: 'string', required: false }
+      - { name: 'summary', label: 'Résumé', widget: 'text', required: false }
+      - { name: 'seoText', label: 'Texte de présentation', widget: 'markdown', required: false }
+      - { name: 'mainLevel', label: 'Rubrique principale', widget: 'boolean', default: false }
+      - { name: 'order', label: 'Ordre d’affichage', widget: 'number', value_type: 'int', min: 0 }
+      - name: 'links'
+        label: 'Liens'
+        widget: 'list'
+        required: false
+        fields:
+          - { name: 'name', label: 'Nom', widget: 'string' }
+          - { name: 'source', label: 'Source', widget: 'string', required: false }
+          - { name: 'description', label: 'Description', widget: 'markdown', required: false }
+          - { name: 'url', label: 'Adresse', widget: 'string', required: false }
+          - name: 'tags'
+            label: 'Thématiques'
+            widget: 'relation'
+            required: false
+            collection: 'resourceTags'
+            value_field: '{{slug}}'
+            display_fields: ['name']
+            search_fields: ['name']
+            multiple: true
+singletons:
+  - name: 'site'
+    label: 'Réglages du site'
+    file: 'src/content/settings/site.json'
+    format: 'json'
+    fields:
+      - { name: 'name', label: 'Nom du site', widget: 'string' }
+      - { name: 'description', label: 'Description (référencement)', widget: 'text' }
+  - name: 'navigation'
+    label: 'Menu'
+    file: 'src/content/settings/navigation.json'
+    format: 'json'
+    fields:
+      - name: 'entries'
+        label: 'Entrées du menu'
+        widget: 'list'
+        fields:
+          - { name: 'label', label: 'Texte', widget: 'string' }
+          - name: 'href'
+            label: 'Adresse (vide s’il y a un sous-menu)'
+            widget: 'string'
+            required: false
+          - name: 'links'
+            label: 'Sous-menu'
+            widget: 'list'
+            required: false
+            fields:
+              - { name: 'label', label: 'Texte', widget: 'string' }
+              - { name: 'href', label: 'Adresse', widget: 'string' }
+  - name: 'footer'
+    label: 'Pied de page'
+    file: 'src/content/settings/footer.json'
+    format: 'json'
+    fields:
+      - { name: 'headline', label: 'Accroche', widget: 'string' }
+      - { name: 'legal', label: 'Mentions', widget: 'markdown' }
+      - name: 'socials'
+        label: 'Réseaux sociaux'
+        widget: 'list'
+        fields:
+          - name: 'network'
+            label: 'Réseau'
+            widget: 'select'
+            options:
+              - { label: 'LinkedIn', value: 'linkedin' }
+              - { label: 'Instagram', value: 'instagram' }
+              - { label: 'YouTube', value: 'youtube' }
+              - { label: 'X', value: 'x' }
+          - { name: 'url', label: 'Adresse', widget: 'string' }
+      - name: 'columns'
+        label: 'Colonnes de liens (deux)'
+        widget: 'list'
+        fields:
+          - name: 'links'
+            label: 'Liens'
+            widget: 'list'
+            fields:
+              - { name: 'label', label: 'Texte', widget: 'string' }
+              - { name: 'href', label: 'Adresse', widget: 'string' }
+        min: 2
+        max: 2
+  - name: 'banner'
+    label: 'Bandeau philanthropie'
+    file: 'src/content/settings/banner.json'
+    format: 'json'
+    fields:
+      - { name: 'title', label: 'Titre', widget: 'string' }
+      - { name: 'accent', label: 'Phrase mise en avant', widget: 'string', required: false }
+      - name: 'button'
+        label: 'Bouton'
+        widget: 'object'
+        fields:
+          - { name: 'label', label: 'Texte', widget: 'string' }
+          - { name: 'href', label: 'Adresse', widget: 'string' }
+          - name: 'style'
+            label: 'Apparence'
+            widget: 'select'
+            required: false
+            options:
+              - { label: 'Plein vert clair', value: 'fullAcide' }
+              - { label: 'Plein foncé', value: 'fullDark' }
+              - { label: 'Plein vert moyen', value: 'fullLight' }
+              - { label: 'Plein vert pâle', value: 'fullPaleGreen' }
+              - { label: 'Contour', value: 'borderAcide' }
+  - name: 'membersPage'
+    label: 'Page des membres'
+    file: 'src/content/settings/members-page.json'
+    format: 'json'
+    fields:
+      - { name: 'title', label: 'Titre', widget: 'string' }
+      - { name: 'text', label: 'Texte', widget: 'markdown' }
+      - { name: 'budgetTitle', label: 'Titre du budget', widget: 'string', required: false }
+      - { name: 'budgetLink', label: 'Lien du budget', widget: 'string', required: false }
+      - { name: 'percentage', label: 'Pourcentage atteint', widget: 'number', min: 0, max: 100 }
+      - { name: 'rankTitle', label: 'Titre des niveaux', widget: 'string' }
+      - { name: 'associationTitle', label: 'Titre des associations', widget: 'string' }
+      - { name: 'associationText', label: 'Texte des associations', widget: 'text' }
+  - name: 'blogPage'
+    label: 'Page des actualités'
+    file: 'src/content/settings/blog-page.json'
+    format: 'json'
+    fields:
+      - { name: 'title', label: 'Titre', widget: 'string' }
+      - { name: 'text', label: 'Texte', widget: 'markdown' }
+  - name: 'postPage'
+    label: 'Bas des articles'
+    file: 'src/content/settings/post-page.json'
+    format: 'json'
+    fields:
+      - name: 'callToAction'
+        label: 'Appel à l’action'
+        widget: 'object'
+        fields:
+          - { name: 'title', label: 'Titre', widget: 'string' }
+          - { name: 'text', label: 'Texte', widget: 'text', required: false }
+          - { name: 'dark', label: 'Fond foncé', widget: 'boolean', default: false }
+          - name: 'decorationColor'
+            label: 'Couleur de la décoration'
+            widget: 'select'
+            required: false
+            options: [{ label: 'Normale', value: 'normal' }, { label: 'Kaki', value: 'kaki' }]
+          - name: 'buttons'
+            label: 'Boutons'
+            widget: 'list'
+            fields:
+              - { name: 'label', label: 'Texte', widget: 'string' }
+              - { name: 'href', label: 'Adresse', widget: 'string' }
+              - name: 'style'
+                label: 'Apparence'
+                widget: 'select'
+                required: false
+                options:
+                  - { label: 'Plein vert clair', value: 'fullAcide' }
+                  - { label: 'Plein foncé', value: 'fullDark' }
+                  - { label: 'Plein vert moyen', value: 'fullLight' }
+                  - { label: 'Plein vert pâle', value: 'fullPaleGreen' }
+                  - { label: 'Contour', value: 'borderAcide' }

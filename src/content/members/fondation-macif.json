@@ -1,0 +1,10 @@
+{
+  "name": "Fondation MACIF",
+  "summary": "La Fondation Macif détecte et accompagne des projets qui apportent des réponses nouvelles à des besoins sociétaux avérés et non satisfaits depuis le stade de l’idée, jusqu’à l’essaimage. Son fil rouge est donc l'innovation sociale",
+  "website": "https://www.fondation-macif.org/",
+  "tiltText": "Forte de son ancrage territorial (10 chargé.e.s de mission couvrent l'ensemble des régions de France métropolitaine) et de son équipe nationale, la Fondation Macif détecte et accompagne des projets qui apportent des réponses nouvelles à des besoins sociétaux avérés et non satisfaits depuis le stade de l’idée, jusqu’à l’essaimage. Son fil rouge est donc l'innovation sociale. Elle privilégie par ailleurs les projets ayant un caractère intergénérationnel et participatif et intervient uniquement sur les 4 thématiques en lien avec les métiers de son fondateur :\n\nLa mobilité\n\nLa santé\n\nL’habitat\n\nLa finance solidaire.\n\nPour son quinquennat 2024-2028, elle a choisi de consacrer minimum 50% de sa dotation à un axe transverse à ces 4 thématiques \"Pour une transition écologique juste\". Au-delà du versement de la subvention, les chargé.e.s de mission Fondation en région et au national (pour les projets couvrant plusieurs régions ou qui essaiment) sont aux côtés des porteurs de projet afin d’apporter leur ingénierie de compétences pour permettre au projet de se réaliser dans les meilleures conditions : mise en relation, conseils, participation aux instances et comités de pilotage…",
+  "joinedYear": "2026",
+  "order": 10,
+  "logo": "/src/assets/uploads/macif-fondation-r-hd.webp",
+  "tags": ["membre-gres"]
+}

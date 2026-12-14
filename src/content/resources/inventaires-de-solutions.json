@@ -1,0 +1,36 @@
+{
+  "name": "Inventaires de solutions",
+  "seoText": "Explorez des solutions concrètes pour accélérer la transition écologique de votre structure. Mobilité, alimentation, gestion des déchets, énergie, modèles économiques ou stratégie climat : identifiez les leviers d’action adaptés à votre réalité et inspirez-vous de méthodes éprouvées pour passer à l’échelle.",
+  "mainLevel": false,
+  "order": 8,
+  "links": [
+    {
+      "name": "Accélérer la transformation climat des ONG internationales",
+      "source": "Climate Action Accelerator",
+      "description": "Le Climate Action Accelerator est une initiative qui vise à mobiliser et accompagner les ONG internationales dans leur transition écologique, en les aidant à réduire drastiquement leur empreinte carbone. Son approche se base sur le partage de connaissances, l’action collective et la diffusion de bonnes pratiques adaptées à chaque secteur.\n\nEn proposant des feuilles de route, des ressources techniques et des retours d’expérience concrets, l’initiative permet aux structures engagées de passer rapidement à l’action. Un outil structurant pour toutes celles et ceux qui souhaitent allier ambition climatique et impact social.\n\n<br>",
+      "url": "https://climateactionaccelerator.org/fr/",
+      "tags": ["diagnostic-initial", "mesure", "plan-d-action", "textes"]
+    },
+    {
+      "name": "Base Empeinte",
+      "source": "ADEME - Base empreinte",
+      "description": "La Base Empreinte® est la base de données officielle de l’ADEME dédiée à l’évaluation environnementale des produits, services et organisations. Elle permet d’accéder à des données fiables pour calculer l’empreinte carbone et d’autres indicateurs environnementaux, selon les méthodes reconnues (ACV, Bilan Carbone®, etc.). Son accès est restreint mais constitue un référentiel incontournable pour toute structure souhaitant s’engager dans une démarche de mesure rigoureuse.\n\nCet outil s’adresse en priorité aux professionnels de l’évaluation environnementale et aux structures accompagnées dans des démarches basées sur des données précises. Il complète efficacement des outils plus simplifiés en apportant profondeur, cohérence méthodologique et comparabilité des résultats.",
+      "url": "https://base-empreinte.ademe.fr/auth/access-restricted",
+      "tags": ["plan-d-action", "textes"]
+    },
+    {
+      "name": "Engager sa transition écologique",
+      "source": "TEDDA",
+      "description": "Proposé dans le cadre du projet européen TEDDA, ce guide méthodologique s’adresse aux structures de l’économie sociale et solidaire (ESS) qui souhaitent initier ou structurer leur transition écologique. Il offre une approche progressive et pragmatique, adaptée aux réalités du terrain, en s’appuyant sur des outils, des témoignages et des retours d’expérience concrets.\n\nCe document accompagne les organisations pas à pas, depuis la sensibilisation jusqu’à la mise en œuvre d’un plan d’action. Il constitue une ressource précieuse pour démarrer en confiance, mobiliser ses équipes et ancrer la transition dans la stratégie globale de la structure.",
+      "url": "https://www.tedda.eu/fr/ressources/resultat-3-un-guide-methodologique-pour-engager-sa-transition-ecologique/",
+      "tags": ["textes", "sensibilisation"]
+    },
+    {
+      "name": "Agir pour une société zéro déchet",
+      "source": "Zéro Waste",
+      "description": "Zero Waste France est une association experte et militante qui œuvre pour la réduction des déchets et une gestion plus responsable des ressources. Son site propose un large éventail de contenus pédagogiques, de campagnes, de guides pratiques et d’analyses pour accompagner citoyens, collectivités et organisations vers des modes de fonctionnement plus sobres et circulaires.\n\nC’est une ressource incontournable pour toute structure souhaitant engager une démarche de réduction des déchets, repenser ses achats ou mettre en place des actions concrètes en faveur du zéro déchet. Un point d’appui clair, crédible et mobilisateur pour passer à l’action, à toutes les échelles.",
+      "url": "https://www.zerowastefrance.org/",
+      "tags": ["infographies", "plan-d-action"]
+    }
+  ]
+}

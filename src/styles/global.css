@@ -1,1 +1,70 @@
 @import 'tailwindcss';
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-ext-400.css';
+
+@font-face {
+  font-family: 'ES Rebond Grotesque';
+  src: url('../assets/fonts/esrebondgrotesque.woff') format('woff');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme {
+  --color-deepGreen: #1a2f2f;
+  --color-lightGreen: #244040;
+  --color-paleGreen: #b2dfb6;
+  --color-fluo: #c3fd97;
+  --color-acide: #d8ffba;
+  --color-fullAcide: #bbff88;
+  --color-text: #fcffec;
+  --color-black: #0a1618;
+
+  --font-poppins: 'Poppins', sans-serif;
+  --font-esRebond: 'ES Rebond Grotesque', sans-serif;
+
+  --spacing-vw-8: 0.556vw;
+  --spacing-vw-12: 0.833vw;
+  --spacing-vw-14: 0.972vw;
+  --spacing-vw-16: 1.111vw;
+  --spacing-vw-20: 1.389vw;
+  --spacing-vw-24: 1.667vw;
+  --spacing-vw-32: 2.222vw;
+  --spacing-vw-36: 2.5vw;
+  --spacing-vw-40: 2.778vw;
+  --spacing-vw-48: 3.333vw;
+  --spacing-vw-56: 3.889vw;
+  --spacing-vw-60: 4.167vw;
+  --spacing-vw-80: 5.556vw;
+
+  --text-vw-16: 1.111vw;
+  --text-vw-20: 1.389vw;
+  --text-vw-24: 1.667vw;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-deepGreen font-poppins text-[14px] text-text antialiased md:text-vw-16 2xl:text-[16px];
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+}
+
+@utility draw-lines {
+  @media (prefers-reduced-motion: no-preference) {
+    & [data-draw] {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 1s ease-in-out;
+    }
+
+    &[data-drawn] [data-draw] {
+      stroke-dashoffset: 0;
+    }
+  }
+}

@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/brand/logo-footer.svg';
+import DesktopLine from '../../assets/decorations/footer-desktop.svg';
+import MobileLine from '../../assets/decorations/footer-mobile.svg';
+import type { FooterContent } from '../../domain/navigation/navigation';
+import Link from '../ui/Link.astro';
+import Wrapper from '../ui/Wrapper.astro';
+import FooterLinks from './FooterLinks.astro';
+import SocialLinks from './SocialLinks.astro';
+
+interface Props {
+  content: FooterContent;
+  legalHtml: string;
+}
+
+const { content, legalHtml } = Astro.props;
+const [mainColumn, secondColumn] = content.columns;
+---
+
+<footer class="bg-lightGreen relative overflow-hidden">
+  <div class="text-deepGreen absolute top-[64%] left-[-1.2%] hidden w-full -translate-y-1/2 md:block">
+    <DesktopLine aria-hidden="true" />
+  </div>
+  <div class="text-deepGreen absolute top-[-35px] left-[-15%] w-[115%] md:hidden">
+    <MobileLine aria-hidden="true" />
+  </div>
+  <Wrapper class="relative z-10 flex flex-col gap-12 py-12 md:flex-row md:items-end md:justify-between md:gap-[10vw] md:py-[80px] 2xl:gap-[160px]">
+    <div class="flex-1">
+      <div class="mb-10">
+        <Link href="/" class="block w-fit">
+          <Image
+            src={logo}
+            alt="Le Mouvement Tilt, accueil"
+            class="md:w-[5.972vw] h-auto w-[56px] 2xl:w-[86px]"
+          />
+        </Link>
+      </div>
+      <div class="font-esRebond md:mb-vw-56 md:text-vw-20 mb-[56px] text-[20px] 2xl:mb-[56px] 2xl:text-[20px]">
+        {content.headline}
+      </div>
+      <SocialLinks socials={content.socials} />
+    </div>
+    <FooterLinks links={mainColumn?.links ?? []} />
+    <div class="2xl:gap-vw-48 flex flex-1 flex-col gap-5 md:gap-12">
+      <FooterLinks links={secondColumn?.links ?? []} />
+      <div set:html={legalHtml} />
+    </div>
+  </Wrapper>
+</footer>

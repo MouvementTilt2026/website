@@ -1,0 +1,10 @@
+{
+  "name": "Agence Assemble",
+  "summary": "Conseil stratégique, gestion opérationnelle et communication dans les domaines du mécénat et de l’engagement sociétal des entreprises.",
+  "website": "https://agence-assemble.fr/",
+  "tiltText": "Une agence de conseil en mécénat et engagement sociétal\n\nAssemble, c’est un duo qui cumule de nombreuses années d’expérience et de compétences acquises à la fois dans le secteur associatif, à la tête d’une fondation d’entreprise et en communication. Un duo qui joue collectif avec un réseau de partenaires fidèles.\n\nEnsemble, elles veulent démontrer qu’il est possible de concilier les réalités opérationnelles de l’entreprise et celles du secteur de l’intérêt général. Et valoriser la sincérité des démarches d’engagement sociétal et de philanthropie.",
+  "joinedYear": "2026",
+  "order": 1,
+  "logo": "/src/assets/uploads/logo-assemble-fond-rouge-1.webp",
+  "tags": ["mecenat-de-competences", "membre-ardoise"]
+}

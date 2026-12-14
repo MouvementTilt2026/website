@@ -1,0 +1,15 @@
+{
+  "name": "Les acteurs de la transition écologique",
+  "summary": "Repérez les acteurs de la transition près de chez vous et connectez-vous à un écosystème engagé pour mutualiser les pratiques et avancer ensemble.",
+  "seoText": "Identifiez les acteurs engagés dans la transition écologique sur votre territoire. Cartographie, réseaux, accompagnateurs : ces ressources vous permettent de vous connecter à un écosystème actif, mutualiser les bonnes pratiques et avancer collectivement vers un modèle plus durable.",
+  "mainLevel": true,
+  "order": 6,
+  "links": [
+    {
+      "name": "’annuaire cartographique de l’économie sociale et solidaire engagée dans la transition",
+      "source": "CartEco",
+      "description": "CartEco est une cartographie interactive qui recense les structures de l’économie sociale et solidaire engagées dans la transition écologique partout en France. Elle permet d’explorer facilement, par thématique et par territoire, les initiatives locales qui intègrent des pratiques plus durables dans leurs modèles économiques et sociaux.\n\n<br>\n\nOutil collaboratif et inspirant, CartEco valorise les dynamiques de transformation à l’œuvre dans l’ESS et favorise la mise en réseau entre acteurs engagés. Une ressource précieuse pour repérer des partenaires, s’inspirer d’exemples concrets et contribuer à l’émergence d’un écosystème résilient et solidaire.",
+      "url": "https://carteco-ess.org/map#/carte/@44.84,3.16,5z?cat=all"
+    }
+  ]
+}

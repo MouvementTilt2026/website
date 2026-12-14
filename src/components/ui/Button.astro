@@ -1,0 +1,30 @@
+---
+import type { ButtonLink, ButtonStyle } from '../../domain/navigation/button';
+import Link from './Link.astro';
+
+interface Props extends ButtonLink {
+  class?: string;
+}
+
+const { label, href, style = 'fullAcide', class: className } = Astro.props;
+
+const filled = 'inline-block w-full px-6 md:w-auto';
+const styles: Record<ButtonStyle, string> = {
+  fullAcide: `${filled} bg-fluo text-black hover:bg-fullAcide`,
+  fullDark: `${filled} bg-deepGreen text-text hover:bg-fullAcide hover:text-deepGreen`,
+  fullLight: `${filled} bg-lightGreen text-text hover:bg-fullAcide hover:text-deepGreen`,
+  fullPaleGreen: `${filled} bg-paleGreen text-deepGreen hover:bg-fullAcide`,
+  borderAcide: 'border border-acide text-acide hover:border-fullAcide hover:text-fullAcide',
+};
+---
+
+<Link
+  href={href}
+  class:list={[
+    'md:py-[0.9vw] rounded-lg py-4 text-center uppercase transition-all duration-300 2xl:py-[16px]',
+    styles[style],
+    className,
+  ]}
+>
+  <span class="mx-auto flex items-center justify-center gap-2 text-nowrap">{label}</span>
+</Link>

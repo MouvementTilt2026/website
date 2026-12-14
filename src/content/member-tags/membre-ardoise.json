@@ -1,0 +1,7 @@
+{
+  "name": "Membre Ardoise",
+  "kind": "rank",
+  "description": "Soutien financier : à partir de 15 000 €/an ou soutien financier pluriannuel (≥3 ans dès 5000 €) \nET / OU\nEngagement humain : implication régulière, présence active dans un groupe thématique.",
+  "order": 6,
+  "icon": "/src/assets/uploads/ardoise.svg"
+}

@@ -1,0 +1,327 @@
+{
+  "title": "Home",
+  "seo": {
+    "title": "Le mouvement Tilt",
+    "description": "Faisons de la transformation écologique un chemin commun",
+    "image": "/src/assets/uploads/image-tilt.webp"
+  },
+  "blocks": [
+    {
+      "type": "partners",
+      "title": "Nos partenaires",
+      "partners": [
+        {
+          "name": "ABC",
+          "text": "Adaptation, formation, et mise à disposition d’un outil de pilotage de la stratégie bas carbone.",
+          "url": "https://abc-transitionbascarbone.fr/",
+          "logo": "/src/assets/uploads/logo-abc-1200px-1.webp"
+        },
+        {
+          "name": "makesense",
+          "text": "Pédagogie, animation de communauté, et expertise autour de la transition juste.",
+          "url": "https://makesense.org/",
+          "logo": "/src/assets/uploads/makesense-logo.webp"
+        },
+        {
+          "name": "Climate Dividends",
+          "text": "Méthodologie de valorisation des contributions positives et nouvel indicateur de performance extra-financière",
+          "url": "https://www.climate-dividends.com/",
+          "logo": "/src/assets/uploads/climate-dividende-sombre-horizontal.webp"
+        },
+        {
+          "name": "2050analytics",
+          "text": "Benchmarks RSE/RSO par secteur, territoire, écosystème ou organisation.",
+          "url": "https://2050analytics.com/fr/",
+          "logo": "/src/assets/uploads/logo-2050analytics-vertical-s-transpa-1-1.webp"
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "Le constat",
+      "dark": true,
+      "showDecoration": true,
+      "cards": [
+        {
+          "text": "Aujourd’hui, 7 des 9 limites planétaires ont été dépassées et d'immenses défis sociaux et environnementaux nous font face.",
+          "image": "/src/assets/uploads/limites.webp"
+        },
+        {
+          "text": "En France, seulement 3% des flux financiers philanthropiques sont orientés vers des causes environnementales.",
+          "image": "/src/assets/uploads/test.webp"
+        },
+        {
+          "text": "Le monde associatif est peu accompagné dans les démarches de transition écologique. ",
+          "image": "/src/assets/uploads/besoin-asso.svg"
+        },
+        {
+          "text": "Bien souvent, nos écosystèmes agissent en silos, chacun son domaine, chacun sa cause.",
+          "image": "/src/assets/uploads/silo.svg"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "title": "La démarche Tilt",
+      "text": "Nous pensons que la transformation écologique est l’affaire de toutes et tous. Les écosystèmes associatif et philanthrope doivent aller plus loin dans leurs engagements pour relever ces enjeux.\n\n*# Faire de la transition, un bien commun.*\n\nLa transformation écologique nous rassemble quelle que soit la cause que l’on porte. Cette transformation se doit d’être systémique et joyeuse. Elle régénère aussi bien les écosystèmes que les personnes.",
+      "url": "https://www.youtube.com/watch?v=zRJg0TlvhTE",
+      "decoration": "leafs"
+    },
+    {
+      "type": "callToAction",
+      "title": "On se met en route ?",
+      "dark": false,
+      "buttons": [
+        {
+          "label": "Vous faites partie du monde associatif",
+          "href": "#section5",
+          "style": "fullAcide"
+        },
+        {
+          "label": "Vous faites partie de l’écosystème philanthropique",
+          "href": "#section8",
+          "style": "fullAcide"
+        }
+      ]
+    },
+    {
+      "type": "offers",
+      "title": "A vos côtés pour vous accompagner dans votre transformation écologique",
+      "subtitle": "Pour le monde associatif",
+      "cards": [
+        {
+          "title": "Les ressources pour se mettre en mouvement",
+          "subtitle": "# Faire de la transparence un moteur de l’action",
+          "text": "Nous mettons à votre disposition une bibliothèque de ressources en ligne pour comprendre les enjeux et développer de nouvelles compétences.\n\nNous publions les bilans et plans d’actions des accompagnements réalisés pour vous permettre de vous inspirer et de passer à l’action.",
+          "button": {
+            "label": "Accéder aux ressources",
+            "href": "https://ressources.mouvement-tilt.com/",
+            "style": "fullAcide"
+          },
+          "illustration": "/src/assets/uploads/book.svg"
+        },
+        {
+          "title": "L’accompagnement Tilt",
+          "subtitle": "# Démocratiser la transformation écologique pour qu'elle devienne l'affaire de tous.",
+          "text": "Nous offrons un accompagnement gratuit aux associations d’intérêt général. \n\nChaque année, nous sélectionnons une à deux promotions qui bénéficieront de ce soutien. L'accompagnement dure 6 à 8 mois et mobilise 10% d’un ETP.",
+          "button": {
+            "label": "Découvrir l’accompagnement Tilt",
+            "href": "/accompagnement-tilt",
+            "style": "fullAcide"
+          },
+          "illustration": "/src/assets/uploads/studies.svg"
+        }
+      ]
+    },
+    {
+      "type": "verticalList",
+      "title": "Les spécificités Tilt",
+      "cards": [
+        {
+          "title": "Répondre aux besoins spécifiques du monde associatif",
+          "text": "La plupart des ressources pour la transformation écologique visent entreprises et citoyens. Notre démarche offre des outils adaptés aux enjeux de l’intérêt général.",
+          "icon": "/src/assets/uploads/illu.svg"
+        },
+        {
+          "title": "Se mettre en action joyeusement, et à la hauteur de ses possibilités",
+          "text": "Les acteurs de l’intérêt général réalisent un travail vital pour le bien-être de nos sociétés. La transformation écologique ne doit pas être perçue comme un fardeau. Nous travaillerons conjointement à un plan d’action réalisable et motivant, étape par étape, pour impacter positivement la stratégie de votre structure.",
+          "icon": "/src/assets/uploads/happy.svg"
+        },
+        {
+          "title": "Une approche régénérative",
+          "text": "Aujourd’hui, il ne suffit plus de réduire notre empreinte écologique, nous devons aussi restaurer les écosystèmes. Nous prônons une approche globale des limites planétaires et une action systémique pour régénérer à la fois la Terre et les humains.",
+          "icon": "/src/assets/uploads/leaf.svg"
+        },
+        {
+          "title": "Innover pour viser des impacts plus systémiques",
+          "text": "Collectivement, nous entreprenons un chemin de transformation écologique en faisant évoluer nos méthodes et outils au fil des accompagnements. Pour cela, nous initions et finançons des consortiums de recherche sur les limites planétaires et les approches intégrées alliant impact social et empreinte environnementale.",
+          "icon": "/src/assets/uploads/impact.svg"
+        }
+      ],
+      "image": "/src/assets/uploads/atelier-2-t-fndsa.webp"
+    },
+    {
+      "type": "testimonials",
+      "title": "Paroles de “Tilteurs”",
+      "testimonials": [
+        {
+          "quote": "“L’accompagnement nous a ancré dans une véritable dynamique entre pairs avec d’autres associations. Au-delà des échanges de pratiques et de projets, il ouvre la voie à un réseau d’alumni pour s’entraider, mutualiser les bonnes pratiques et coopérer autour de projets communs.” ",
+          "author": "Natacha Glorieux et Céline Gunes",
+          "organization": "Insite France",
+          "photo": "/src/assets/uploads/25-tilt-bd-marylou-mauricio.webp",
+          "logo": "/src/assets/uploads/logo-in-site.webp"
+        },
+        {
+          "quote": "\"Jouer collectif avec l'écosystème philanthropique, pour permettre au monde associatif de relever le défi de la transition écologique, était pour nous une évidence\"",
+          "author": "Claire Colombet",
+          "organization": "Fondation Groupe EDF",
+          "photo": "/src/assets/uploads/35-tilt-bd-marylou-mauricio.webp",
+          "logo": "/src/assets/uploads/edf.webp"
+        },
+        {
+          "quote": "« S'investir dans un programme comme le Mouvement Tilt, c'est aussi parier sur l'avenir et réfléchir autrement pour pouvoir tous ensemble évoluer. »",
+          "author": "Julien Dubois",
+          "organization": "PARKOUR59",
+          "photo": "/src/assets/uploads/07-tilt-bd-marylou-mauricio.webp",
+          "logo": "/src/assets/uploads/logo-n.webp"
+        },
+        {
+          "quote": "\"Nous partageons la volonté de mettre nos intérêts de côté pour faire corps, mutualiser nos forces et démultiplier notre impact. Ensemble, nous soutenons des associations engagées, en leur donnant les moyens d’ancrer durablement l’écologie dans leurs actions\"",
+          "author": "Céline Cottrez",
+          "organization": "Fondation Ceetrus",
+          "photo": "/src/assets/uploads/11-tilt-bd-marylou-mauricio.webp",
+          "logo": "/src/assets/uploads/logo-fondation-ceetrus-vert-sans-fond-1.svg"
+        }
+      ]
+    },
+    {
+      "type": "horizontalList",
+      "title": "Accélérer l'impact de la philanthropie au service de la transformation écologique.",
+      "subtitle": "Pour l’écosystème philanthropique",
+      "cards": [
+        {
+          "title": "Impulser un mouvement philanthrope",
+          "text": "Rejoindre le mouvement Tilt vous permet de mutualiser vos efforts avec de nombreux acteurs clé du monde philanthropique afin de démultiplier votre impact.",
+          "icon": "/src/assets/uploads/group.svg"
+        },
+        {
+          "title": "Décloisonner les silos",
+          "text": "L’écosystème philanthropique reste trop cloisonné autour de domaines spécifiques de l’intérêt général. Nous croyons que la transformation écologique doit devenir une cause transversale, une “méta-cause”, et imprégner toutes les actions de terrain. Rejoindre le Mouvement Tilt, c’est viser un impact global sur l'ensemble des acteurs de l’intérêt général.",
+          "icon": "/src/assets/uploads/unlock.svg"
+        },
+        {
+          "title": "Soutenir une démarche innovante et systémique",
+          "text": "Le Mouvement Tilt adopte une vision globale de la transformation écologique. La transition ne se limitent pas à la réduction des émissions carbone, et doivent intégrer toutes les limites planétaires avec un objectif régéneratif. Nous nous engageons dans une démarche de Recherche-Action pour créer des ressources et outils alignés avec cette vision.",
+          "icon": "/src/assets/uploads/think.svg"
+        },
+        {
+          "title": "Faire émerger de nouveaux récits",
+          "text": "La transformation écologique doit être démystifiée et soutenue par des imaginaires positifs. Nous voulons encourager le monde associatif à s’engager joyeusement, en partageant leurs récits de transformation pour impulser un changement systémique.",
+          "icon": "/src/assets/uploads/speak.svg"
+        }
+      ]
+    },
+    {
+      "type": "logos",
+      "title": "Vous êtes en bonne compagnie",
+      "subtitle": "Les parties prenantes du Mouvement Tilt",
+      "dark": true,
+      "logos": [
+        {
+          "name": "Caritas",
+          "url": "https://www.fondationcaritasfrance.org/",
+          "logo": "/src/assets/uploads/group-54.svg"
+        },
+        {
+          "name": "ceetrus",
+          "url": "https://www.ceetrus.com/",
+          "logo": "/src/assets/uploads/logo-fondation-ceetrus-vert-sans-fond-1.svg"
+        },
+        {
+          "name": "RTE",
+          "url": "https://fondation-rte.org/",
+          "logo": "/src/assets/uploads/logo-fondation-rte-rvb.webp"
+        },
+        {
+          "name": "Assemble",
+          "url": "https://agence-assemble.fr/",
+          "logo": "/src/assets/uploads/logo-assemble-fond-rouge-1.webp"
+        },
+        {
+          "name": "Mobivia",
+          "url": "https://www.mobivia.com/mobivia-foundation/",
+          "logo": "/src/assets/uploads/mobivia-foundation.webp"
+        },
+        {
+          "name": "EDF",
+          "url": "https://fondation.edf.com/",
+          "logo": "/src/assets/uploads/logo-fondation-edf-1.webp"
+        },
+        {
+          "name": "Crédit Mut",
+          "url": "https://fondation.creditmutuelalliancefederale.fr/fr/index.html",
+          "logo": "/src/assets/uploads/logo-credit-mutuel-al-fondation-brush-blc-q.webp"
+        },
+        {
+          "name": "SNCF",
+          "url": "https://www.groupe-sncf.com/fr/engagements/mecenat-sponsoring/fondation/portrait",
+          "logo": "/src/assets/uploads/logo-groupe-sncf-fondation-cmyk.webp"
+        },
+        {
+          "name": "GRDF",
+          "url": "https://fondationgrdf.fr/",
+          "logo": "/src/assets/uploads/logo-fondation-grdf.webp"
+        },
+        {
+          "name": "DECATHLON",
+          "url": "https://www.fondationdecathlon.com/",
+          "logo": "/src/assets/uploads/decathlon-foundation-blanc.webp"
+        },
+        {
+          "name": "Francis Levebvre",
+          "url": "https://www.fondationdefrance.org/fr/annuaire-des-fondations/fondation-francis-lefebvre",
+          "logo": "/src/assets/uploads/fondation-franis-lefebvre-blanc.webp"
+        },
+        {
+          "name": "Fondation Zoein",
+          "url": "https://zoein.org/",
+          "logo": "/src/assets/uploads/zoein-fondation-logo-blanc.webp"
+        },
+        {
+          "name": "Fondation Crédit Coopératif",
+          "url": "https://fondation.credit-cooperatif.coop/",
+          "logo": "/src/assets/uploads/fcc-logo-cmjn.webp"
+        },
+        {
+          "name": "Fonds DERVER",
+          "url": "https://www.banquetransatlantique.com/fr/philanthropie/nos-fonds-philanthropiques-heberges.html",
+          "logo": "/src/assets/uploads/logo-derver.webp"
+        },
+        {
+          "name": "Vivøices",
+          "url": "https://www.vivoices.org/#hero",
+          "logo": "/src/assets/uploads/p-m-ic-hp-4a1w24-m8jryk8yle-ureh-a.webp"
+        },
+        {
+          "name": "Makesense",
+          "url": "https://makesense.org/",
+          "logo": "/src/assets/uploads/logo-makesense-blanc.webp"
+        },
+        {
+          "name": "Fondation Macif",
+          "url": "https://www.fondation-macif.org/",
+          "logo": "/src/assets/uploads/accueille-le-ca-automnal-le-19-nov-2026-13h30-17h30-move-factory-villeneuve-d-ascq.svg"
+        }
+      ]
+    },
+    {
+      "type": "callToAction",
+      "title": "Vous faites parti de l’écosystème philanthropique  et vous souhaitez rejoindre le Mouvement Tilt  ou simplement en savoir plus ?",
+      "dark": false,
+      "buttons": [
+        {
+          "label": "contactez-nous",
+          "href": "https://haphfh3nbbo.typeform.com/to/iua0TPuS"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "title": "Faisons de la transformation\nécologique un chemin commun",
+      "subtitle": "Ecosystème philanthropique, monde associatif,",
+      "text": "Grâce au soutien de la communauté philanthrope, le Mouvement Tilt élabore et déploie des parcours d'accompagnement à la transformation écologique, accessibles gratuitement à tous les acteurs de l'intérêt général.",
+      "image": "/src/assets/uploads/chemin-paysage.webp"
+    },
+    {
+      "type": "manifesto",
+      "title": "Notre horizon",
+      "text": "Les sujets du climat, des limites planétaires et des transitions s’inscrivent dans l'ensemble des causes portées par le monde associatif, infusent partout et deviennent une brique composante de chacune des actions déployées sur le terrain.",
+      "button": {
+        "label": "Téléchargez notre manifeste",
+        "href": "https://drive.google.com/file/d/172nIqLDdAJvbo6VJRPE4PB0V6xRIrvDN/view?usp=drive_link",
+        "style": "fullAcide"
+      },
+      "image": "/src/assets/uploads/federico-respini-s-yffw0-l-nr7s-unsplash.webp"
+    }
+  ]
+}

@@ -3,6 +3,9 @@ name: CI
 on:
   pull_request:
   workflow_call:
+    secrets:
+      ES_REBOND_FONT_BASE64:
+        required: false
 
 permissions:
   contents: read
@@ -25,6 +28,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+        env:
+          ES_REBOND_FONT_BASE64: ${{ secrets.ES_REBOND_FONT_BASE64 }}
+          REQUIRE_FONT: ${{ github.ref == 'refs/heads/main' }}
       - name: Journeys and accessibility
         run: |
           npx playwright install --with-deps chromium

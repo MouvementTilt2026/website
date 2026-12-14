@@ -62,8 +62,23 @@ La mise en place est détaillée dans les tickets [T02](docs/cahier-des-charges/
 
 Avant la bascule du domaine, le site est consultable sur `https://<org>.github.io/website/` avec `SITE_URL=https://<org>.github.io`, `BASE_PATH=/website/` et `NOINDEX=true` : c'est l'adresse de recette. À la bascule, mettre `SITE_URL` sur le domaine et supprimer les deux autres variables.
 
-Il n'y a aucun secret à configurer : le site est entièrement statique.
+Un seul secret, dans *Settings → Secrets and variables → Actions → Secrets* : `ES_REBOND_FONT_BASE64`, la police commerciale encodée, absente du dépôt. Sans elle, la mise en ligne échoue.
+
+```bash
+base64 -w0 src/assets/fonts/esrebondgrotesque.woff | gh secret set ES_REBOND_FONT_BASE64
+```
+
+Sur un nouveau poste, copier le fichier de la police dans `src/assets/fonts/` ; sans lui, les titres s’affichent avec une police de remplacement.
 
 ## Travailler avec Claude
 
 Ouvrir le dépôt dans Claude Code et demander en français, par exemple : « Ajoute un article avec ce texte et cette image ». Claude suit [CLAUDE.md](CLAUDE.md) et les skills de [.claude/skills](.claude/skills).
+
+## Migration depuis l’ancien site
+Jusqu’à la bascule, le contenu peut être régénéré depuis la référence figée. La commande **écrase** `src/content/` (sauf `settings/site.json`) et `src/assets/uploads/`.
+
+```bash
+docker compose run --rm -v "$PWD/../reference:/reference:ro" dev sh -c "node scripts/migrate-strapi.mjs /reference/2026-12-14 && npx prettier --write src/content"
+```
+
+Le script (`scripts/migrate-strapi.mjs`, `scripts/migration/`) sera supprimé après la bascule.

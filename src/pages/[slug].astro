@@ -1,0 +1,16 @@
+---
+import PageTitle from '../components/ui/PageTitle.astro';
+import { getSecondaryPages } from '../infrastructure/content/page-repository';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const pages = await getSecondaryPages();
+  return pages.map((page) => ({ params: { slug: page.id }, props: { title: page.data.title } }));
+}
+
+const { title } = Astro.props;
+---
+
+<BaseLayout title={title}>
+  <PageTitle title={title} />
+</BaseLayout>

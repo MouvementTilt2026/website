@@ -1,0 +1,7 @@
+{
+  "name": "Membre Grès",
+  "kind": "rank",
+  "description": "Soutien financier : à partir de 5 000 € par an ou ponctuel \nET / OU\nEngagement humain : participation ponctuelle à des actions, événements ou groupes de travail",
+  "order": 5,
+  "icon": "/src/assets/uploads/gres.svg"
+}

@@ -1,0 +1,62 @@
+{
+  "entries": [
+    {
+      "label": "Nous découvrir",
+      "href": "/nous-decouvrir"
+    },
+    {
+      "label": "écosystème philanthropique",
+      "links": [
+        {
+          "label": "Les membres",
+          "href": "/les-membres"
+        },
+        {
+          "label": "Se mettre en mouvement",
+          "href": "/se-mettre-en-mouvement"
+        },
+        {
+          "label": "Espace membres",
+          "href": "https://ressources.mouvement-tilt.com/espace-fondations-membres"
+        }
+      ]
+    },
+    {
+      "label": "Monde associatif",
+      "links": [
+        {
+          "label": "Les accompagnements gratuits",
+          "href": "/accompagnement-tilt"
+        },
+        {
+          "label": "Les Tilters",
+          "href": "https://tilters.mouvement-tilt.com/"
+        },
+        {
+          "label": "La Tilt'othèque",
+          "href": "https://ressources.mouvement-tilt.com"
+        },
+        {
+          "label": "La Tilt'académie",
+          "href": "https://mouvement-tilt2.learnworlds.com/"
+        },
+        {
+          "label": "Les Tilt'évènements",
+          "href": "https://luma.com/evenements-tilt"
+        },
+        {
+          "label": "L'Atlas des pratiques inspirantes",
+          "href": "https://atlas.mouvement-tilt.com/"
+        }
+      ]
+    },
+    {
+      "label": "Blog & Études",
+      "href": "/blog"
+    },
+    {
+      "label": "Contact & Infolettre",
+      "href": "https://haphfh3nbbo.typeform.com/to/iua0TPuS"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+---
+import CallToAction from '../../components/blocks/CallToAction.astro';
+import PageTitle from '../../components/ui/PageTitle.astro';
+import Wrapper from '../../components/ui/Wrapper.astro';
+import { getBanner } from '../../infrastructure/content/settings-repository';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const { button, ...banner } = getBanner();
+---
+
+<BaseLayout title="Les membres">
+  <PageTitle title="Les membres" />
+  <Wrapper class="py-12">
+    <CallToAction {...banner} buttons={[button]} dark decorationColor="kaki" />
+  </Wrapper>
+</BaseLayout>

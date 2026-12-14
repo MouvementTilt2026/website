@@ -1,0 +1,11 @@
+{
+  "name": "Fondation Ceetrus",
+  "summary": " La Fondation Ceetrus a pour raison d'être : \"amorcer la régénération du vivant dans les territoires\"",
+  "website": "https://www.ceetrus.com/",
+  "tiltText": "Son objet :\n\nLa fondation soutient des initiatives entrepreneuriales à visée régénérative dans les domaines de l’immobilier, de l’environnement et du vivant.\n\nSa cible :\n\nElle intervient en France métropolitaine, en priorité sur les territoires où Ceetrus est implantée. Elle accompagne des structures d’intérêt général qui :\n\n\t•\tplacent le vivant au cœur de leurs actions ;\n\n\t•\tsoutiennent et dynamisent la vie sous toutes ses formes ;\n\n\t•\taméliorent la capacité des systèmes socio-écologiques à fournir durablement les services écosystémiques dont ils dépendent.",
+  "joinedYear": "2023",
+  "order": 13,
+  "logo": "/src/assets/uploads/ceetrus.webp",
+  "tags": ["mecenat-de-competences", "membre-granite"],
+  "associations": ["epal-asso"]
+}
