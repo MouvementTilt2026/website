@@ -8,5 +8,5 @@
 ## Critères d'acceptation
 - [ ] Rendu identique à la référence
 
-## À valider
-Ressources : migrer les données et les rendre éditables, **sans publier de page** (recommandé) ?
+## Décision (14/12/2026)
+Les 13 ressources sont migrées et éditables, **sans page publiée**.

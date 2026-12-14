@@ -22,6 +22,8 @@ Dossier `reference/2026-12-14/`, **à côté du dépôt** (non versionné, 74 Mo
 | `screenshots/` | 31 pages en 390, 768 et 1440 px |
 | `site/` | Sitemap, robots.txt, et par page : titre, description, texte, liens, images |
 
+Deux articles dépubliés (appels à manifestation d’intérêt 2026) sont repris de l’export du 10/10 dans `content/posts-drafts.json`.
+
 Volumes : 4 pages, 6 articles, 17 membres, 31 associations, 13 ressources.
 
 Le contenu des pages est complet (identique aux profondeurs 10 et 12). Dans le menu, seules les pages liées, recopiées en boucle par Strapi, sont tronquées : la migration ne garde que leur adresse.
@@ -36,5 +38,5 @@ Le contenu des pages est complet (identique aux profondeurs 10 et 12). Dans le m
 Captures des états ouverts (menu mobile, accordéons, fiches Atlas, onglets Robust'Asso), au début de T04, T09 et T10.
 
 ## Critères d'acceptation
-- [ ] Liste des pages et des écarts validée
+- [x] Liste des pages et des écarts validée (31 pages ; `/home` redirigé)
 - [x] Captures archivées hors du site publié

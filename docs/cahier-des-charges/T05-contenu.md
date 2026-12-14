@@ -6,6 +6,9 @@
 - Images : rapatriées, converties en webp, noms lisibles ; SVG conservés.
 - Texte enrichi Strapi converti en Markdown.
 
+## Décision (14/12/2026)
+Les deux articles dépubliés sont migrés **en brouillon** : éditables, absents du site et du sitemap. Le dépôt étant public, leur texte y reste lisible.
+
 ## Critères d'acceptation
 - [ ] Même nombre d'éléments par type qu'à la source
 - [ ] Aucune image manquante, aucune adresse S3 ou ImageKit restante

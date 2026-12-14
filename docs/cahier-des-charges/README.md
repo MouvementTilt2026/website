@@ -12,14 +12,14 @@ Statuts : ✅ validé · 🟡 à valider · 🔨 en cours · ✔️ livré
 
 | # | Ticket | Lot | Dépend de | Statut |
 |---|---|---|---|---|
-| [T01](T01-socle.md) | Socle du dépôt | Fondations | — | 🟡 livré, à valider |
-| [T02](T02-github.md) | GitHub et publication | Fondations | T01 | ✅ en attente des dépôts |
-| [T03](T03-reference.md) | Figer la référence (contenu, captures, fichiers) | Fondations | — | 🔨 export et captures faits |
-| [T04](T04-gabarit.md) | Gabarit commun et identité graphique | Vitrine | T03 | 🟡 |
-| [T05](T05-contenu.md) | Modèle de contenu et migration | Vitrine | T03 | 🟡 |
-| [T06](T06-pages.md) | Pages et blocs | Vitrine | T04, T05 | 🟡 |
-| [T07](T07-blog.md) | Actualités | Vitrine | T06 | 🟡 |
-| [T08](T08-membres.md) | Membres et ressources | Vitrine | T06 | 🟡 |
+| [T01](T01-socle.md) | Socle du dépôt | Fondations | — | ✅ validé, livré |
+| [T02](T02-github.md) | GitHub et publication | Fondations | T01 | ✅ validé, en attente du dépôt |
+| [T03](T03-reference.md) | Figer la référence (contenu, captures, fichiers) | Fondations | — | ✔️ livré |
+| [T04](T04-gabarit.md) | Gabarit commun et identité graphique | Vitrine | T03 | ✅ validé |
+| [T05](T05-contenu.md) | Modèle de contenu et migration | Vitrine | T03 | ✅ validé |
+| [T06](T06-pages.md) | Pages et blocs | Vitrine | T04, T05 | ✅ validé |
+| [T07](T07-blog.md) | Actualités | Vitrine | T06 | ✅ validé |
+| [T08](T08-membres.md) | Membres et ressources | Vitrine | T06 | ✅ validé |
 | [T09](T09-atlas.md) | Atlas des pratiques | Applications | T04 | 🟡 |
 | [T10](T10-robustasso.md) | Robust'Asso | Applications | T04 | 🟡 |
 | [T11](T11-sveltia.md) | Administration : contenus et menu | Administration | T05 | 🟡 |
