@@ -50,6 +50,7 @@ describe.each(pages)('%s', (page) => {
 it('publishes sitemap, robots.txt, 404, version and admin', () => {
   const expected = [
     'sitemap-index.xml',
+    'sitemap.xml',
     'robots.txt',
     '404.html',
     'version.json',
