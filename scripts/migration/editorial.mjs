@@ -36,7 +36,7 @@ export const mapPosts = (posts, { picture, richText }, draft) =>
     }),
   ]);
 
-export const mapSettings = (source, { richText, link }) => {
+export const mapSettings = (source, { richText, link }, { memberTagSlug }) => {
   const { config, membersPage, blogPage, postPage } = source;
   const { mainNav, footer, philanthropicBan, memberPage } = config;
   const menuLink = (item) => ({ ...link(item), style: undefined });
@@ -64,6 +64,7 @@ export const mapSettings = (source, { richText, link }) => {
       budgetLink: membersPage.budgetLink,
       percentage: membersPage.percentage,
       rankTitle: membersPage.TitleMemberRank,
+      ranks: membersPage.membersRank.map((rank) => memberTagSlug(rank.tag_member)),
       associationTitle: memberPage.associationTitle,
       associationText: memberPage.associationText,
     }),

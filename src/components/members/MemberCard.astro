@@ -1,0 +1,45 @@
+---
+import ArrowRight from '../../assets/icons/arrow-right.svg';
+import { tagsOfKind, type Member } from '../../domain/members/member';
+import Link from '../ui/Link.astro';
+import LogoPanel from './LogoPanel.astro';
+import Tag from './Tag.astro';
+
+interface Props {
+  member: Member;
+  index: number;
+}
+
+const { member, index } = Astro.props;
+const [rank] = tagsOfKind(member, 'rank');
+---
+
+<article class="card-dark relative p-6">
+  <LogoPanel
+    member={member}
+    leaf={(index % 10) + 1}
+    class="z-10 h-[120px] md:h-[17.361vw] 2xl:h-[250px]"
+    logoClass="max-w-[60%] md:max-w-[70%]"
+  />
+  <div class="mt-6">
+    <div class="md:gap-vw-16 flex flex-wrap gap-4 2xl:gap-4">
+      {rank && <Tag name={rank.name} icon={rank.icon} />}
+      <Tag name="Tilt in" year={member.joinedYear} />
+      {tagsOfKind(member, 'other').map((tag) => (
+        <Tag name={tag.name} icon={tag.icon} class="max-md:hidden" />
+      ))}
+    </div>
+    <p class="text-fluid-sm mt-6 hidden md:block">{member.summary}</p>
+    <div class="md:mt-vw-24 mt-6 flex justify-end 2xl:mt-6">
+      <span
+        class="flex items-center gap-2 uppercase underline underline-offset-2"
+        aria-hidden="true"
+      >
+        découvrir <ArrowRight />
+      </span>
+    </div>
+  </div>
+  <Link href={`/les-membres/${member.slug}`} class="absolute top-0 left-0 z-20 h-full w-full">
+    <span class="sr-only">Découvrir {member.name}</span>
+  </Link>
+</article>

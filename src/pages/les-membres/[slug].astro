@@ -1,0 +1,103 @@
+---
+import CallToAction from '../../components/blocks/CallToAction.astro';
+import AssociationCard from '../../components/blocks/AssociationCard.astro';
+import LogoPanel from '../../components/members/LogoPanel.astro';
+import Tag from '../../components/members/Tag.astro';
+import TagDetail from '../../components/members/TagDetail.astro';
+import Button from '../../components/ui/Button.astro';
+import Link from '../../components/ui/Link.astro';
+import Markdown from '../../components/ui/Markdown.astro';
+import Wrapper from '../../components/ui/Wrapper.astro';
+import ArrowRight from '../../assets/icons/arrow-right.svg';
+import { tagsOfKind } from '../../domain/members/member';
+import { getMembers } from '../../infrastructure/content/member-repository';
+import { getBanner, getMembersPage } from '../../infrastructure/content/settings-repository';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const members = await getMembers();
+  return members.map((member) => ({ params: { slug: member.slug }, props: { member } }));
+}
+
+const { member } = Astro.props;
+const page = getMembersPage();
+const { button, ...banner } = getBanner();
+const groups = tagsOfKind(member, 'group');
+---
+
+<BaseLayout title={member.name} description={member.summary}>
+  <Wrapper class="py-12">
+    <div class="md:py-vw-32 py-4 2xl:py-8">
+      <Button
+        label="revenir à la liste des membres"
+        href="/les-membres"
+        style="fullLight"
+        arrow="left"
+      />
+    </div>
+    <div class="md:gap-vw-80 md:py-vw-56 flex flex-col-reverse gap-0 py-4 md:flex-row 2xl:gap-20 2xl:py-14">
+      <div class="md:w-5/12">
+        <LogoPanel member={member} class="md:mb-vw-40 mb-10 h-[350px] max-md:hidden 2xl:mb-10" />
+        <div class="gap-vw-24 mb-6 flex flex-col 2xl:mb-6">
+          {tagsOfKind(member, 'rank').map((tag) => (
+            <TagDetail {...tag} />
+          ))}
+          <div>
+            <div class="md:mb-vw-24 mb-6 2xl:mb-6">
+              <Tag name="Tilt in" year={member.joinedYear} />
+            </div>
+            <p class="text-fluid-sm">
+              Il s’agit de l’année à laquelle ce membre à rejoint le Mouvement Tilt.
+            </p>
+          </div>
+          <div class="gap-vw-24 mb-6 flex flex-col 2xl:mb-6">
+            {tagsOfKind(member, 'other').map((tag) => (
+              <TagDetail {...tag} />
+            ))}
+          </div>
+          {groups.length > 0 && (
+            <div class="md:gap-vw-24 md:mb-vw-24 mb-6 flex flex-col gap-6 2xl:mb-6 2xl:gap-6">
+              <p class="text-fluid-sm">Groupes de travail</p>
+              {groups.map((tag) => (
+                <TagDetail {...tag} dark class="bg-lightGreen" iconClass="bg-deepGreen" />
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+      <div class="mb-14 w-full md:mb-0 md:w-7/12">
+        <LogoPanel member={member} class="md:mb-vw-40 mb-10 h-[200px] md:hidden" />
+        <h1 class="title-section text-fluo md:mb-vw-40 mb-10 2xl:mb-10">{member.name}</h1>
+        <p class="md:mb-vw-24 mb-6 2xl:mb-6">{member.summary}</p>
+        {member.website && (
+          <div class="md:mb-vw-56 mb-14 flex 2xl:mb-14">
+            <Link
+              href={member.website}
+              class="flex items-center gap-2 uppercase underline underline-offset-2"
+            >
+              Consulter le site <ArrowRight aria-hidden="true" class="-rotate-45" />
+            </Link>
+          </div>
+        )}
+        <h2 class="md:mb-vw-8 mb-2 2xl:mb-2">Pourquoi ça fait tilt ?</h2>
+        {member.tiltText && (
+          <Markdown content={member.tiltText} class="rich-text text-fluid-md font-bold" />
+        )}
+      </div>
+    </div>
+  </Wrapper>
+  <div class="bg-lightGreen md:py-vw-80 py-12 2xl:py-20">
+    <Wrapper>
+      <h2 class="font-esRebond md:mb-vw-24 md:text-vw-24 mb-6 text-[20px] leading-none 2xl:mb-6 2xl:text-[24px]">
+        {page.associationTitle}
+      </h2>
+      <p class="md:mb-vw-56 mb-14 2xl:mb-14">{page.associationText}</p>
+      <div class="md:gap-vw-40 flex flex-col justify-start gap-10 md:flex-row 2xl:gap-10">
+        {member.associations.map((association) => (
+          <AssociationCard {...association} class="md:w-3/12" />
+        ))}
+      </div>
+    </Wrapper>
+  </div>
+  <CallToAction {...banner} buttons={[button]} dark decorationColor="kaki" />
+</BaseLayout>

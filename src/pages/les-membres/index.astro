@@ -1,16 +1,62 @@
 ---
 import CallToAction from '../../components/blocks/CallToAction.astro';
-import PageTitle from '../../components/ui/PageTitle.astro';
+import BudgetCard from '../../components/members/BudgetCard.astro';
+import Cairn from '../../components/members/Cairn.astro';
+import MemberCard from '../../components/members/MemberCard.astro';
+import Progress from '../../components/members/Progress.astro';
+import Capsule from '../../components/ui/Capsule.astro';
+import Markdown from '../../components/ui/Markdown.astro';
 import Wrapper from '../../components/ui/Wrapper.astro';
-import { getBanner } from '../../infrastructure/content/settings-repository';
+import { getMembers, getMemberTag } from '../../infrastructure/content/member-repository';
+import { getBanner, getMembersPage } from '../../infrastructure/content/settings-repository';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
+const page = getMembersPage();
+const members = await getMembers();
+const ranks = await Promise.all(page.ranks.map(getMemberTag));
 const { button, ...banner } = getBanner();
 ---
 
-<BaseLayout title="Les membres">
-  <PageTitle title="Les membres" />
-  <Wrapper class="py-12">
-    <CallToAction {...banner} buttons={[button]} dark decorationColor="kaki" />
-  </Wrapper>
+<BaseLayout
+  title={page.title}
+  description="Les membres du Mouvement Tilt : les fondations et acteurs engagés pour la transformation écologique."
+>
+  <div class="bg-lightGreen overflow-hidden">
+    <Wrapper class="md:py-vw-80 overflow-hidden py-20 2xl:py-20">
+      <div class="md:mb-vw-40 mb-10 flex justify-center md:justify-start 2xl:mb-10">
+        <Capsule as="h1">{page.title}</Capsule>
+      </div>
+      <div class="flex justify-between">
+        <Markdown
+          content={page.text}
+          class="text-heading [&_strong]:text-fluo text-center md:w-6/12 md:text-left"
+        />
+        <BudgetCard
+          title={page.budgetTitle}
+          href={page.budgetLink}
+          class="hidden md:flex md:w-[15.972vw] 2xl:w-[230px]"
+        />
+      </div>
+      <div class="relative mt-10 flex justify-center md:mt-0">
+        <Progress percent={page.percentage} />
+      </div>
+    </Wrapper>
+    <Wrapper>
+      <BudgetCard title={page.budgetTitle} href={page.budgetLink} class="flex w-full md:hidden" />
+    </Wrapper>
+    <Wrapper class="py-12">
+      <CallToAction {...banner} buttons={[button]} dark decorationColor="kaki" />
+      <section class="md:py-vw-80 py-20 2xl:py-20">
+        <h2 class="title-section text-fluo md:mb-vw-56 mb-14 text-center 2xl:mb-14">
+          {page.rankTitle}
+        </h2>
+        <div class="md:gap-vw-32 grid grid-cols-1 gap-8 md:grid-cols-3 2xl:gap-8">
+          {members.map((member, index) => (
+            <MemberCard member={member} index={index} />
+          ))}
+        </div>
+      </section>
+    </Wrapper>
+    <Cairn title={page.rankTitle} ranks={ranks} />
+  </div>
 </BaseLayout>

@@ -1,0 +1,38 @@
+---
+import ArrowRight from '../../assets/icons/arrow-right.svg';
+import type { Post } from '../../domain/blog/post';
+import Link from '../ui/Link.astro';
+import Picture from '../ui/Picture.astro';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+---
+
+<article class="bg-deepGreen" data-post={post.tags.map((tag) => tag.slug).join(' ')}>
+  <Link href={`/blog/${post.slug}`} class="md:p-vw-24 block p-6 2xl:p-6">
+    <div class="bg-lightGreen relative h-[221px] md:h-[15.347vw] 2xl:h-[221px]">
+      {post.thumbnail && (
+        <Picture
+          image={post.thumbnail}
+          alt={post.thumbnailAlt}
+          sizes="(max-width: 768px) 100vw, 33vw"
+          class="h-full w-full object-cover"
+        />
+      )}
+    </div>
+    <div class="md:mt-vw-24 mt-6 2xl:mt-6">
+      <h2 class="text-fluid-md mb-3 line-clamp-4 min-h-[100px] font-bold md:min-h-[6.90vw] 2xl:min-h-[100px]">
+        {post.title}
+      </h2>
+      <div class="text-fluid-sm md:gap-vw-8 flex items-center justify-end gap-2 text-right uppercase 2xl:gap-2">
+        <span class="underline underline-offset-4">Lire</span>
+        <span class="md:w-vw-16 block w-4 2xl:w-4" aria-hidden="true">
+          <ArrowRight class="h-full w-full" />
+        </span>
+      </div>
+    </div>
+  </Link>
+</article>

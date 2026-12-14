@@ -1,12 +1,14 @@
 ---
+import ArrowDown from '../../assets/icons/arrow-down.svg';
 import type { ButtonLink, ButtonStyle } from '../../domain/navigation/button';
 import Link from './Link.astro';
 
 interface Props extends ButtonLink {
   class?: string;
+  arrow?: 'left';
 }
 
-const { label, href, style = 'fullAcide', class: className } = Astro.props;
+const { label, href, style = 'fullAcide', class: className, arrow } = Astro.props;
 
 const filled = 'inline-block w-full px-6 md:w-auto';
 const styles: Record<ButtonStyle, string> = {
@@ -26,5 +28,12 @@ const styles: Record<ButtonStyle, string> = {
     className,
   ]}
 >
-  <span class="mx-auto flex items-center justify-center gap-2 text-nowrap">{label}</span>
+  <span class="mx-auto flex items-center justify-center gap-2 text-nowrap">
+    {arrow && (
+      <span class="block w-4 rotate-90" aria-hidden="true">
+        <ArrowDown class="w-4" />
+      </span>
+    )}
+    {label}
+  </span>
 </Link>

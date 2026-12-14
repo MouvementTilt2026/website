@@ -37,6 +37,7 @@ export const membersPage = z.strictObject({
   budgetLink: href.optional(),
   percentage: z.number().min(0).max(100),
   rankTitle: text,
+  ranks: z.array(text).min(1),
   associationTitle: text,
   associationText: text,
 });

@@ -18,8 +18,8 @@ Statuts : ✅ validé · 🟡 à valider · 🔨 en cours · ✔️ livré
 | [T04](T04-gabarit.md) | Gabarit commun et identité graphique | Vitrine | T03 | ✔️ livré |
 | [T05](T05-contenu.md) | Modèle de contenu et migration | Vitrine | T03 | ✔️ livré |
 | [T06](T06-pages.md) | Pages et blocs | Vitrine | T04, T05 | ✔️ livré |
-| [T07](T07-blog.md) | Actualités | Vitrine | T06 | ✅ validé |
-| [T08](T08-membres.md) | Membres et ressources | Vitrine | T06 | ✅ validé |
+| [T07](T07-blog.md) | Actualités | Vitrine | T06 | ✔️ livré |
+| [T08](T08-membres.md) | Membres et ressources | Vitrine | T06 | ✔️ livré |
 | [T09](T09-atlas.md) | Atlas des pratiques | Applications | T04 | ✅ validé |
 | [T10](T10-robustasso.md) | Robust'Asso | Applications | T04 | ✅ validé |
 | [T11](T11-sveltia.md) | Administration : contenus et menu | Administration | T05 | ✅ validé |

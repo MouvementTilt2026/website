@@ -1,0 +1,25 @@
+---
+import type { MemberTag } from '../../domain/members/member';
+import Tag from './Tag.astro';
+
+type Props = Pick<MemberTag, 'name' | 'icon' | 'description'> & {
+  dark?: boolean;
+  class?: string;
+  iconClass?: string;
+};
+
+const { name, icon, description, dark = false, class: className, iconClass } = Astro.props;
+---
+
+<div>
+  <div class="md:mb-vw-12 mb-3 2xl:mb-3">
+    <Tag
+      name={name}
+      icon={icon}
+      dark={dark}
+      class={className ?? ''}
+      iconClass={iconClass ?? 'bg-lightGreen'}
+    />
+  </div>
+  <p class="text-fluid-sm">{description}</p>
+</div>

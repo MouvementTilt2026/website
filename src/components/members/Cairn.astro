@@ -1,0 +1,44 @@
+---
+import Stones from '../../assets/decorations/cairn.svg';
+import type { MemberTag } from '../../domain/members/member';
+import Wrapper from '../ui/Wrapper.astro';
+
+interface Props {
+  title: string;
+  ranks: MemberTag[];
+}
+
+const { title, ranks } = Astro.props;
+---
+
+<section class="bg-deepGreen md:py-vw-80 py-20 2xl:py-20" data-cairn>
+  <Wrapper>
+    <h2 class="title-section md:mb-vw-56 mb-14 text-center 2xl:mb-14">{title}</h2>
+    <div class="flex flex-col items-center gap-10 md:flex-row md:gap-20">
+      <div class="w-1/2 md:w-fit">
+        <Stones
+          aria-hidden="true"
+          class="h-auto w-full md:h-[346px] md:w-[251px] [&_[data-rank-shape]]:fill-[#E07C4E] [&_[data-off]]:fill-[#244040]"
+        />
+      </div>
+      <ul class="flex flex-1 flex-col gap-8">
+        {ranks.map((rank, index) => (
+          <li class="flex flex-1">
+            <button
+              type="button"
+              class="data-active:text-acide flex w-full cursor-pointer flex-col gap-2 text-left md:flex-row md:gap-0"
+              data-rank={ranks.length - 1 - index}
+            >
+              <span class="text-fluid-md underline underline-offset-4 md:w-3/12 md:no-underline">
+                {rank.name}
+              </span>
+              <span class="text-fluid-sm whitespace-pre-line md:w-9/12">{rank.description}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Wrapper>
+</section>
+
+<script src="./cairn.client.ts"></script>

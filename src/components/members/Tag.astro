@@ -1,0 +1,47 @@
+---
+import type { ImageAsset } from '../../domain/blocks/page-block';
+import Picture from '../ui/Picture.astro';
+
+interface Props {
+  name: string;
+  icon?: ImageAsset | undefined;
+  year?: string;
+  dark?: boolean;
+  iconClass?: string;
+  class?: string;
+}
+
+const {
+  name,
+  icon,
+  year,
+  dark = false,
+  iconClass = 'bg-lightGreen',
+  class: className,
+} = Astro.props;
+---
+
+<span
+  class:list={[
+    'md:gap-vw-8 md:h-vw-36 md:px-vw-8 inline-flex h-[36px] items-center gap-2 rounded-full border px-2 2xl:h-[36px] 2xl:gap-2 2xl:px-2',
+    dark ? 'border-deepGreen' : 'border-white',
+    className,
+  ]}
+>
+  {icon && (
+    <span
+      class:list={[
+        'md:h-vw-24 md:w-vw-24 flex h-6 w-6 items-center justify-center rounded-full 2xl:h-6 2xl:w-6',
+        iconClass,
+      ]}
+    >
+      <Picture image={icon} class="h-auto w-[50%]" />
+    </span>
+  )}
+  {name}
+  {year && (
+    <span class="bg-deepGreen text-paleGreen md:h-vw-24 flex aspect-square h-6 items-center justify-center rounded-full px-2 2xl:h-6">
+      {year}
+    </span>
+  )}
+</span>

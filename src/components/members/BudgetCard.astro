@@ -1,0 +1,31 @@
+---
+import BudgetIcon from '../../assets/icons/budget.svg';
+import ArrowRight from '../../assets/icons/arrow-right.svg';
+import Link from '../ui/Link.astro';
+
+interface Props {
+  title?: string | undefined;
+  href?: string | undefined;
+  class: string;
+}
+
+const { title, href, class: className } = Astro.props;
+const Action = href ? Link : 'span';
+---
+
+<div
+  class:list={[
+    'card-light md:gap-vw-12 md:p-vw-24 flex-col gap-3 p-6 2xl:gap-3 2xl:p-6',
+    className,
+  ]}
+>
+  <div class="bg-deepGreen flex h-14 w-14 items-center justify-center rounded-full md:h-[3.889vw] md:w-[3.889vw] 2xl:h-14 2xl:w-14">
+    <BudgetIcon aria-hidden="true" class="h-auto max-w-[50%]" />
+  </div>
+  <p class="text-fluid-sm">{title}</p>
+  <div>
+    <Action href={href!} class="flex items-center justify-center gap-2 uppercase underline">
+      voir le budget <ArrowRight aria-hidden="true" />
+    </Action>
+  </div>
+</div>

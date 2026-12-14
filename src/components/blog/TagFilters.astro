@@ -1,0 +1,40 @@
+---
+import CheckIcon from '../../assets/icons/check.svg';
+import GridIcon from '../../assets/icons/grid.svg';
+import type { PostTag } from '../../domain/blog/post';
+import Link from '../ui/Link.astro';
+import Picture from '../ui/Picture.astro';
+import Wrapper from '../ui/Wrapper.astro';
+
+interface Props {
+  tags: PostTag[];
+}
+
+const filters = [{ slug: '', name: 'tous les articles' }, ...Astro.props.tags] as PostTag[];
+---
+
+<Wrapper class="mb-vw-56 2xl:mb-14">
+  <nav aria-label="Filtrer les articles" class="flex flex-wrap items-center gap-3">
+    <p class="text-text text-fluid-sm uppercase">filtres</p>
+    {filters.map((tag) => (
+      <Link
+        href={tag.slug ? `/blog?tag=${tag.slug}` : '/blog'}
+        class="group/tag md:px-vw-16 md:py-vw-8 text-fluid-sm aria-[current=true]:text-deepGreen flex items-center gap-2 rounded-full border border-white px-4 py-2 font-medium transition-colors aria-[current=true]:border-transparent aria-[current=true]:bg-white 2xl:px-4 2xl:py-2"
+        aria-current={tag.slug ? undefined : 'true'}
+        data-tag={tag.slug}
+      >
+        <span class="bg-deepGreen md:h-vw-24 md:w-vw-24 flex h-6 w-6 items-center justify-center rounded-full p-[5px] md:p-[0.4vw] 2xl:h-6 2xl:w-6 2xl:p-[5px]">
+          <CheckIcon aria-hidden="true" class="hidden group-aria-[current=true]/tag:block" />
+          <span class="group-aria-[current=true]/tag:hidden">
+            {tag.icon ? (
+              <Picture image={tag.icon} class="h-full w-full object-contain" />
+            ) : (
+              <GridIcon aria-hidden="true" />
+            )}
+          </span>
+        </span>
+        {tag.name}
+      </Link>
+    ))}
+  </nav>
+</Wrapper>

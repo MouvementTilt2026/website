@@ -1,0 +1,73 @@
+---
+import PostLine from '../../assets/decorations/post.svg';
+import CallToAction from '../../components/blocks/CallToAction.astro';
+import PostBody from '../../components/blog/PostBody.astro';
+import Button from '../../components/ui/Button.astro';
+import Picture from '../../components/ui/Picture.astro';
+import Wrapper from '../../components/ui/Wrapper.astro';
+import { formatPublicationDate } from '../../domain/blog/post';
+import { getPublishedPosts } from '../../infrastructure/content/post-repository';
+import { getPostCallToAction } from '../../infrastructure/content/settings-repository';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const callToAction = getPostCallToAction();
+---
+
+<BaseLayout title={post.title} description={post.summary ?? post.title}>
+  <div class="min-h-[500px] bg-white">
+    <Wrapper class="md:py-vw-32 py-6 2xl:py-8">
+      <Button label="retour à l’accueil du blog" href="/blog" style="fullPaleGreen" arrow="left" />
+    </Wrapper>
+    <div class="relative">
+      <div class="absolute top-0 left-0 h-auto w-full" aria-hidden="true">
+        <PostLine class="h-auto w-full" />
+      </div>
+      <div class="md:py-vw-80 relative z-10 py-10 2xl:py-20">
+        <Wrapper>
+          <article class="text-deepGreen">
+            <header class="md:mb-vw-56 mb-14 text-center 2xl:mb-14">
+              <h1 class="bg-paleGreen text-deepGreen md:text-vw-40 inline-block px-[4px] text-[30px] font-bold 2xl:text-[40px]">
+                {post.title}
+              </h1>
+              <div class="mt-vw-48 flex items-center justify-center gap-6 2xl:mt-12">
+                <p class="text-fluid-sm flex items-center gap-2">
+                  Publié le{' '}
+                  <time datetime={post.publishedAt.toISOString()}>
+                    {formatPublicationDate(post.publishedAt)}
+                  </time>
+                </p>
+                <ul class="flex items-center gap-2">
+                  {post.tags.map((tag) => (
+                    <li class="border-deepGreen flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium">
+                      <span class="bg-deepGreen flex h-6 w-6 items-center justify-center rounded-full p-[5px]">
+                        {tag.icon && (
+                          <Picture image={tag.icon} class="h-full w-full object-contain" />
+                        )}
+                      </span>
+                      {tag.name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </header>
+            <div class="mx-auto max-w-[800px]">
+              <PostBody blocks={post.blocks} />
+            </div>
+          </article>
+        </Wrapper>
+      </div>
+    </div>
+  </div>
+  <CallToAction
+    {...callToAction}
+    dark
+    decorationColor="kaki"
+    buttons={callToAction.buttons.slice(0, 1)}
+  />
+</BaseLayout>

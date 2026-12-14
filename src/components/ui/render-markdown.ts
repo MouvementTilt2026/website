@@ -10,6 +10,10 @@ const escapeHtml = (value: string) =>
 export const renderMarkdown = (markdown: string, base: string): string => {
   const marked = new Marked({
     renderer: {
+      heading({ tokens, depth }: Tokens.Heading) {
+        const content = this.parser.parseInline(tokens);
+        return content.trim() ? `<h${depth}>${content}</h${depth}>` : '<p></p>';
+      },
       html({ text }: Tokens.HTML | Tokens.Tag) {
         return ALLOWED_TAG.test(text.trim()) ? text : escapeHtml(text);
       },

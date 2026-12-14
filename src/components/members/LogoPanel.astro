@@ -1,0 +1,31 @@
+---
+import type { ImageMetadata } from 'astro';
+import type { Member } from '../../domain/members/member';
+import Picture from '../ui/Picture.astro';
+
+interface Props {
+  member: Member;
+  leaf?: number;
+  class: string;
+  logoClass?: string;
+}
+
+const leaves = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/decorations/leaves/*.svg',
+  { eager: true },
+);
+const { member, leaf = 1, class: className, logoClass = 'max-w-[70%]' } = Astro.props;
+const background = leaves[`../../assets/decorations/leaves/leaf${leaf}.svg`]!.default;
+---
+
+<div class:list={['bg-deepGreen relative flex items-center justify-center', className]}>
+  <img src={background.src} alt="" class="absolute top-0 left-0 h-full w-full object-cover" />
+  {member.logo && (
+    <Picture
+      image={member.logo}
+      alt={member.logoAlt ?? member.name}
+      sizes="300px"
+      class:list={['relative z-10 h-full w-full object-contain', logoClass]}
+    />
+  )}
+</div>

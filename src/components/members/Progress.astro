@@ -1,0 +1,50 @@
+---
+import { progressPath } from './progress-path';
+
+interface Props {
+  percent: number;
+}
+
+const { percent } = Astro.props;
+---
+
+<div data-progress={percent}>
+  <p class="sr-only">{percent} % du budget consolidé</p>
+  <svg
+    class="w-[150vw] overflow-visible stroke-[20px] md:w-[110vw] md:stroke-[18px] 2xl:w-[1681px]"
+    viewBox="0 0 1681 323"
+    fill="none"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient
+        id="progress-gradient"
+        x1="1536.08"
+        y1="52.1543"
+        x2="868.539"
+        y2="884.553"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop stop-color="#B2DFB6"></stop>
+        <stop offset="1" stop-color="#BBEBBF"></stop>
+      </linearGradient>
+    </defs>
+    <path d={progressPath} stroke="#1A2F2F" stroke-miterlimit="10" stroke-linecap="round"></path>
+    <path
+      d={progressPath}
+      stroke="url(#progress-gradient)"
+      stroke-miterlimit="10"
+      stroke-linecap="round"
+      pathLength="100"
+      stroke-dasharray="100"
+      stroke-dashoffset={100 - percent}
+      class="motion-safe:transition-[stroke-dashoffset] motion-safe:duration-[2000ms]"
+      data-progress-line
+    ></path>
+    <text class="fill-paleGreen text-[35px] font-bold md:text-[20px]" data-progress-label>
+      {percent}%
+    </text>
+  </svg>
+</div>
+
+<script src="./progress.client.ts"></script>

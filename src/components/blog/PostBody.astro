@@ -1,0 +1,33 @@
+---
+import type { PostBlock } from '../../domain/blog/post';
+import Markdown from '../ui/Markdown.astro';
+import Picture from '../ui/Picture.astro';
+
+interface Props {
+  blocks: PostBlock[];
+}
+
+const { blocks } = Astro.props;
+---
+
+<div class="flex flex-col gap-14">
+  {blocks.map((block) =>
+    block.type === 'text' ? (
+      <Markdown content={block.text} class="rich-text" />
+    ) : (
+      <div class="flex w-full flex-col gap-4 md:flex-row">
+        {block.image && (
+          <div class:list={['w-full', block.caption && 'md:w-4/6']}>
+            <Picture
+              image={block.image}
+              alt={block.imageAlt}
+              sizes="800px"
+              class="h-auto w-full object-cover"
+            />
+          </div>
+        )}
+        {block.caption && <div class="w-full md:w-2/6">{block.caption}</div>}
+      </div>
+    ),
+  )}
+</div>

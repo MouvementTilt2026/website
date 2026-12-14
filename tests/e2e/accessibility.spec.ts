@@ -7,6 +7,9 @@ const onePagePerTemplate = [
   '/se-mettre-en-mouvement',
   '/accompagnement-tilt',
   '/les-membres',
+  '/les-membres/fondation-groupe-edf',
+  '/blog',
+  '/blog/coalitions-philanthropiques',
   '/404',
 ];
 

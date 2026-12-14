@@ -772,6 +772,16 @@ singletons:
       - { name: 'budgetLink', label: 'Lien du budget', widget: 'string', required: false }
       - { name: 'percentage', label: 'Pourcentage atteint', widget: 'number', min: 0, max: 100 }
       - { name: 'rankTitle', label: 'Titre des niveaux', widget: 'string' }
+      - {
+          name: ranks,
+          label: 'Niveaux présentés (dans l’ordre)',
+          widget: relation,
+          collection: memberTags,
+          value_field: '{{slug}}',
+          display_fields: [name],
+          search_fields: [name],
+          multiple: true,
+        }
       - { name: 'associationTitle', label: 'Titre des associations', widget: 'string' }
       - { name: 'associationText', label: 'Texte des associations', widget: 'text' }
   - name: 'blogPage'

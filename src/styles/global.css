@@ -40,6 +40,7 @@
   --text-vw-20: 1.389vw;
   --text-vw-24: 1.667vw;
   --text-vw-32: 2.222vw;
+  --text-vw-40: 2.778vw;
 }
 
 @layer base {

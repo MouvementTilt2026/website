@@ -1,0 +1,26 @@
+---
+import ChevronLeft from '../../assets/icons/chevron-left.svg';
+import ChevronRight from '../../assets/icons/chevron-right.svg';
+import Wrapper from '../ui/Wrapper.astro';
+
+const arrow = 'px-4 py-2 aria-disabled:text-deepGreen aria-disabled:pointer-events-none';
+---
+
+<Wrapper data-pagination hidden class="md:pb-vw-80 pt-vw-56 pb-20 2xl:pt-14 2xl:pb-20">
+  <nav
+    aria-label="Pagination"
+    class="flex items-center justify-center gap-2"
+    data-pagination
+    hidden
+  >
+    <a class={arrow} href="?page=1" data-previous>
+      <ChevronLeft aria-hidden="true" />
+      <span class="sr-only">Page précédente</span>
+    </a>
+    <ul class="flex items-center gap-1" data-pages></ul>
+    <a class={arrow} href="?page=1" data-next>
+      <ChevronRight aria-hidden="true" />
+      <span class="sr-only">Page suivante</span>
+    </a>
+  </nav>
+</Wrapper>

@@ -56,7 +56,7 @@ for (const [name, entries] of Object.entries(collections)) {
   for (const [slug, data] of entries) writeJson(join(directory, `${slug}.json`), data);
   console.log(`${name}: ${entries.length}`);
 }
-for (const [name, data] of Object.entries(mapSettings(source, fields))) {
+for (const [name, data] of Object.entries(mapSettings(source, fields, references))) {
   writeJson(join(contentDir, 'settings', `${name}.json`), data);
 }
 console.log(`images: ${await media.write()}`);
