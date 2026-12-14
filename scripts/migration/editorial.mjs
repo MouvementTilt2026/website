@@ -28,11 +28,16 @@ export const mapPosts = (posts, { picture, richText }, draft) =>
       draft,
       ...picture('thumbnail', post.thumbnail),
       tags: post.tags?.map((tag) => tag.slug),
-      blocks: post.content.map((block) =>
-        block.__component === 'blog.image'
-          ? { type: 'image', ...compact({ ...picture('image', block.image), caption: block.text }) }
-          : { type: 'text', ...compact({ text: richText(block.text) }) },
-      ),
+      blocks: post.content
+        .filter((block) => block.__component !== 'blog.image' || block.image)
+        .map((block) =>
+          block.__component === 'blog.image'
+            ? {
+                type: 'image',
+                ...compact({ ...picture('image', block.image), caption: block.text }),
+              }
+            : { type: 'text', ...compact({ text: richText(block.text) }) },
+        ),
     }),
   ]);
 

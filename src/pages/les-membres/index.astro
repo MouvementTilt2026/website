@@ -18,8 +18,11 @@ const { button, ...banner } = getBanner();
 ---
 
 <BaseLayout
-  title={page.title}
-  description="Les membres du Mouvement Tilt : les fondations et acteurs engagés pour la transformation écologique."
+  title={page.seo?.title ?? page.title}
+  description={
+    page.seo?.description ??
+    'Les membres du Mouvement Tilt : les fondations et acteurs engagés pour la transformation écologique.'
+  }
 >
   <div class="bg-lightGreen overflow-hidden">
     <Wrapper class="md:py-vw-80 overflow-hidden py-20 2xl:py-20">

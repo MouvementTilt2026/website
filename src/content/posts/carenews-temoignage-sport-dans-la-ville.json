@@ -4,11 +4,13 @@
   "publishedAt": "2026-12-02T10:20:18.048Z",
   "draft": false,
   "thumbnail": "/src/assets/uploads/image-sport-dans-la-ville.webp",
+  "thumbnailAlt": "Un atelier de permaculture avec des jeunes autour de paniers de fruits",
   "tags": ["temoignages"],
   "blocks": [
     {
       "type": "image",
       "image": "/src/assets/uploads/image-sport-dans-la-ville-2.webp",
+      "imageAlt": "Un atelier de permaculture avec des jeunes autour de paniers de fruits",
       "caption": "Atelier de permaculture avec les jeunes de Sport dans la Ville lors d'un séjour dans le centre de vacances et de formation du Domain de Chabotte, en Drôme Provençale. Crédit : Sport dans la ville"
     },
     {

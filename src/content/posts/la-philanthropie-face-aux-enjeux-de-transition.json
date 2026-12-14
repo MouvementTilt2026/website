@@ -4,11 +4,13 @@
   "publishedAt": "2025-09-22T12:14:09.053Z",
   "draft": false,
   "thumbnail": "/src/assets/uploads/design-sans-titre-11.webp",
+  "thumbnailAlt": "Publications de l’Observatoire Philanthropie & Société de la Fondation de France",
   "tags": ["etudes-et-publications"],
   "blocks": [
     {
       "type": "image",
-      "image": "/src/assets/uploads/design-sans-titre-11.webp"
+      "image": "/src/assets/uploads/design-sans-titre-11.webp",
+      "imageAlt": "Publications de l’Observatoire Philanthropie & Société de la Fondation de France"
     },
     {
       "type": "text",

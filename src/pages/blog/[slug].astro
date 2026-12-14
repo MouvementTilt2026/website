@@ -19,7 +19,10 @@ const { post } = Astro.props;
 const callToAction = getPostCallToAction();
 ---
 
-<BaseLayout title={post.title} description={post.summary ?? post.title}>
+<BaseLayout
+  title={post.seo?.title ?? post.title}
+  description={post.seo?.description ?? post.summary ?? post.title}
+>
   <div class="min-h-[500px] bg-white">
     <Wrapper class="md:py-vw-32 py-6 2xl:py-8">
       <Button label="retour à l’accueil du blog" href="/blog" style="fullPaleGreen" arrow="left" />

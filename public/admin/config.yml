@@ -1,973 +1,1739 @@
 # yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
-backend:
-  name: github
-  repo: OWNER-TO-BE-SET/website
-  branch: main
-
+backend: { name: github, repo: OWNER-TO-BE-SET/website, branch: main }
 media_folder: src/assets/uploads
 public_folder: /src/assets/uploads
 locale: fr
-
-output:
-  omit_empty_optional_fields: true
-
+output: { omit_empty_optional_fields: true }
 media_libraries:
   default:
     config:
       transformations:
-        raster_image:
-          format: webp
-          quality: 82
-          width: 2560
-          height: 2560
-        svg:
-          optimize: true
-
+        raster_image: { format: webp, quality: 82, width: 2560, height: 2560 }
+        svg: { optimize: true }
 collections:
-  - name: 'pages'
-    label: 'Pages'
-    label_singular: 'page'
-    folder: 'src/content/pages'
-    format: 'json'
+  - name: posts
+    label: 'Actualités : articles'
+    label_singular: actualité
+    folder: src/content/posts
+    format: json
     create: true
     slug: '{{title}}'
-    identifier_field: 'title'
+    identifier_field: title
     fields:
-      - { name: 'title', label: 'Titre', widget: 'string' }
-      - name: 'seo'
-        label: 'Référencement'
-        widget: 'object'
+      - { name: title, label: Titre, widget: string, hint: Titre affiché }
+      - { name: summary, label: Résumé, widget: text, required: false, hint: Deux ou trois phrases }
+      - name: createdAt
+        label: Date de création (ordre d’affichage)
+        widget: datetime
+        hint: 'Sert à classer les articles : le plus récent en premier'
+      - name: publishedAt
+        label: Date affichée
+        widget: datetime
+        hint: Date écrite sur l’article
+      - name: draft
+        label: Brouillon (non publié)
+        widget: boolean
+        default: true
+        hint: 'Activé : l’article n’est pas visible sur le site'
+      - name: thumbnail
+        label: Vignette
+        widget: image
+        hint: Image de l’article dans la liste des actualités
+      - name: thumbnailAlt
+        label: 'Vignette : texte alternatif'
+        widget: string
+        hint: Décrire en une phrase ce que montre l’image (lu aux personnes aveugles)
+      - name: tags
+        label: Thématiques
+        widget: relation
+        collection: postTags
+        value_field: '{{slug}}'
+        display_fields:
+          - name
+        search_fields:
+          - name
+        multiple: true
+        hint: Une ou plusieurs thématiques
+      - name: seo
+        label: Référencement
+        widget: object
         required: false
+        hint: 'Facultatif : ce que les moteurs de recherche et les réseaux sociaux affichent'
         fields:
-          - { name: 'title', label: 'Titre', widget: 'string', required: false }
-          - { name: 'description', label: 'Description', widget: 'text', required: false }
-          - { name: 'image', label: 'Image de partage', widget: 'image', required: false }
-          - name: 'imageAlt'
-            label: 'Image de partage : texte alternatif'
-            widget: 'string'
+          - name: title
+            label: Titre
+            widget: string
             required: false
-      - name: 'blocks'
-        label: 'Blocs'
-        widget: 'list'
+            hint: Titre de l’onglet et des résultats de recherche ; 60 caractères au plus
+          - name: description
+            label: Description
+            widget: text
+            required: false
+            hint: Résumé affiché par les moteurs de recherche ; 160 caractères au plus
+          - name: image
+            label: Image de partage
+            widget: image
+            required: false
+            hint: Image affichée quand l’adresse est partagée
+          - name: imageAlt
+            label: 'Image de partage : texte alternatif'
+            widget: string
+            required: false
+            hint: Décrire l’image ; laisser vide si elle est purement décorative
+      - name: blocks
+        label: Contenu
+        widget: list
         types:
-          - name: 'hero'
-            label: 'Bannière principale'
+          - name: text
+            label: Texte
             fields:
-              - { name: 'title', label: 'Titre', widget: 'string', required: false }
-              - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
-              - { name: 'text', label: 'Texte', widget: 'text', required: false }
-              - { name: 'image', label: 'Image', widget: 'image', required: false }
-              - name: 'imageAlt'
-                label: 'Image : texte alternatif'
-                widget: 'string'
+              - { name: text, label: Texte, widget: markdown, hint: Texte affiché dans ce bloc }
+          - name: image
+            label: Image
+            fields:
+              - name: caption
+                label: Texte à côté de l’image
+                widget: text
                 required: false
-          - name: 'hero2'
-            label: 'Bannière avec deux images'
+                hint: Texte affiché à côté de l’image
+              - name: image
+                label: Image
+                widget: image
+                hint: Photo ou dessin ; converti automatiquement au format web
+              - name: imageAlt
+                label: 'Image : texte alternatif'
+                widget: string
+                hint: Décrire en une phrase ce que montre l’image (lu aux personnes aveugles)
+        hint: La page est composée de blocs, affichés dans cet ordre
+    description: Les articles du blog. Un brouillon n’est pas visible sur le site.
+  - name: postTags
+    label: 'Actualités : thématiques'
+    label_singular: thématique
+    folder: src/content/post-tags
+    format: json
+    create: true
+    slug: '{{name}}'
+    identifier_field: name
+    fields:
+      - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
+      - name: order
+        label: Ordre d’affichage
+        widget: number
+        value_type: int
+        min: 0
+        hint: 0 = en premier
+      - name: icon
+        label: Icône
+        widget: image
+        required: false
+        hint: Petit pictogramme, de préférence au format SVG
+      - name: iconAlt
+        label: 'Icône : texte alternatif'
+        widget: string
+        required: false
+        hint: 'Laisser vide : le pictogramme est décoratif'
+  - { divider: true }
+  - name: pages
+    label: Pages
+    label_singular: page
+    folder: src/content/pages
+    format: json
+    create: true
+    slug: '{{title}}'
+    identifier_field: title
+    fields:
+      - { name: title, label: Titre, widget: string, hint: Titre affiché }
+      - name: seo
+        label: Référencement
+        widget: object
+        required: false
+        hint: 'Facultatif : ce que les moteurs de recherche et les réseaux sociaux affichent'
+        fields:
+          - name: title
+            label: Titre
+            widget: string
+            required: false
+            hint: Titre de l’onglet et des résultats de recherche ; 60 caractères au plus
+          - name: description
+            label: Description
+            widget: text
+            required: false
+            hint: Résumé affiché par les moteurs de recherche ; 160 caractères au plus
+          - name: image
+            label: Image de partage
+            widget: image
+            required: false
+            hint: Image affichée quand l’adresse est partagée
+          - name: imageAlt
+            label: 'Image de partage : texte alternatif'
+            widget: string
+            required: false
+            hint: Décrire l’image ; laisser vide si elle est purement décorative
+      - name: blocks
+        label: Blocs
+        widget: list
+        types:
+          - name: hero
+            label: Bannière principale
             fields:
-              - { name: 'title', label: 'Titre', widget: 'string', required: false }
-              - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
-              - { name: 'text', label: 'Texte', widget: 'markdown', required: false }
-              - name: 'button'
-                label: 'Bouton'
-                widget: 'object'
+              - { name: title, label: Titre, widget: string, required: false, hint: Titre affiché }
+              - name: subtitle
+                label: Sous-titre
+                widget: string
+                required: false
+                hint: Petite ligne affichée près du titre
+              - {
+                  name: text,
+                  label: Texte,
+                  widget: text,
+                  required: false,
+                  hint: Texte affiché dans ce bloc,
+                }
+              - name: image
+                label: Image
+                widget: image
+                required: false
+                hint: Photo ou dessin ; converti automatiquement au format web
+              - name: imageAlt
+                label: 'Image : texte alternatif'
+                widget: string
+                required: false
+                hint: Décrire l’image ; laisser vide si elle est purement décorative
+          - name: hero2
+            label: Bannière avec deux images
+            fields:
+              - { name: title, label: Titre, widget: string, required: false, hint: Titre affiché }
+              - name: subtitle
+                label: Sous-titre
+                widget: string
+                required: false
+                hint: Petite ligne affichée près du titre
+              - {
+                  name: text,
+                  label: Texte,
+                  widget: markdown,
+                  required: false,
+                  hint: Texte affiché dans ce bloc,
+                }
+              - name: button
+                label: Bouton
+                widget: object
                 required: false
                 fields:
-                  - { name: 'label', label: 'Texte', widget: 'string' }
-                  - { name: 'href', label: 'Adresse', widget: 'string' }
-                  - name: 'style'
-                    label: 'Apparence'
-                    widget: 'select'
+                  - { name: label, label: Texte, widget: string, hint: Texte cliquable }
+                  - name: href
+                    label: Adresse
+                    widget: string
+                    hint: 'Page du site (exemple : /blog) ou adresse complète commençant par https://'
+                  - name: style
+                    label: Apparence
+                    widget: select
                     required: false
                     options:
-                      - { label: 'Plein vert clair', value: 'fullAcide' }
-                      - { label: 'Plein foncé', value: 'fullDark' }
-                      - { label: 'Plein vert moyen', value: 'fullLight' }
-                      - { label: 'Plein vert pâle', value: 'fullPaleGreen' }
-                      - { label: 'Contour', value: 'borderAcide' }
-              - { name: 'image', label: 'Première image', widget: 'image' }
-              - name: 'imageAlt'
+                      - { label: Plein vert clair, value: fullAcide }
+                      - { label: Plein foncé, value: fullDark }
+                      - { label: Plein vert moyen, value: fullLight }
+                      - { label: Plein vert pâle, value: fullPaleGreen }
+                      - { label: Contour, value: borderAcide }
+                    hint: Couleur du bouton
+                hint: Bouton affiché sous le texte
+              - name: image
+                label: Première image
+                widget: image
+                hint: Photo ou dessin ; converti automatiquement au format web
+              - name: imageAlt
                 label: 'Première image : texte alternatif'
-                widget: 'string'
-                required: false
-              - { name: 'secondImage', label: 'Seconde image', widget: 'image' }
-              - name: 'secondImageAlt'
+                widget: string
+                hint: Décrire en une phrase ce que montre l’image (lu aux personnes aveugles)
+              - name: secondImage
+                label: Seconde image
+                widget: image
+                hint: Seconde image de la bannière
+              - name: secondImageAlt
                 label: 'Seconde image : texte alternatif'
-                widget: 'string'
-                required: false
-          - name: 'heroDiscover'
-            label: 'Bannière « Nous découvrir »'
+                widget: string
+                hint: Décrire en une phrase ce que montre l’image (lu aux personnes aveugles)
+          - name: heroDiscover
+            label: Bannière « Nous découvrir »
             fields:
-              - { name: 'title', label: 'Titre', widget: 'string', required: false }
-              - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
-              - { name: 'cover', label: 'Image', widget: 'image' }
-              - name: 'coverAlt'
+              - { name: title, label: Titre, widget: string, required: false, hint: Titre affiché }
+              - name: subtitle
+                label: Sous-titre
+                widget: string
+                required: false
+                hint: Petite ligne affichée près du titre
+              - { name: cover, label: Image, widget: image, hint: Grande image de la bannière }
+              - name: coverAlt
                 label: 'Image : texte alternatif'
-                widget: 'string'
+                widget: string
                 required: false
-              - name: 'cards'
-                label: 'Cartes'
-                widget: 'list'
+                hint: Décrire l’image ; laisser vide si elle est purement décorative
+              - name: cards
+                label: Cartes
+                widget: list
                 fields:
-                  - { name: 'title', label: 'Titre', widget: 'string', required: false }
-                  - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
-                  - { name: 'text', label: 'Texte', widget: 'markdown', required: false }
-                  - { name: 'icon', label: 'Icône', widget: 'image', required: false }
-                  - name: 'iconAlt'
-                    label: 'Icône : texte alternatif'
-                    widget: 'string'
+                  - {
+                      name: title,
+                      label: Titre,
+                      widget: string,
+                      required: false,
+                      hint: Titre affiché,
+                    }
+                  - name: subtitle
+                    label: Sous-titre
+                    widget: string
                     required: false
-          - name: 'heroMovement'
-            label: 'Bannière « Se mettre en mouvement »'
+                    hint: Petite ligne affichée près du titre
+                  - {
+                      name: text,
+                      label: Texte,
+                      widget: markdown,
+                      required: false,
+                      hint: Texte affiché dans ce bloc,
+                    }
+                  - name: icon
+                    label: Icône
+                    widget: image
+                    required: false
+                    hint: Petit pictogramme, de préférence au format SVG
+                  - name: iconAlt
+                    label: 'Icône : texte alternatif'
+                    widget: string
+                    required: false
+                    hint: 'Laisser vide : le pictogramme est décoratif'
+                hint: Ajouter, déplacer ou supprimer des cartes
+          - name: heroMovement
+            label: Bannière « Se mettre en mouvement »
             fields:
-              - { name: 'title', label: 'Titre', widget: 'string', required: false }
-              - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
-              - { name: 'text', label: 'Texte', widget: 'text', required: false }
-              - name: 'listTitle'
-                label: 'Titre de la liste'
-                widget: 'string'
+              - { name: title, label: Titre, widget: string, required: false, hint: Titre affiché }
+              - name: subtitle
+                label: Sous-titre
+                widget: string
                 required: false
-              - { name: 'cover', label: 'Image', widget: 'image' }
-              - name: 'coverAlt'
+                hint: Petite ligne affichée près du titre
+              - {
+                  name: text,
+                  label: Texte,
+                  widget: text,
+                  required: false,
+                  hint: Texte affiché dans ce bloc,
+                }
+              - name: listTitle
+                label: Titre de la liste
+                widget: string
+                required: false
+                hint: Titre placé au-dessus de la liste
+              - { name: cover, label: Image, widget: image, hint: Grande image de la bannière }
+              - name: coverAlt
                 label: 'Image : texte alternatif'
-                widget: 'string'
+                widget: string
                 required: false
-              - name: 'cards'
-                label: 'Cartes'
-                widget: 'list'
+                hint: Décrire l’image ; laisser vide si elle est purement décorative
+              - name: cards
+                label: Cartes
+                widget: list
                 fields:
-                  - { name: 'title', label: 'Titre', widget: 'string', required: false }
-                  - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
-                  - { name: 'text', label: 'Texte', widget: 'markdown', required: false }
-                  - { name: 'icon', label: 'Icône', widget: 'image', required: false }
-                  - name: 'iconAlt'
-                    label: 'Icône : texte alternatif'
-                    widget: 'string'
+                  - {
+                      name: title,
+                      label: Titre,
+                      widget: string,
+                      required: false,
+                      hint: Titre affiché,
+                    }
+                  - name: subtitle
+                    label: Sous-titre
+                    widget: string
                     required: false
-          - name: 'accordion'
-            label: 'Accordéon'
+                    hint: Petite ligne affichée près du titre
+                  - {
+                      name: text,
+                      label: Texte,
+                      widget: markdown,
+                      required: false,
+                      hint: Texte affiché dans ce bloc,
+                    }
+                  - name: icon
+                    label: Icône
+                    widget: image
+                    required: false
+                    hint: Petit pictogramme, de préférence au format SVG
+                  - name: iconAlt
+                    label: 'Icône : texte alternatif'
+                    widget: string
+                    required: false
+                    hint: 'Laisser vide : le pictogramme est décoratif'
+                hint: Ajouter, déplacer ou supprimer des cartes
+          - name: accordion
+            label: Accordéon
             fields:
-              - { name: 'title', label: 'Titre', widget: 'string' }
-              - name: 'cards'
-                label: 'Cartes'
-                widget: 'list'
+              - { name: title, label: Titre, widget: string, hint: Titre affiché }
+              - name: cards
+                label: Cartes
+                widget: list
                 fields:
-                  - { name: 'title', label: 'Titre', widget: 'string', required: false }
-                  - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
-                  - { name: 'text', label: 'Texte', widget: 'markdown', required: false }
-                  - { name: 'icon', label: 'Icône', widget: 'image', required: false }
-                  - name: 'iconAlt'
-                    label: 'Icône : texte alternatif'
-                    widget: 'string'
+                  - {
+                      name: title,
+                      label: Titre,
+                      widget: string,
+                      required: false,
+                      hint: Titre affiché,
+                    }
+                  - name: subtitle
+                    label: Sous-titre
+                    widget: string
                     required: false
-          - name: 'offers'
-            label: 'Offres'
+                    hint: Petite ligne affichée près du titre
+                  - {
+                      name: text,
+                      label: Texte,
+                      widget: markdown,
+                      required: false,
+                      hint: Texte affiché dans ce bloc,
+                    }
+                  - name: icon
+                    label: Icône
+                    widget: image
+                    required: false
+                    hint: Petit pictogramme, de préférence au format SVG
+                  - name: iconAlt
+                    label: 'Icône : texte alternatif'
+                    widget: string
+                    required: false
+                    hint: 'Laisser vide : le pictogramme est décoratif'
+                hint: Ajouter, déplacer ou supprimer des cartes
+          - name: offers
+            label: Offres
             fields:
-              - { name: 'title', label: 'Titre', widget: 'string', required: false }
-              - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
-              - name: 'decoration'
-                label: 'Décoration'
-                widget: 'select'
+              - { name: title, label: Titre, widget: string, required: false, hint: Titre affiché }
+              - name: subtitle
+                label: Sous-titre
+                widget: string
+                required: false
+                hint: Petite ligne affichée près du titre
+              - name: decoration
+                label: Décoration
+                widget: select
                 required: false
                 options:
-                  - { label: 'Feuilles', value: 'leafs' }
-                  - { label: 'Chemin', value: 'path' }
-              - name: 'cards'
-                label: 'Cartes'
-                widget: 'list'
+                  - { label: Feuilles, value: leafs }
+                  - { label: Chemin, value: path }
+                hint: Dessin ajouté en arrière-plan
+              - name: cards
+                label: Cartes
+                widget: list
                 fields:
-                  - { name: 'title', label: 'Titre', widget: 'string', required: false }
-                  - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
-                  - { name: 'text', label: 'Texte', widget: 'markdown', required: false }
-                  - { name: 'icon', label: 'Icône', widget: 'image', required: false }
-                  - name: 'iconAlt'
-                    label: 'Icône : texte alternatif'
-                    widget: 'string'
+                  - {
+                      name: title,
+                      label: Titre,
+                      widget: string,
+                      required: false,
+                      hint: Titre affiché,
+                    }
+                  - name: subtitle
+                    label: Sous-titre
+                    widget: string
                     required: false
-                  - { name: 'tag', label: 'Étiquette', widget: 'string', required: false }
-                  - name: 'button'
-                    label: 'Bouton'
-                    widget: 'object'
+                    hint: Petite ligne affichée près du titre
+                  - {
+                      name: text,
+                      label: Texte,
+                      widget: markdown,
+                      required: false,
+                      hint: Texte affiché dans ce bloc,
+                    }
+                  - name: icon
+                    label: Icône
+                    widget: image
+                    required: false
+                    hint: Petit pictogramme, de préférence au format SVG
+                  - name: iconAlt
+                    label: 'Icône : texte alternatif'
+                    widget: string
+                    required: false
+                    hint: 'Laisser vide : le pictogramme est décoratif'
+                  - name: tag
+                    label: Étiquette
+                    widget: string
+                    required: false
+                    hint: Mot court affiché sur la carte
+                  - name: button
+                    label: Bouton
+                    widget: object
                     required: false
                     fields:
-                      - { name: 'label', label: 'Texte', widget: 'string' }
-                      - { name: 'href', label: 'Adresse', widget: 'string' }
-                      - name: 'style'
-                        label: 'Apparence'
-                        widget: 'select'
+                      - { name: label, label: Texte, widget: string, hint: Texte cliquable }
+                      - name: href
+                        label: Adresse
+                        widget: string
+                        hint: 'Page du site (exemple : /blog) ou adresse complète commençant par https://'
+                      - name: style
+                        label: Apparence
+                        widget: select
                         required: false
                         options:
-                          - { label: 'Plein vert clair', value: 'fullAcide' }
-                          - { label: 'Plein foncé', value: 'fullDark' }
-                          - { label: 'Plein vert moyen', value: 'fullLight' }
-                          - { label: 'Plein vert pâle', value: 'fullPaleGreen' }
-                          - { label: 'Contour', value: 'borderAcide' }
-                  - name: 'illustration'
-                    label: 'Illustration'
-                    widget: 'image'
+                          - { label: Plein vert clair, value: fullAcide }
+                          - { label: Plein foncé, value: fullDark }
+                          - { label: Plein vert moyen, value: fullLight }
+                          - { label: Plein vert pâle, value: fullPaleGreen }
+                          - { label: Contour, value: borderAcide }
+                        hint: Couleur du bouton
+                    hint: Bouton affiché sous le texte
+                  - name: illustration
+                    label: Illustration
+                    widget: image
                     required: false
-                  - name: 'illustrationAlt'
+                    hint: Dessin affiché sur la carte
+                  - name: illustrationAlt
                     label: 'Illustration : texte alternatif'
-                    widget: 'string'
+                    widget: string
                     required: false
-          - name: 'cards'
-            label: 'Cartes illustrées'
+                    hint: Décrire l’image ; laisser vide si elle est purement décorative
+                hint: Ajouter, déplacer ou supprimer des cartes
+          - name: cards
+            label: Cartes illustrées
             fields:
-              - { name: 'title', label: 'Titre', widget: 'string', required: false }
-              - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
-              - { name: 'dark', label: 'Fond foncé', widget: 'boolean', default: false }
-              - name: 'showDecoration'
-                label: 'Afficher la décoration'
-                widget: 'boolean'
+              - { name: title, label: Titre, widget: string, required: false, hint: Titre affiché }
+              - name: subtitle
+                label: Sous-titre
+                widget: string
+                required: false
+                hint: Petite ligne affichée près du titre
+              - name: dark
+                label: Fond foncé
+                widget: boolean
                 default: false
-              - name: 'cards'
-                label: 'Cartes'
-                widget: 'list'
+                hint: 'Activé : fond vert foncé ; désactivé : fond clair'
+              - name: showDecoration
+                label: Afficher la décoration
+                widget: boolean
+                default: false
+                hint: Trait dessiné en arrière-plan
+              - name: cards
+                label: Cartes
+                widget: list
                 fields:
-                  - { name: 'title', label: 'Titre', widget: 'string', required: false }
-                  - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
-                  - { name: 'text', label: 'Texte', widget: 'markdown', required: false }
-                  - { name: 'icon', label: 'Icône', widget: 'image', required: false }
-                  - name: 'iconAlt'
-                    label: 'Icône : texte alternatif'
-                    widget: 'string'
+                  - {
+                      name: title,
+                      label: Titre,
+                      widget: string,
+                      required: false,
+                      hint: Titre affiché,
+                    }
+                  - name: subtitle
+                    label: Sous-titre
+                    widget: string
                     required: false
-                  - { name: 'image', label: 'Image', widget: 'image', required: false }
-                  - name: 'imageAlt'
+                    hint: Petite ligne affichée près du titre
+                  - {
+                      name: text,
+                      label: Texte,
+                      widget: markdown,
+                      required: false,
+                      hint: Texte affiché dans ce bloc,
+                    }
+                  - name: icon
+                    label: Icône
+                    widget: image
+                    required: false
+                    hint: Petit pictogramme, de préférence au format SVG
+                  - name: iconAlt
+                    label: 'Icône : texte alternatif'
+                    widget: string
+                    required: false
+                    hint: 'Laisser vide : le pictogramme est décoratif'
+                  - name: image
+                    label: Image
+                    widget: image
+                    required: false
+                    hint: Photo ou dessin ; converti automatiquement au format web
+                  - name: imageAlt
                     label: 'Image : texte alternatif'
-                    widget: 'string'
+                    widget: string
                     required: false
-          - name: 'richCards'
-            label: 'Cartes de texte'
+                    hint: Décrire l’image ; laisser vide si elle est purement décorative
+                hint: Ajouter, déplacer ou supprimer des cartes
+          - name: richCards
+            label: Cartes de texte
             fields:
-              - { name: 'title', label: 'Titre', widget: 'string' }
-              - name: 'cards'
-                label: 'Cartes'
-                widget: 'list'
+              - { name: title, label: Titre, widget: string, hint: Titre affiché }
+              - name: cards
+                label: Cartes
+                widget: list
                 fields:
-                  - { name: 'title', label: 'Titre', widget: 'string', required: false }
-                  - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
-                  - { name: 'text', label: 'Texte', widget: 'markdown', required: false }
-                  - { name: 'icon', label: 'Icône', widget: 'image', required: false }
-                  - name: 'iconAlt'
-                    label: 'Icône : texte alternatif'
-                    widget: 'string'
+                  - {
+                      name: title,
+                      label: Titre,
+                      widget: string,
+                      required: false,
+                      hint: Titre affiché,
+                    }
+                  - name: subtitle
+                    label: Sous-titre
+                    widget: string
                     required: false
-          - name: 'verticalList'
-            label: 'Liste verticale'
+                    hint: Petite ligne affichée près du titre
+                  - {
+                      name: text,
+                      label: Texte,
+                      widget: markdown,
+                      required: false,
+                      hint: Texte affiché dans ce bloc,
+                    }
+                  - name: icon
+                    label: Icône
+                    widget: image
+                    required: false
+                    hint: Petit pictogramme, de préférence au format SVG
+                  - name: iconAlt
+                    label: 'Icône : texte alternatif'
+                    widget: string
+                    required: false
+                    hint: 'Laisser vide : le pictogramme est décoratif'
+                hint: Ajouter, déplacer ou supprimer des cartes
+          - name: verticalList
+            label: Liste verticale
             fields:
-              - { name: 'title', label: 'Titre', widget: 'string' }
-              - name: 'cards'
-                label: 'Cartes'
-                widget: 'list'
+              - { name: title, label: Titre, widget: string, hint: Titre affiché }
+              - name: cards
+                label: Cartes
+                widget: list
                 fields:
-                  - { name: 'title', label: 'Titre', widget: 'string', required: false }
-                  - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
-                  - { name: 'text', label: 'Texte', widget: 'markdown', required: false }
-                  - { name: 'icon', label: 'Icône', widget: 'image', required: false }
-                  - name: 'iconAlt'
-                    label: 'Icône : texte alternatif'
-                    widget: 'string'
+                  - {
+                      name: title,
+                      label: Titre,
+                      widget: string,
+                      required: false,
+                      hint: Titre affiché,
+                    }
+                  - name: subtitle
+                    label: Sous-titre
+                    widget: string
                     required: false
-              - { name: 'image', label: 'Image', widget: 'image' }
-              - name: 'imageAlt'
+                    hint: Petite ligne affichée près du titre
+                  - {
+                      name: text,
+                      label: Texte,
+                      widget: markdown,
+                      required: false,
+                      hint: Texte affiché dans ce bloc,
+                    }
+                  - name: icon
+                    label: Icône
+                    widget: image
+                    required: false
+                    hint: Petit pictogramme, de préférence au format SVG
+                  - name: iconAlt
+                    label: 'Icône : texte alternatif'
+                    widget: string
+                    required: false
+                    hint: 'Laisser vide : le pictogramme est décoratif'
+                hint: Ajouter, déplacer ou supprimer des cartes
+              - name: image
+                label: Image
+                widget: image
+                hint: Photo ou dessin ; converti automatiquement au format web
+              - name: imageAlt
                 label: 'Image : texte alternatif'
-                widget: 'string'
+                widget: string
+                hint: Décrire en une phrase ce que montre l’image (lu aux personnes aveugles)
+          - name: horizontalList
+            label: Liste horizontale
+            fields:
+              - { name: title, label: Titre, widget: string, required: false, hint: Titre affiché }
+              - name: subtitle
+                label: Sous-titre
+                widget: string
                 required: false
-          - name: 'horizontalList'
-            label: 'Liste horizontale'
-            fields:
-              - { name: 'title', label: 'Titre', widget: 'string', required: false }
-              - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
-              - name: 'cards'
-                label: 'Cartes'
-                widget: 'list'
+                hint: Petite ligne affichée près du titre
+              - name: cards
+                label: Cartes
+                widget: list
                 fields:
-                  - { name: 'title', label: 'Titre', widget: 'string', required: false }
-                  - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
-                  - { name: 'text', label: 'Texte', widget: 'markdown', required: false }
-                  - { name: 'icon', label: 'Icône', widget: 'image', required: false }
-                  - name: 'iconAlt'
-                    label: 'Icône : texte alternatif'
-                    widget: 'string'
+                  - {
+                      name: title,
+                      label: Titre,
+                      widget: string,
+                      required: false,
+                      hint: Titre affiché,
+                    }
+                  - name: subtitle
+                    label: Sous-titre
+                    widget: string
                     required: false
-          - name: 'columnList'
-            label: 'Liste en colonnes'
-            fields:
-              - { name: 'title', label: 'Titre', widget: 'string' }
-              - name: 'cards'
-                label: 'Cartes'
-                widget: 'list'
-                fields:
-                  - { name: 'title', label: 'Titre', widget: 'string', required: false }
-                  - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
-                  - { name: 'text', label: 'Texte', widget: 'markdown', required: false }
-                  - { name: 'icon', label: 'Icône', widget: 'image', required: false }
-                  - name: 'iconAlt'
-                    label: 'Icône : texte alternatif'
-                    widget: 'string'
+                    hint: Petite ligne affichée près du titre
+                  - {
+                      name: text,
+                      label: Texte,
+                      widget: markdown,
+                      required: false,
+                      hint: Texte affiché dans ce bloc,
+                    }
+                  - name: icon
+                    label: Icône
+                    widget: image
                     required: false
-          - name: 'team'
-            label: 'Équipe'
+                    hint: Petit pictogramme, de préférence au format SVG
+                  - name: iconAlt
+                    label: 'Icône : texte alternatif'
+                    widget: string
+                    required: false
+                    hint: 'Laisser vide : le pictogramme est décoratif'
+                hint: Ajouter, déplacer ou supprimer des cartes
+          - name: columnList
+            label: Liste en colonnes
             fields:
-              - name: 'groups'
-                label: 'Groupes'
-                widget: 'list'
+              - { name: title, label: Titre, widget: string, hint: Titre affiché }
+              - name: cards
+                label: Cartes
+                widget: list
                 fields:
-                  - { name: 'title', label: 'Titre', widget: 'string' }
-                  - name: 'people'
-                    label: 'Personnes'
-                    widget: 'list'
+                  - {
+                      name: title,
+                      label: Titre,
+                      widget: string,
+                      required: false,
+                      hint: Titre affiché,
+                    }
+                  - name: subtitle
+                    label: Sous-titre
+                    widget: string
+                    required: false
+                    hint: Petite ligne affichée près du titre
+                  - {
+                      name: text,
+                      label: Texte,
+                      widget: markdown,
+                      required: false,
+                      hint: Texte affiché dans ce bloc,
+                    }
+                  - name: icon
+                    label: Icône
+                    widget: image
+                    required: false
+                    hint: Petit pictogramme, de préférence au format SVG
+                  - name: iconAlt
+                    label: 'Icône : texte alternatif'
+                    widget: string
+                    required: false
+                    hint: 'Laisser vide : le pictogramme est décoratif'
+                hint: Ajouter, déplacer ou supprimer des cartes
+          - name: team
+            label: Équipe
+            fields:
+              - name: groups
+                label: Groupes
+                widget: list
+                fields:
+                  - { name: title, label: Titre, widget: string, hint: Titre affiché }
+                  - name: people
+                    label: Personnes
+                    widget: list
                     fields:
-                      - { name: 'name', label: 'Nom', widget: 'string' }
-                      - name: 'organization'
-                        label: 'Structure'
-                        widget: 'string'
+                      - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
+                      - name: organization
+                        label: Structure
+                        widget: string
                         required: false
-                      - { name: 'role', label: 'Rôle', widget: 'string', required: false }
-                      - { name: 'photo', label: 'Photo', widget: 'image', required: false }
-                      - name: 'photoAlt'
+                        hint: Structure de la personne
+                      - {
+                          name: role,
+                          label: Rôle,
+                          widget: string,
+                          required: false,
+                          hint: Fonction de la personne,
+                        }
+                      - {
+                          name: photo,
+                          label: Photo,
+                          widget: image,
+                          required: false,
+                          hint: Portrait de la personne,
+                        }
+                      - name: photoAlt
                         label: 'Photo : texte alternatif'
-                        widget: 'string'
+                        widget: string
                         required: false
-          - name: 'testimonials'
-            label: 'Témoignages'
+                        hint: 'Facultatif : sans texte, le nom est lu'
+                    hint: Les personnes du groupe
+                hint: Une équipe par groupe
+          - name: testimonials
+            label: Témoignages
             fields:
-              - { name: 'title', label: 'Titre', widget: 'string' }
-              - name: 'testimonials'
-                label: 'Témoignages'
-                widget: 'list'
+              - { name: title, label: Titre, widget: string, hint: Titre affiché }
+              - name: testimonials
+                label: Témoignages
+                widget: list
                 fields:
-                  - { name: 'quote', label: 'Citation', widget: 'text' }
-                  - { name: 'author', label: 'Auteur', widget: 'string' }
-                  - name: 'organization'
-                    label: 'Structure'
-                    widget: 'string'
+                  - {
+                      name: quote,
+                      label: Citation,
+                      widget: text,
+                      hint: 'Paroles citées, sans guillemets',
+                    }
+                  - { name: author, label: Auteur, widget: string, hint: Nom de la personne citée }
+                  - name: organization
+                    label: Structure
+                    widget: string
                     required: false
-                  - { name: 'photo', label: 'Photo', widget: 'image' }
-                  - name: 'photoAlt'
+                    hint: Structure de la personne
+                  - { name: photo, label: Photo, widget: image, hint: Portrait de la personne }
+                  - name: photoAlt
                     label: 'Photo : texte alternatif'
-                    widget: 'string'
+                    widget: string
                     required: false
-                  - { name: 'logo', label: 'Logo', widget: 'image' }
-                  - name: 'logoAlt'
+                    hint: 'Facultatif : sans texte, le nom est lu'
+                  - name: logo
+                    label: Logo
+                    widget: image
+                    hint: De préférence au format SVG ou PNG à fond transparent
+                  - name: logoAlt
                     label: 'Logo : texte alternatif'
-                    widget: 'string'
+                    widget: string
                     required: false
-          - name: 'partners'
-            label: 'Partenaires'
+                    hint: 'Facultatif : sans texte, le nom est lu'
+                hint: Un bloc par témoignage
+          - name: partners
+            label: Partenaires
             fields:
-              - { name: 'title', label: 'Titre', widget: 'string' }
-              - name: 'partners'
-                label: 'Partenaires'
-                widget: 'list'
+              - { name: title, label: Titre, widget: string, hint: Titre affiché }
+              - name: partners
+                label: Partenaires
+                widget: list
                 fields:
-                  - { name: 'name', label: 'Nom', widget: 'string' }
-                  - { name: 'text', label: 'Texte', widget: 'text' }
-                  - { name: 'url', label: 'Site web', widget: 'string' }
-                  - { name: 'logo', label: 'Logo', widget: 'image' }
-                  - name: 'logoAlt'
+                  - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
+                  - { name: text, label: Texte, widget: text, hint: Texte affiché dans ce bloc }
+                  - name: url
+                    label: Site web
+                    widget: string
+                    hint: Adresse complète, commençant par https://
+                  - name: logo
+                    label: Logo
+                    widget: image
+                    hint: De préférence au format SVG ou PNG à fond transparent
+                  - name: logoAlt
                     label: 'Logo : texte alternatif'
-                    widget: 'string'
+                    widget: string
                     required: false
-          - name: 'logos'
-            label: 'Logos'
+                    hint: 'Facultatif : sans texte, le nom est lu'
+                hint: Un bloc par partenaire
+          - name: logos
+            label: Logos
             fields:
-              - { name: 'title', label: 'Titre', widget: 'string', required: false }
-              - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
-              - { name: 'dark', label: 'Fond foncé', widget: 'boolean', default: false }
-              - name: 'logos'
-                label: 'Logos'
-                widget: 'list'
+              - { name: title, label: Titre, widget: string, required: false, hint: Titre affiché }
+              - name: subtitle
+                label: Sous-titre
+                widget: string
+                required: false
+                hint: Petite ligne affichée près du titre
+              - name: dark
+                label: Fond foncé
+                widget: boolean
+                default: false
+                hint: 'Activé : fond vert foncé ; désactivé : fond clair'
+              - name: logos
+                label: Logos
+                widget: list
                 fields:
-                  - { name: 'name', label: 'Nom', widget: 'string' }
-                  - { name: 'url', label: 'Site web', widget: 'string' }
-                  - { name: 'logo', label: 'Logo', widget: 'image' }
-                  - name: 'logoAlt'
+                  - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
+                  - name: url
+                    label: Site web
+                    widget: string
+                    hint: Adresse complète, commençant par https://
+                  - name: logo
+                    label: Logo
+                    widget: image
+                    hint: De préférence au format SVG ou PNG à fond transparent
+                  - name: logoAlt
                     label: 'Logo : texte alternatif'
-                    widget: 'string'
+                    widget: string
                     required: false
-          - name: 'companies'
-            label: 'Associations accompagnées'
+                    hint: 'Facultatif : sans texte, le nom est lu'
+                hint: Un bloc par logo
+          - name: companies
+            label: Associations accompagnées
             fields:
-              - { name: 'title', label: 'Titre', widget: 'string' }
-              - { name: 'text', label: 'Texte', widget: 'text', required: false }
-              - name: 'associations'
-                label: 'Associations'
-                widget: 'relation'
-                collection: 'associations'
+              - { name: title, label: Titre, widget: string, hint: Titre affiché }
+              - {
+                  name: text,
+                  label: Texte,
+                  widget: text,
+                  required: false,
+                  hint: Texte affiché dans ce bloc,
+                }
+              - name: associations
+                label: Associations
+                widget: relation
+                collection: associations
                 value_field: '{{slug}}'
-                display_fields: ['name']
-                search_fields: ['name']
+                display_fields:
+                  - name
+                search_fields:
+                  - name
                 multiple: true
-          - name: 'callToAction'
-            label: 'Appel à l’action'
+                hint: Associations choisies dans « Associations soutenues »
+          - name: callToAction
+            label: Appel à l’action
             fields:
-              - { name: 'title', label: 'Titre', widget: 'string' }
-              - { name: 'text', label: 'Texte', widget: 'text', required: false }
-              - { name: 'dark', label: 'Fond foncé', widget: 'boolean', default: false }
-              - name: 'decorationColor'
-                label: 'Couleur de la décoration'
-                widget: 'select'
-                required: false
-                options: [{ label: 'Normale', value: 'normal' }, { label: 'Kaki', value: 'kaki' }]
-              - name: 'buttons'
-                label: 'Boutons'
-                widget: 'list'
-                fields:
-                  - { name: 'label', label: 'Texte', widget: 'string' }
-                  - { name: 'href', label: 'Adresse', widget: 'string' }
-                  - name: 'style'
-                    label: 'Apparence'
-                    widget: 'select'
-                    required: false
-                    options:
-                      - { label: 'Plein vert clair', value: 'fullAcide' }
-                      - { label: 'Plein foncé', value: 'fullDark' }
-                      - { label: 'Plein vert moyen', value: 'fullLight' }
-                      - { label: 'Plein vert pâle', value: 'fullPaleGreen' }
-                      - { label: 'Contour', value: 'borderAcide' }
-          - name: 'linkBanner'
-            label: 'Bandeau de liens'
-            fields:
-              - { name: 'title', label: 'Titre', widget: 'string', required: false }
-              - { name: 'subtitle', label: 'Sous-titre', widget: 'string', required: false }
-              - name: 'links'
-                label: 'Liens'
-                widget: 'list'
-                fields:
-                  - { name: 'label', label: 'Texte', widget: 'string' }
-                  - { name: 'href', label: 'Adresse', widget: 'string' }
-                  - { name: 'icon', label: 'Icône', widget: 'image' }
-                  - name: 'iconAlt'
-                    label: 'Icône : texte alternatif'
-                    widget: 'string'
-                    required: false
-          - name: 'manifesto'
-            label: 'Manifeste'
-            fields:
-              - { name: 'title', label: 'Titre', widget: 'string' }
-              - { name: 'text', label: 'Texte', widget: 'text' }
-              - name: 'button'
-                label: 'Bouton'
-                widget: 'object'
-                fields:
-                  - { name: 'label', label: 'Texte', widget: 'string' }
-                  - { name: 'href', label: 'Adresse', widget: 'string' }
-                  - name: 'style'
-                    label: 'Apparence'
-                    widget: 'select'
-                    required: false
-                    options:
-                      - { label: 'Plein vert clair', value: 'fullAcide' }
-                      - { label: 'Plein foncé', value: 'fullDark' }
-                      - { label: 'Plein vert moyen', value: 'fullLight' }
-                      - { label: 'Plein vert pâle', value: 'fullPaleGreen' }
-                      - { label: 'Contour', value: 'borderAcide' }
-              - { name: 'image', label: 'Image', widget: 'image' }
-              - name: 'imageAlt'
-                label: 'Image : texte alternatif'
-                widget: 'string'
-                required: false
-          - name: 'timeline'
-            label: 'Frise chronologique'
-            fields:
-              - { name: 'title', label: 'Titre', widget: 'string' }
-              - name: 'entries'
-                label: 'Étapes'
-                widget: 'list'
-                fields:
-                  - { name: 'year', label: 'Année', widget: 'string' }
-                  - { name: 'title', label: 'Titre', widget: 'string' }
-                  - { name: 'text', label: 'Texte', widget: 'markdown', required: false }
-                  - { name: 'image', label: 'Image', widget: 'image' }
-                  - name: 'imageAlt'
-                    label: 'Image : texte alternatif'
-                    widget: 'string'
-                    required: false
-          - name: 'video'
-            label: 'Vidéo'
-            fields:
-              - { name: 'title', label: 'Titre', widget: 'string' }
-              - { name: 'text', label: 'Texte', widget: 'markdown', required: false }
-              - { name: 'url', label: 'Adresse de la vidéo', widget: 'string' }
-              - name: 'decoration'
-                label: 'Décoration'
-                widget: 'select'
+              - { name: title, label: Titre, widget: string, hint: Titre affiché }
+              - {
+                  name: text,
+                  label: Texte,
+                  widget: text,
+                  required: false,
+                  hint: Texte affiché dans ce bloc,
+                }
+              - name: dark
+                label: Fond foncé
+                widget: boolean
+                default: false
+                hint: 'Activé : fond vert foncé ; désactivé : fond clair'
+              - name: decorationColor
+                label: Couleur de la décoration
+                widget: select
                 required: false
                 options:
-                  - { label: 'Feuilles', value: 'leafs' }
-                  - { label: 'Chemin', value: 'path' }
-  - name: 'posts'
-    label: 'Actualités'
-    label_singular: 'actualité'
-    folder: 'src/content/posts'
-    format: 'json'
-    create: true
-    slug: '{{title}}'
-    identifier_field: 'title'
-    fields:
-      - { name: 'title', label: 'Titre', widget: 'string' }
-      - { name: 'summary', label: 'Résumé', widget: 'text', required: false }
-      - { name: 'createdAt', label: 'Date de création (ordre d’affichage)', widget: 'datetime' }
-      - { name: 'publishedAt', label: 'Date affichée', widget: 'datetime' }
-      - { name: 'draft', label: 'Brouillon (non publié)', widget: 'boolean', default: true }
-      - { name: 'thumbnail', label: 'Vignette', widget: 'image' }
-      - name: 'thumbnailAlt'
-        label: 'Vignette : texte alternatif'
-        widget: 'string'
-        required: false
-      - name: 'tags'
-        label: 'Thématiques'
-        widget: 'relation'
-        collection: 'postTags'
-        value_field: '{{slug}}'
-        display_fields: ['name']
-        search_fields: ['name']
-        multiple: true
-      - name: 'blocks'
-        label: 'Contenu'
-        widget: 'list'
-        types:
-          - name: 'text'
-            label: 'Texte'
-            fields: [{ name: 'text', label: 'Texte', widget: 'markdown' }]
-          - name: 'image'
-            label: 'Image'
+                  - { label: Normale, value: normal }
+                  - { label: Kaki, value: kaki }
+                hint: Couleur du trait décoratif
+              - name: buttons
+                label: Boutons
+                widget: list
+                fields:
+                  - { name: label, label: Texte, widget: string, hint: Texte cliquable }
+                  - name: href
+                    label: Adresse
+                    widget: string
+                    hint: 'Page du site (exemple : /blog) ou adresse complète commençant par https://'
+                  - name: style
+                    label: Apparence
+                    widget: select
+                    required: false
+                    options:
+                      - { label: Plein vert clair, value: fullAcide }
+                      - { label: Plein foncé, value: fullDark }
+                      - { label: Plein vert moyen, value: fullLight }
+                      - { label: Plein vert pâle, value: fullPaleGreen }
+                      - { label: Contour, value: borderAcide }
+                    hint: Couleur du bouton
+                hint: Un ou plusieurs boutons
+          - name: linkBanner
+            label: Bandeau de liens
             fields:
-              - name: 'caption'
-                label: 'Texte à côté de l’image'
-                widget: 'text'
+              - { name: title, label: Titre, widget: string, required: false, hint: Titre affiché }
+              - name: subtitle
+                label: Sous-titre
+                widget: string
                 required: false
-              - { name: 'image', label: 'Image', widget: 'image', required: false }
-              - name: 'imageAlt'
+                hint: Petite ligne affichée près du titre
+              - name: links
+                label: Liens
+                widget: list
+                fields:
+                  - { name: label, label: Texte, widget: string, hint: Texte cliquable }
+                  - name: href
+                    label: Adresse
+                    widget: string
+                    hint: 'Page du site (exemple : /blog) ou adresse complète commençant par https://'
+                  - name: icon
+                    label: Icône
+                    widget: image
+                    hint: Petit pictogramme, de préférence au format SVG
+                  - name: iconAlt
+                    label: 'Icône : texte alternatif'
+                    widget: string
+                    required: false
+                    hint: 'Laisser vide : le pictogramme est décoratif'
+                hint: Ajouter, déplacer ou supprimer des liens
+          - name: manifesto
+            label: Manifeste
+            fields:
+              - { name: title, label: Titre, widget: string, hint: Titre affiché }
+              - { name: text, label: Texte, widget: text, hint: Texte affiché dans ce bloc }
+              - name: button
+                label: Bouton
+                widget: object
+                fields:
+                  - { name: label, label: Texte, widget: string, hint: Texte cliquable }
+                  - name: href
+                    label: Adresse
+                    widget: string
+                    hint: 'Page du site (exemple : /blog) ou adresse complète commençant par https://'
+                  - name: style
+                    label: Apparence
+                    widget: select
+                    required: false
+                    options:
+                      - { label: Plein vert clair, value: fullAcide }
+                      - { label: Plein foncé, value: fullDark }
+                      - { label: Plein vert moyen, value: fullLight }
+                      - { label: Plein vert pâle, value: fullPaleGreen }
+                      - { label: Contour, value: borderAcide }
+                    hint: Couleur du bouton
+                hint: Bouton affiché sous le texte
+              - name: image
+                label: Image
+                widget: image
+                hint: Photo ou dessin ; converti automatiquement au format web
+              - name: imageAlt
                 label: 'Image : texte alternatif'
-                widget: 'string'
+                widget: string
                 required: false
-  - name: 'members'
-    label: 'Membres'
-    label_singular: 'membre'
-    folder: 'src/content/members'
-    format: 'json'
+                hint: Décrire l’image ; laisser vide si elle est purement décorative
+          - name: timeline
+            label: Frise chronologique
+            fields:
+              - { name: title, label: Titre, widget: string, hint: Titre affiché }
+              - name: entries
+                label: Étapes
+                widget: list
+                fields:
+                  - { name: year, label: Année, widget: string, hint: Année affichée sur la frise }
+                  - { name: title, label: Titre, widget: string, hint: Titre affiché }
+                  - {
+                      name: text,
+                      label: Texte,
+                      widget: markdown,
+                      required: false,
+                      hint: Texte affiché dans ce bloc,
+                    }
+                  - name: image
+                    label: Image
+                    widget: image
+                    hint: Photo ou dessin ; converti automatiquement au format web
+                  - name: imageAlt
+                    label: 'Image : texte alternatif'
+                    widget: string
+                    hint: Décrire en une phrase ce que montre l’image (lu aux personnes aveugles)
+                hint: Une entrée par ligne, dans l’ordre d’affichage
+          - name: video
+            label: Vidéo
+            fields:
+              - { name: title, label: Titre, widget: string, hint: Titre affiché }
+              - {
+                  name: text,
+                  label: Texte,
+                  widget: markdown,
+                  required: false,
+                  hint: Texte affiché dans ce bloc,
+                }
+              - name: url
+                label: Adresse de la vidéo
+                widget: string
+                hint: Adresse complète, commençant par https://
+              - name: decoration
+                label: Décoration
+                widget: select
+                required: false
+                options:
+                  - { label: Feuilles, value: leafs }
+                  - { label: Chemin, value: path }
+                hint: Dessin ajouté en arrière-plan
+        hint: La page est composée de blocs, affichés dans cet ordre
+    description: Les pages du site et leurs blocs.
+  - { divider: true }
+  - name: members
+    label: Membres
+    label_singular: membre
+    folder: src/content/members
+    format: json
     create: true
     slug: '{{name}}'
-    identifier_field: 'name'
+    identifier_field: name
     fields:
-      - { name: 'name', label: 'Nom', widget: 'string' }
-      - { name: 'summary', label: 'Présentation', widget: 'text', required: false }
-      - { name: 'website', label: 'Site web', widget: 'string', required: false }
-      - { name: 'tiltText', label: 'Pourquoi Tilt', widget: 'markdown', required: false }
-      - { name: 'joinedYear', label: 'Année d’arrivée', widget: 'string' }
-      - name: 'order'
-        label: 'Ordre d’affichage'
-        widget: 'number'
-        value_type: 'int'
+      - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
+      - name: summary
+        label: Présentation
+        widget: text
+        required: false
+        hint: Deux ou trois phrases
+      - name: website
+        label: Site web
+        widget: string
+        required: false
+        hint: Adresse complète, commençant par https://
+      - name: tiltText
+        label: Pourquoi Tilt
+        widget: markdown
+        required: false
+        hint: Texte « Pourquoi Tilt » de la page du membre
+      - name: joinedYear
+        label: Année d’arrivée
+        widget: string
+        hint: 'Année sur quatre chiffres, exemple : 2024'
+      - name: order
+        label: Ordre d’affichage
+        widget: number
+        value_type: int
         min: 0
         required: false
-      - { name: 'logo', label: 'Logo', widget: 'image' }
-      - { name: 'logoAlt', label: 'Logo : texte alternatif', widget: 'string', required: false }
-      - name: 'tags'
-        label: 'Catégories'
-        widget: 'relation'
+        hint: 0 = en premier ; vide = à la fin
+      - name: logo
+        label: Logo
+        widget: image
+        hint: De préférence au format SVG ou PNG à fond transparent
+      - name: logoAlt
+        label: 'Logo : texte alternatif'
+        widget: string
         required: false
-        collection: 'memberTags'
-        value_field: '{{slug}}'
-        display_fields: ['name']
-        search_fields: ['name']
-        multiple: true
-      - name: 'associations'
-        label: 'Associations en cordée'
-        widget: 'relation'
+        hint: 'Facultatif : sans texte, le nom est lu'
+      - name: tags
+        label: Catégories
+        widget: relation
         required: false
-        collection: 'associations'
+        collection: memberTags
         value_field: '{{slug}}'
-        display_fields: ['name']
-        search_fields: ['name']
+        display_fields:
+          - name
+        search_fields:
+          - name
         multiple: true
-  - name: 'associations'
-    label: 'Associations'
-    label_singular: 'association'
-    folder: 'src/content/associations'
-    format: 'json'
+        hint: Une ou plusieurs thématiques
+      - name: associations
+        label: Associations en cordée
+        widget: relation
+        required: false
+        collection: associations
+        value_field: '{{slug}}'
+        display_fields:
+          - name
+        search_fields:
+          - name
+        multiple: true
+        hint: Associations accompagnées par ce membre
+  - name: associations
+    label: Associations soutenues
+    label_singular: association
+    folder: src/content/associations
+    format: json
     create: true
     slug: '{{name}}'
-    identifier_field: 'name'
+    identifier_field: name
     fields:
-      - { name: 'name', label: 'Nom', widget: 'string' }
-      - { name: 'summary', label: 'Présentation', widget: 'text', required: false }
-      - { name: 'website', label: 'Site web', widget: 'string', required: false }
-      - { name: 'image', label: 'Logo', widget: 'image', required: false }
-      - { name: 'imageAlt', label: 'Logo : texte alternatif', widget: 'string', required: false }
-  - name: 'memberTags'
-    label: 'Catégories de membres'
-    label_singular: 'catégorie'
-    folder: 'src/content/member-tags'
-    format: 'json'
+      - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
+      - name: summary
+        label: Présentation
+        widget: text
+        required: false
+        hint: Deux ou trois phrases
+      - name: website
+        label: Site web
+        widget: string
+        required: false
+        hint: Adresse complète, commençant par https://
+      - name: image
+        label: Logo
+        widget: image
+        required: false
+        hint: Photo ou dessin ; converti automatiquement au format web
+      - name: imageAlt
+        label: 'Logo : texte alternatif'
+        widget: string
+        required: false
+        hint: Décrire l’image ; laisser vide si elle est purement décorative
+  - name: memberTags
+    label: Catégories de membres
+    label_singular: catégorie
+    folder: src/content/member-tags
+    format: json
     create: true
     slug: '{{name}}'
-    identifier_field: 'name'
+    identifier_field: name
     fields:
-      - { name: 'name', label: 'Nom', widget: 'string' }
-      - name: 'kind'
-        label: 'Type'
-        widget: 'select'
+      - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
+      - name: kind
+        label: Type
+        widget: select
         options:
-          - { label: 'Niveau', value: 'rank' }
-          - { label: 'Groupe', value: 'group' }
-          - { label: 'Autre', value: 'other' }
-      - { name: 'description', label: 'Description', widget: 'text', required: false }
-      - { name: 'order', label: 'Ordre d’affichage', widget: 'number', value_type: 'int', min: 0 }
-      - { name: 'icon', label: 'Icône', widget: 'image', required: false }
-      - { name: 'iconAlt', label: 'Icône : texte alternatif', widget: 'string', required: false }
-  - name: 'postTags'
-    label: 'Thématiques des actualités'
-    label_singular: 'thématique'
-    folder: 'src/content/post-tags'
-    format: 'json'
-    create: true
-    slug: '{{name}}'
-    identifier_field: 'name'
-    fields:
-      - { name: 'name', label: 'Nom', widget: 'string' }
-      - { name: 'order', label: 'Ordre d’affichage', widget: 'number', value_type: 'int', min: 0 }
-      - { name: 'icon', label: 'Icône', widget: 'image', required: false }
-      - { name: 'iconAlt', label: 'Icône : texte alternatif', widget: 'string', required: false }
-  - name: 'resourceTags'
-    label: 'Thématiques des ressources'
-    label_singular: 'thématique'
-    folder: 'src/content/resource-tags'
-    format: 'json'
-    create: true
-    slug: '{{name}}'
-    identifier_field: 'name'
-    fields:
-      - { name: 'name', label: 'Nom', widget: 'string' }
-      - { name: 'order', label: 'Ordre d’affichage', widget: 'number', value_type: 'int', min: 0 }
-      - { name: 'icon', label: 'Icône', widget: 'image', required: false }
-      - { name: 'iconAlt', label: 'Icône : texte alternatif', widget: 'string', required: false }
-  - name: 'resources'
-    label: 'Ressources'
-    label_singular: 'rubrique'
-    folder: 'src/content/resources'
-    format: 'json'
-    create: true
-    slug: '{{name}}'
-    identifier_field: 'name'
-    fields:
-      - { name: 'name', label: 'Nom', widget: 'string' }
-      - { name: 'pageTitle', label: 'Titre de page', widget: 'string', required: false }
-      - { name: 'summary', label: 'Résumé', widget: 'text', required: false }
-      - { name: 'seoText', label: 'Texte de présentation', widget: 'markdown', required: false }
-      - { name: 'mainLevel', label: 'Rubrique principale', widget: 'boolean', default: false }
-      - { name: 'order', label: 'Ordre d’affichage', widget: 'number', value_type: 'int', min: 0 }
-      - name: 'links'
-        label: 'Liens'
-        widget: 'list'
+          - { label: Niveau, value: rank }
+          - { label: Groupe, value: group }
+          - { label: Autre, value: other }
+        hint: '« Niveau » : niveau d’adhésion ; « Groupe » : famille de membres'
+      - name: description
+        label: Description
+        widget: text
         required: false
-        fields:
-          - { name: 'name', label: 'Nom', widget: 'string' }
-          - { name: 'source', label: 'Source', widget: 'string', required: false }
-          - { name: 'description', label: 'Description', widget: 'markdown', required: false }
-          - { name: 'url', label: 'Adresse', widget: 'string', required: false }
-          - name: 'tags'
-            label: 'Thématiques'
-            widget: 'relation'
-            required: false
-            collection: 'resourceTags'
-            value_field: '{{slug}}'
-            display_fields: ['name']
-            search_fields: ['name']
-            multiple: true
-
-  - name: 'atlas'
-    label: 'Atlas des pratiques'
-    label_singular: 'association de l’Atlas'
-    folder: 'src/content/atlas'
-    format: 'json'
+        hint: Texte de présentation
+      - name: order
+        label: Ordre d’affichage
+        widget: number
+        value_type: int
+        min: 0
+        hint: 0 = en premier
+      - name: icon
+        label: Icône
+        widget: image
+        required: false
+        hint: Petit pictogramme, de préférence au format SVG
+      - name: iconAlt
+        label: 'Icône : texte alternatif'
+        widget: string
+        required: false
+        hint: 'Laisser vide : le pictogramme est décoratif'
+  - { divider: true }
+  - name: atlas
+    label: Atlas des pratiques
+    label_singular: association de l’Atlas
+    folder: src/content/atlas
+    format: json
     create: true
     slug: '{{name}}'
-    identifier_field: 'name'
-    media_folder: '/src/assets/atlas/logos'
-    public_folder: '/src/assets/atlas/logos'
+    identifier_field: name
+    media_folder: /src/assets/atlas/logos
+    public_folder: /src/assets/atlas/logos
     fields:
-      - { name: 'name', label: 'Nom de l’association', widget: 'string' }
-      - { name: 'tagline', label: 'Phrase d’accroche', widget: 'string' }
-      - {
-          name: 'order',
-          label: 'Ordre d’affichage',
-          widget: 'number',
-          required: false,
-          value_type: 'int',
-          min: 0,
-          hint: '0 = en premier',
-        }
-      - {
-          name: 'sectors',
-          label: 'Secteurs',
-          widget: 'list',
-          hint: 'Un secteur par ligne ; reprendre exactement les intitulés déjà utilisés',
-        }
-      - {
-          name: 'territories',
-          label: 'Territoire',
-          widget: 'select',
-          multiple: true,
-          options: ['Local', 'National', 'International'],
-        }
-      - { name: 'territoryLabel', label: 'Territoire : précision', widget: 'text' }
-      - { name: 'city', label: 'Ville du siège', widget: 'string' }
-      - {
-          name: 'latitude',
-          label: 'Latitude du siège',
-          widget: 'number',
-          value_type: 'float',
-          min: 41,
-          max: 52,
-          hint: 'Clic droit sur la ville dans une carte en ligne : premier nombre',
-        }
-      - {
-          name: 'longitude',
-          label: 'Longitude du siège',
-          widget: 'number',
-          value_type: 'float',
-          min: -6,
-          max: 10,
-          hint: 'Second nombre affiché par la carte en ligne',
-        }
-      - { name: 'created', label: 'Année de création', widget: 'number', value_type: 'int' }
-      - {
-          name: 'employees',
-          label: 'Salariés (nombre)',
-          widget: 'number',
-          value_type: 'int',
-          min: 0,
-          hint: 'Sert au filtre « Salariés »',
-        }
-      - { name: 'employeesLabel', label: 'Salariés (texte affiché)', widget: 'string' }
-      - {
-          name: 'budget',
-          label: 'Budget en euros',
-          widget: 'number',
-          value_type: 'int',
-          min: 0,
-          hint: 'Sert au filtre « Budget » ; sans espace ni symbole',
-        }
-      - { name: 'budgetLabel', label: 'Budget (texte affiché)', widget: 'string' }
-      - { name: 'volunteers', label: 'Bénévoles', widget: 'text' }
-      - { name: 'beneficiaries', label: 'Bénéficiaires', widget: 'text' }
-      - { name: 'financing', label: 'Financements', widget: 'text' }
-      - { name: 'description', label: 'Présentation', widget: 'text' }
-      - { name: 'stakes', label: 'Leurs enjeux pour demain', widget: 'text' }
-      - { name: 'strength', label: 'Leur + grande force', widget: 'text' }
-      - { name: 'obstacle', label: 'Leur + gros frein', widget: 'text' }
-      - {
-          name: 'website',
-          label: 'Site internet',
-          widget: 'string',
-          required: false,
-          hint: 'Adresse complète, commençant par https://',
-        }
-      - { name: 'email', label: 'Adresse de courriel publique', widget: 'string', required: false }
-      - { name: 'logo', label: 'Logo', widget: 'image' }
-      - {
-          name: 'logoAlt',
-          label: 'Logo : texte alternatif',
-          widget: 'string',
-          required: false,
-          hint: 'Le nom de l’association suffit',
-        }
-      - {
-          name: 'sheet',
-          label: 'Fiche PDF',
-          widget: 'file',
-          required: false,
-          accept: '.pdf',
-          media_folder: '/public/atlas/fiches',
-          public_folder: '/atlas/fiches',
-        }
-      - name: 'practices'
-        label: 'Pratiques inspirantes'
-        label_singular: 'pratique'
-        widget: 'list'
+      - { name: name, label: Nom de l’association, widget: string, hint: Nom affiché sur le site }
+      - name: tagline
+        label: Phrase d’accroche
+        widget: string
+        hint: Une phrase courte sous le nom
+      - name: order
+        label: Ordre d’affichage
+        widget: number
+        required: false
+        value_type: int
+        min: 0
+        hint: 0 = en premier
+      - name: sectors
+        label: Secteurs
+        widget: list
+        hint: Un secteur par ligne ; reprendre exactement les intitulés déjà utilisés
+      - name: territories
+        label: Territoire
+        widget: select
+        multiple: true
+        options:
+          - Local
+          - National
+          - International
+        hint: Plusieurs choix possibles
+      - name: territoryLabel
+        label: 'Territoire : précision'
+        widget: text
+        hint: Zone d’action, en quelques mots
+      - name: city
+        label: Ville du siège
+        widget: string
+        hint: Ville où le point est placé sur la carte
+      - name: latitude
+        label: Latitude du siège
+        widget: number
+        value_type: float
+        min: 41
+        max: 52
+        hint: 'Clic droit sur la ville dans une carte en ligne : premier nombre'
+      - name: longitude
+        label: Longitude du siège
+        widget: number
+        value_type: float
+        min: -6
+        max: 10
+        hint: Second nombre affiché par la carte en ligne
+      - name: created
+        label: Année de création
+        widget: number
+        value_type: int
+        hint: Année sur quatre chiffres
+      - name: employees
+        label: Salariés (nombre)
+        widget: number
+        value_type: int
+        min: 0
+        hint: Sert au filtre « Salariés »
+      - name: employeesLabel
+        label: Salariés (texte affiché)
+        widget: string
+        hint: 'Exemple : 3 à 5 salariés'
+      - name: budget
+        label: Budget en euros
+        widget: number
+        value_type: int
+        min: 0
+        hint: Sert au filtre « Budget » ; sans espace ni symbole
+      - name: budgetLabel
+        label: Budget (texte affiché)
+        widget: string
+        hint: 'Exemple : 250 000 €'
+      - { name: volunteers, label: Bénévoles, widget: text, hint: Nombre et rôle des bénévoles }
+      - { name: beneficiaries, label: Bénéficiaires, widget: text, hint: Publics accompagnés }
+      - { name: financing, label: Financements, widget: text, hint: Origine des ressources }
+      - { name: description, label: Présentation, widget: text, hint: Texte de présentation }
+      - { name: stakes, label: Leurs enjeux pour demain, widget: text, hint: Deux ou trois phrases }
+      - { name: strength, label: Leur + grande force, widget: text, hint: Une ou deux phrases }
+      - { name: obstacle, label: Leur + gros frein, widget: text, hint: Une ou deux phrases }
+      - name: website
+        label: Site internet
+        widget: string
+        required: false
+        hint: Adresse complète, commençant par https://
+      - name: email
+        label: Adresse de courriel publique
+        widget: string
+        required: false
+        hint: Adresse affichée publiquement sur l’Atlas
+      - name: logo
+        label: Logo
+        widget: image
+        hint: De préférence au format SVG ou PNG à fond transparent
+      - name: logoAlt
+        label: 'Logo : texte alternatif'
+        widget: string
+        required: false
+        hint: Le nom de l’association suffit
+      - name: sheet
+        label: Fiche PDF
+        widget: file
+        required: false
+        accept: .pdf
+        media_folder: /public/atlas/fiches
+        public_folder: /atlas/fiches
+        hint: Fichier PDF proposé au téléchargement
+      - name: practices
+        label: Pratiques inspirantes
+        label_singular: pratique
+        widget: list
         summary: '{{title}}'
         fields:
-          - { name: 'title', label: 'Titre', widget: 'string' }
-          - name: 'theme'
-            label: 'Thématique'
-            widget: 'select'
+          - { name: title, label: Titre, widget: string, hint: Titre affiché }
+          - name: theme
+            label: Thématique
+            widget: select
             options:
-              [
-                'Modèle socio-économique',
-                'Gouvernance',
-                'Pratiques managériales',
-                'Pratiques opérationnelles & technologiques',
-              ]
-          - name: 'dimensions'
-            label: 'Dimensions du développement durable'
-            widget: 'select'
+              - Modèle socio-économique
+              - Gouvernance
+              - Pratiques managériales
+              - Pratiques opérationnelles & technologiques
+            hint: Sert au filtre par thématique
+          - name: dimensions
+            label: Dimensions du développement durable
+            widget: select
             multiple: true
-            options: ['Social', 'Environnement', 'Économique']
-          - name: 'levers'
-            label: 'Leviers'
-            widget: 'select'
+            options:
+              - Social
+              - Environnement
+              - Économique
+            hint: Une ou plusieurs
+          - name: levers
+            label: Leviers
+            widget: select
             multiple: true
             required: false
             options:
-              [
-                'Décider avec les personnes concernées',
-                'Densifier avant de croître',
-                "S'attaquer aux causes, pas qu'aux symptômes",
-                "S'allier plutôt que se faire concurrence",
-                'Essaimer, transmettre et partager',
-                'Consolider son modèle économique et savoir montrer sa valeur',
-                'Aligner ses pratiques internes et ses valeurs',
-                "Tisser ensemble l'écologique et le social",
-              ]
-          - { name: 'text', label: 'Description', widget: 'text' }
-
-singletons:
-  - name: 'site'
-    label: 'Réglages du site'
-    file: 'src/content/settings/site.json'
-    format: 'json'
-    fields:
-      - { name: 'name', label: 'Nom du site', widget: 'string' }
-      - { name: 'description', label: 'Description (référencement)', widget: 'text' }
-  - name: 'navigation'
-    label: 'Menu'
-    file: 'src/content/settings/navigation.json'
-    format: 'json'
-    fields:
-      - name: 'entries'
-        label: 'Entrées du menu'
-        widget: 'list'
+              - Décider avec les personnes concernées
+              - Densifier avant de croître
+              - S'attaquer aux causes, pas qu'aux symptômes
+              - S'allier plutôt que se faire concurrence
+              - Essaimer, transmettre et partager
+              - Consolider son modèle économique et savoir montrer sa valeur
+              - Aligner ses pratiques internes et ses valeurs
+              - Tisser ensemble l'écologique et le social
+            hint: Facultatif
+          - { name: text, label: Description, widget: text, hint: Texte affiché dans ce bloc }
+        hint: Les pratiques présentées sur la fiche
+    description: Les associations présentées dans l’Atlas.
+  - { divider: true }
+  - name: sections
+    label: Textes de rubriques
+    format: json
+    description: Titres et textes du blog, du bas des articles et de la page des membres.
+    files:
+      - name: blogPage
+        label: Page des actualités
+        file: src/content/settings/blog-page.json
         fields:
-          - { name: 'label', label: 'Texte', widget: 'string' }
-          - name: 'href'
-            label: 'Adresse (vide s’il y a un sous-menu)'
-            widget: 'string'
+          - { name: title, label: Titre, widget: string, hint: Titre affiché }
+          - { name: text, label: Texte, widget: markdown, hint: Texte affiché dans ce bloc }
+          - name: seo
+            label: Référencement
+            widget: object
             required: false
-          - name: 'links'
-            label: 'Sous-menu'
-            widget: 'list'
-            required: false
+            hint: 'Facultatif : ce que les moteurs de recherche et les réseaux sociaux affichent'
             fields:
-              - { name: 'label', label: 'Texte', widget: 'string' }
-              - { name: 'href', label: 'Adresse', widget: 'string' }
-  - name: 'footer'
-    label: 'Pied de page'
-    file: 'src/content/settings/footer.json'
-    format: 'json'
-    fields:
-      - { name: 'headline', label: 'Accroche', widget: 'string' }
-      - { name: 'legal', label: 'Mentions', widget: 'markdown' }
-      - name: 'socials'
-        label: 'Réseaux sociaux'
-        widget: 'list'
+              - name: title
+                label: Titre
+                widget: string
+                required: false
+                hint: Titre de l’onglet et des résultats de recherche ; 60 caractères au plus
+              - name: description
+                label: Description
+                widget: text
+                required: false
+                hint: Résumé affiché par les moteurs de recherche ; 160 caractères au plus
+      - name: postPage
+        label: Bas des articles
+        file: src/content/settings/post-page.json
         fields:
-          - name: 'network'
-            label: 'Réseau'
-            widget: 'select'
-            options:
-              - { label: 'LinkedIn', value: 'linkedin' }
-              - { label: 'Instagram', value: 'instagram' }
-              - { label: 'YouTube', value: 'youtube' }
-              - { label: 'X', value: 'x' }
-          - { name: 'url', label: 'Adresse', widget: 'string' }
-      - name: 'columns'
-        label: 'Colonnes de liens (deux)'
-        widget: 'list'
-        fields:
-          - name: 'links'
-            label: 'Liens'
-            widget: 'list'
+          - name: callToAction
+            label: Appel à l’action
+            widget: object
             fields:
-              - { name: 'label', label: 'Texte', widget: 'string' }
-              - { name: 'href', label: 'Adresse', widget: 'string' }
-        min: 2
-        max: 2
-  - name: 'banner'
-    label: 'Bandeau philanthropie'
-    file: 'src/content/settings/banner.json'
-    format: 'json'
-    fields:
-      - { name: 'title', label: 'Titre', widget: 'string' }
-      - { name: 'accent', label: 'Phrase mise en avant', widget: 'string', required: false }
-      - name: 'button'
-        label: 'Bouton'
-        widget: 'object'
-        fields:
-          - { name: 'label', label: 'Texte', widget: 'string' }
-          - { name: 'href', label: 'Adresse', widget: 'string' }
-          - name: 'style'
-            label: 'Apparence'
-            widget: 'select'
-            required: false
-            options:
-              - { label: 'Plein vert clair', value: 'fullAcide' }
-              - { label: 'Plein foncé', value: 'fullDark' }
-              - { label: 'Plein vert moyen', value: 'fullLight' }
-              - { label: 'Plein vert pâle', value: 'fullPaleGreen' }
-              - { label: 'Contour', value: 'borderAcide' }
-  - name: 'membersPage'
-    label: 'Page des membres'
-    file: 'src/content/settings/members-page.json'
-    format: 'json'
-    fields:
-      - { name: 'title', label: 'Titre', widget: 'string' }
-      - { name: 'text', label: 'Texte', widget: 'markdown' }
-      - { name: 'budgetTitle', label: 'Titre du budget', widget: 'string', required: false }
-      - { name: 'budgetLink', label: 'Lien du budget', widget: 'string', required: false }
-      - { name: 'percentage', label: 'Pourcentage atteint', widget: 'number', min: 0, max: 100 }
-      - { name: 'rankTitle', label: 'Titre des niveaux', widget: 'string' }
-      - {
-          name: ranks,
-          label: 'Niveaux présentés (dans l’ordre)',
-          widget: relation,
-          collection: memberTags,
-          value_field: '{{slug}}',
-          display_fields: [name],
-          search_fields: [name],
-          multiple: true,
-        }
-      - { name: 'associationTitle', label: 'Titre des associations', widget: 'string' }
-      - { name: 'associationText', label: 'Texte des associations', widget: 'text' }
-  - name: 'blogPage'
-    label: 'Page des actualités'
-    file: 'src/content/settings/blog-page.json'
-    format: 'json'
-    fields:
-      - { name: 'title', label: 'Titre', widget: 'string' }
-      - { name: 'text', label: 'Texte', widget: 'markdown' }
-  - name: 'postPage'
-    label: 'Bas des articles'
-    file: 'src/content/settings/post-page.json'
-    format: 'json'
-    fields:
-      - name: 'callToAction'
-        label: 'Appel à l’action'
-        widget: 'object'
-        fields:
-          - { name: 'title', label: 'Titre', widget: 'string' }
-          - { name: 'text', label: 'Texte', widget: 'text', required: false }
-          - { name: 'dark', label: 'Fond foncé', widget: 'boolean', default: false }
-          - name: 'decorationColor'
-            label: 'Couleur de la décoration'
-            widget: 'select'
-            required: false
-            options: [{ label: 'Normale', value: 'normal' }, { label: 'Kaki', value: 'kaki' }]
-          - name: 'buttons'
-            label: 'Boutons'
-            widget: 'list'
-            fields:
-              - { name: 'label', label: 'Texte', widget: 'string' }
-              - { name: 'href', label: 'Adresse', widget: 'string' }
-              - name: 'style'
-                label: 'Apparence'
-                widget: 'select'
+              - { name: title, label: Titre, widget: string, hint: Titre affiché }
+              - {
+                  name: text,
+                  label: Texte,
+                  widget: text,
+                  required: false,
+                  hint: Texte affiché dans ce bloc,
+                }
+              - name: dark
+                label: Fond foncé
+                widget: boolean
+                default: false
+                hint: 'Activé : fond vert foncé ; désactivé : fond clair'
+              - name: decorationColor
+                label: Couleur de la décoration
+                widget: select
                 required: false
                 options:
-                  - { label: 'Plein vert clair', value: 'fullAcide' }
-                  - { label: 'Plein foncé', value: 'fullDark' }
-                  - { label: 'Plein vert moyen', value: 'fullLight' }
-                  - { label: 'Plein vert pâle', value: 'fullPaleGreen' }
-                  - { label: 'Contour', value: 'borderAcide' }
+                  - { label: Normale, value: normal }
+                  - { label: Kaki, value: kaki }
+                hint: Couleur du trait décoratif
+              - name: buttons
+                label: Boutons
+                widget: list
+                fields:
+                  - { name: label, label: Texte, widget: string, hint: Texte cliquable }
+                  - name: href
+                    label: Adresse
+                    widget: string
+                    hint: 'Page du site (exemple : /blog) ou adresse complète commençant par https://'
+                  - name: style
+                    label: Apparence
+                    widget: select
+                    required: false
+                    options:
+                      - { label: Plein vert clair, value: fullAcide }
+                      - { label: Plein foncé, value: fullDark }
+                      - { label: Plein vert moyen, value: fullLight }
+                      - { label: Plein vert pâle, value: fullPaleGreen }
+                      - { label: Contour, value: borderAcide }
+                    hint: Couleur du bouton
+                hint: Un ou plusieurs boutons
+            hint: Encadré affiché sous chaque article
+      - name: membersPage
+        label: Page des membres
+        file: src/content/settings/members-page.json
+        fields:
+          - { name: title, label: Titre, widget: string, hint: Titre affiché }
+          - { name: text, label: Texte, widget: markdown, hint: Texte affiché dans ce bloc }
+          - name: budgetTitle
+            label: Titre du budget
+            widget: string
+            required: false
+            hint: Titre placé au-dessus de la jauge
+          - name: budgetLink
+            label: Lien du budget
+            widget: string
+            required: false
+            hint: Lien vers le détail du budget
+          - name: percentage
+            label: Pourcentage atteint
+            widget: number
+            min: 0
+            max: 100
+            hint: Entre 0 et 100
+          - name: rankTitle
+            label: Titre des niveaux
+            widget: string
+            hint: Titre de la présentation des niveaux
+          - name: ranks
+            label: Niveaux présentés (dans l’ordre)
+            widget: relation
+            collection: memberTags
+            value_field: '{{slug}}'
+            display_fields:
+              - name
+            search_fields:
+              - name
+            multiple: true
+            hint: Catégories de type « Niveau » à présenter
+          - name: associationTitle
+            label: Titre des associations
+            widget: string
+            hint: Titre de la partie consacrée aux associations
+          - name: associationText
+            label: Texte des associations
+            widget: text
+            hint: Texte de cette partie
+          - name: seo
+            label: Référencement
+            widget: object
+            required: false
+            hint: 'Facultatif : ce que les moteurs de recherche et les réseaux sociaux affichent'
+            fields:
+              - name: title
+                label: Titre
+                widget: string
+                required: false
+                hint: Titre de l’onglet et des résultats de recherche ; 60 caractères au plus
+              - name: description
+                label: Description
+                widget: text
+                required: false
+                hint: Résumé affiché par les moteurs de recherche ; 160 caractères au plus
+  - { divider: true }
+  - name: navigation
+    label: Navigation
+    format: json
+    description: Menu, pied de page et bandeau.
+    files:
+      - name: navigation
+        label: Menu
+        file: src/content/settings/navigation.json
+        fields:
+          - name: entries
+            label: Entrées du menu
+            widget: list
+            fields:
+              - { name: label, label: Texte, widget: string, hint: Texte cliquable }
+              - name: href
+                label: Adresse (vide s’il y a un sous-menu)
+                widget: string
+                required: false
+                hint: 'Page du site (exemple : /blog) ou adresse complète commençant par https://'
+              - name: links
+                label: Sous-menu
+                widget: list
+                required: false
+                fields:
+                  - { name: label, label: Texte, widget: string, hint: Texte cliquable }
+                  - name: href
+                    label: Adresse
+                    widget: string
+                    hint: 'Page du site (exemple : /blog) ou adresse complète commençant par https://'
+                hint: Ajouter, déplacer ou supprimer des liens
+            hint: Une entrée par ligne, dans l’ordre d’affichage
+      - name: footer
+        label: Pied de page
+        file: src/content/settings/footer.json
+        fields:
+          - name: headline
+            label: Accroche
+            widget: string
+            hint: Grande phrase en bas de chaque page
+          - name: legal
+            label: Mentions
+            widget: markdown
+            hint: Texte en petits caractères, avec les liens légaux
+          - name: socials
+            label: Réseaux sociaux
+            widget: list
+            fields:
+              - name: network
+                label: Réseau
+                widget: select
+                options:
+                  - { label: LinkedIn, value: linkedin }
+                  - { label: Instagram, value: instagram }
+                  - { label: YouTube, value: youtube }
+                  - { label: X, value: x }
+                hint: Détermine l’icône affichée
+              - name: url
+                label: Adresse
+                widget: string
+                hint: Adresse complète, commençant par https://
+            hint: Icônes affichées en bas de chaque page
+          - name: columns
+            label: Colonnes de liens (deux)
+            widget: list
+            fields:
+              - name: links
+                label: Liens
+                widget: list
+                fields:
+                  - { name: label, label: Texte, widget: string, hint: Texte cliquable }
+                  - name: href
+                    label: Adresse
+                    widget: string
+                    hint: 'Page du site (exemple : /blog) ou adresse complète commençant par https://'
+                hint: Ajouter, déplacer ou supprimer des liens
+            min: 2
+            max: 2
+            hint: Deux colonnes de liens
+      - name: banner
+        label: Bandeau philanthropie
+        file: src/content/settings/banner.json
+        fields:
+          - { name: title, label: Titre, widget: string, hint: Titre affiché }
+          - name: accent
+            label: Phrase mise en avant
+            widget: string
+            required: false
+            hint: Partie de la phrase affichée en couleur
+          - name: button
+            label: Bouton
+            widget: object
+            fields:
+              - { name: label, label: Texte, widget: string, hint: Texte cliquable }
+              - name: href
+                label: Adresse
+                widget: string
+                hint: 'Page du site (exemple : /blog) ou adresse complète commençant par https://'
+              - name: style
+                label: Apparence
+                widget: select
+                required: false
+                options:
+                  - { label: Plein vert clair, value: fullAcide }
+                  - { label: Plein foncé, value: fullDark }
+                  - { label: Plein vert moyen, value: fullLight }
+                  - { label: Plein vert pâle, value: fullPaleGreen }
+                  - { label: Contour, value: borderAcide }
+                hint: Couleur du bouton
+            hint: Bouton affiché sous le texte
+  - { divider: true }
+  - name: resources
+    label: 'Ressources (non publiées) : rubriques'
+    label_singular: rubrique
+    folder: src/content/resources
+    format: json
+    create: true
+    slug: '{{name}}'
+    identifier_field: name
+    fields:
+      - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
+      - name: pageTitle
+        label: Titre de page
+        widget: string
+        required: false
+        hint: Titre long, si différent du nom
+      - { name: summary, label: Résumé, widget: text, required: false, hint: Deux ou trois phrases }
+      - name: seoText
+        label: Texte de présentation
+        widget: markdown
+        required: false
+        hint: Texte de présentation de la rubrique
+      - name: mainLevel
+        label: Rubrique principale
+        widget: boolean
+        default: false
+        hint: 'Activé : rubrique de premier niveau'
+      - name: order
+        label: Ordre d’affichage
+        widget: number
+        value_type: int
+        min: 0
+        hint: 0 = en premier
+      - name: children
+        label: Sous-rubriques
+        widget: relation
+        required: false
+        collection: resources
+        value_field: '{{slug}}'
+        display_fields:
+          - name
+        search_fields:
+          - name
+        multiple: true
+        hint: Rubriques rangées sous celle-ci
+      - name: links
+        label: Liens
+        widget: list
+        required: false
+        fields:
+          - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
+          - name: source
+            label: Source
+            widget: string
+            required: false
+            hint: Organisme ou support d’origine
+          - name: description
+            label: Description
+            widget: markdown
+            required: false
+            hint: Texte de présentation
+          - name: url
+            label: Adresse
+            widget: string
+            required: false
+            hint: Adresse complète, commençant par https://
+          - name: tags
+            label: Thématiques
+            widget: relation
+            required: false
+            collection: resourceTags
+            value_field: '{{slug}}'
+            display_fields:
+              - name
+            search_fields:
+              - name
+            multiple: true
+            hint: Une ou plusieurs thématiques
+        hint: Ajouter, déplacer ou supprimer des liens
+    description: Ces contenus sont conservés mais n’apparaissent sur aucune page.
+  - name: resourceTags
+    label: 'Ressources : thématiques'
+    label_singular: thématique
+    folder: src/content/resource-tags
+    format: json
+    create: true
+    slug: '{{name}}'
+    identifier_field: name
+    fields:
+      - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
+      - name: order
+        label: Ordre d’affichage
+        widget: number
+        value_type: int
+        min: 0
+        hint: 0 = en premier
+      - name: icon
+        label: Icône
+        widget: image
+        required: false
+        hint: Petit pictogramme, de préférence au format SVG
+      - name: iconAlt
+        label: 'Icône : texte alternatif'
+        widget: string
+        required: false
+        hint: 'Laisser vide : le pictogramme est décoratif'
+  - name: resourcesSection
+    label: 'Ressources : page'
+    format: json
+    description: Texte de la page des ressources, non publiée.
+    files:
+      - name: resourcesPage
+        label: Page des ressources
+        file: src/content/settings/resources-page.json
+        fields:
+          - { name: title, label: Titre, widget: string, hint: Titre affiché }
+          - {
+              name: text,
+              label: Texte,
+              widget: markdown,
+              required: false,
+              hint: Introduction de la page,
+            }
+          - name: seo
+            label: Référencement
+            widget: object
+            required: false
+            hint: 'Facultatif : ce que les moteurs de recherche et les réseaux sociaux affichent'
+            fields:
+              - name: title
+                label: Titre
+                widget: string
+                required: false
+                hint: Titre de l’onglet et des résultats de recherche ; 60 caractères au plus
+              - name: description
+                label: Description
+                widget: text
+                required: false
+                hint: Résumé affiché par les moteurs de recherche ; 160 caractères au plus
+  - { divider: true }
+  - name: settings
+    label: Réglages
+    format: json
+    description: Référencement et partage.
+    files:
+      - name: site
+        label: Réglages du site
+        file: src/content/settings/site.json
+        fields:
+          - name: name
+            label: Nom du site
+            widget: string
+            hint: Ajouté à la fin du titre de chaque onglet
+          - name: description
+            label: Description (référencement)
+            widget: text
+            hint: Utilisée pour les pages sans description ; entre 50 et 160 caractères

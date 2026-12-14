@@ -12,7 +12,9 @@
         "style": "fullAcide"
       },
       "image": "/src/assets/uploads/cohorte-2.webp",
-      "secondImage": "/src/assets/uploads/20250626-134104.webp"
+      "imageAlt": "Les participants d’une cohorte Tilt posent avec des pancartes aux couleurs du mouvement",
+      "secondImage": "/src/assets/uploads/20250626-134104.webp",
+      "secondImageAlt": "Des participants écoutent une présentation lors d’un atelier en salle"
     },
     {
       "type": "offers",

@@ -14,7 +14,10 @@ const posts = await getPublishedPosts();
 const tags = await getPostTags();
 ---
 
-<BaseLayout title="Blog" description="Découvrez les articles et actualités du Mouvement Tilt.">
+<BaseLayout
+  title={page.seo?.title ?? 'Blog'}
+  description={page.seo?.description ?? 'Découvrez les articles et actualités du Mouvement Tilt.'}
+>
   <div class="bg-lightGreen relative min-h-[500px]" data-blog>
     <div class="text-deepGreen absolute top-0 left-0 z-0 h-full w-full" aria-hidden="true">
       <BlogLine class="h-auto w-full" />

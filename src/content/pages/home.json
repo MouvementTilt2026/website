@@ -115,7 +115,8 @@
           "icon": "/src/assets/uploads/impact.svg"
         }
       ],
-      "image": "/src/assets/uploads/atelier-2-t-fndsa.webp"
+      "image": "/src/assets/uploads/atelier-2-t-fndsa.webp",
+      "imageAlt": "Des participants penchés sur des cartes posées sur une table pendant un atelier"
     },
     {
       "type": "testimonials",

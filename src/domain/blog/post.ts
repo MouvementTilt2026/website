@@ -1,4 +1,5 @@
 import type { ImageAsset, Picture } from '../blocks/page-block';
+import type { TextSeo } from '../seo/seo';
 
 export type PostBlock =
   | { type: 'text'; text: string }
@@ -16,6 +17,7 @@ export type Post = Picture<'thumbnail'> & {
   summary?: string | undefined;
   publishedAt: Date;
   createdAt: Date;
+  seo?: TextSeo | undefined;
   tags: PostTag[];
   blocks: PostBlock[];
 };

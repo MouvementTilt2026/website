@@ -1,6 +1,15 @@
+import type { TextSeo } from '../seo/seo';
+
 export interface BlogPage {
   title: string;
   text: string;
+  seo?: TextSeo | undefined;
+}
+
+export interface ResourcesPage {
+  title: string;
+  text?: string | undefined;
+  seo?: TextSeo | undefined;
 }
 
 export interface MembersPage {
@@ -13,4 +22,5 @@ export interface MembersPage {
   ranks: string[];
   associationTitle: string;
   associationText: string;
+  seo?: TextSeo | undefined;
 }

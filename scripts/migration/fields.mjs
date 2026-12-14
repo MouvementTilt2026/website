@@ -1,11 +1,15 @@
+import { basename } from 'node:path';
+import { altTexts } from './alt-texts.mjs';
 import { toMarkdown } from './markdown.mjs';
 import { compact, normalizeUrl, pathOf } from './values.mjs';
 
 export const createFields = (media) => {
   const image = (file) => (file ? media.register(file) : undefined);
-  const alt = (file) => file?.alternativeText || undefined;
-  const picture = (name, file) =>
-    compact({ [name]: image(file), [`${name}Alt`]: file ? alt(file) : undefined });
+  const picture = (name, file) => {
+    const path = image(file);
+    const alt = path && (file.alternativeText || altTexts[basename(path)]);
+    return compact({ [name]: path, [`${name}Alt`]: alt || undefined });
+  };
   const richText = (blocks) => toMarkdown(blocks, image);
 
   const link = (button) => {

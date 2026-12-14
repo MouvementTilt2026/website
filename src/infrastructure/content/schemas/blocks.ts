@@ -1,6 +1,7 @@
 import { reference } from 'astro:content';
 import { z } from 'astro/zod';
 import {
+  describedPicture,
   href,
   link,
   optionalPicture,
@@ -38,8 +39,8 @@ const heroBlocks = (image: ImageField) => [
     ...heading,
     text: optionalText,
     button: link.optional(),
-    ...picture(image, 'image'),
-    ...picture(image, 'secondImage'),
+    ...describedPicture(image, 'image'),
+    ...describedPicture(image, 'secondImage'),
   }),
   block('heroDiscover', {
     ...heading,
@@ -78,7 +79,7 @@ const cardBlocks = (image: ImageField) => [
   block('verticalList', {
     title: text,
     cards: z.array(card(image, {})),
-    ...picture(image, 'image'),
+    ...describedPicture(image, 'image'),
   }),
   block('horizontalList', { ...heading, cards: z.array(card(image, {})) }),
   block('columnList', { title: text, cards: z.array(card(image, {})) }),
@@ -147,7 +148,7 @@ const storyBlocks = (image: ImageField) => [
         year: text,
         title: text,
         text: optionalText,
-        ...picture(image, 'image'),
+        ...describedPicture(image, 'image'),
       }),
     ),
   }),

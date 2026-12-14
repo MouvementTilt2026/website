@@ -1,6 +1,6 @@
 import { z } from 'astro/zod';
 import { postPageCallToAction } from './collections';
-import { href, link, optionalText, text } from './fields';
+import { href, link, optionalText, text, textSeo } from './fields';
 
 const menuLink = z.strictObject({ label: text, href });
 
@@ -40,8 +40,11 @@ export const membersPage = z.strictObject({
   ranks: z.array(text).min(1),
   associationTitle: text,
   associationText: text,
+  seo: textSeo,
 });
 
-export const blogPage = z.strictObject({ title: text, text });
+export const blogPage = z.strictObject({ title: text, text, seo: textSeo });
+
+export const resourcesPage = z.strictObject({ title: text, text: optionalText, seo: textSeo });
 
 export const postPage = z.strictObject({ callToAction: postPageCallToAction });

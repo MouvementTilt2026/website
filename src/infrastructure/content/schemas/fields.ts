@@ -22,3 +22,21 @@ export const optionalPicture = <Name extends string>(image: ImageField, name: Na
   ...({ [name]: image().optional() } as Record<Name, z.ZodOptional<ReturnType<ImageField>>>),
   ...({ [`${name}Alt`]: optionalText } as Record<`${Name}Alt`, typeof optionalText>),
 });
+
+export const describedPicture = <Name extends string>(image: ImageField, name: Name) => ({
+  ...({ [name]: image() } as Record<Name, ReturnType<ImageField>>),
+  ...({ [`${name}Alt`]: text } as Record<`${Name}Alt`, typeof text>),
+});
+
+export const textSeo = z
+  .strictObject({ title: optionalText, description: optionalText })
+  .optional();
+
+export const seo = (image: ImageField) =>
+  z
+    .strictObject({
+      title: optionalText,
+      description: optionalText,
+      ...optionalPicture(image, 'image'),
+    })
+    .optional();

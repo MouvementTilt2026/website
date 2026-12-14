@@ -4,18 +4,17 @@
   "publishedAt": "2026-03-26T12:51:40.963Z",
   "draft": false,
   "thumbnail": "/src/assets/uploads/design-sans-titre-12.webp",
+  "thumbnailAlt": "Logos de Recherches & Solidarités, de la Fondation Terre Solidaire et du Mouvement Tilt, à côté d’un sablier illustré par des paysages",
   "tags": ["etudes-et-publications"],
   "blocks": [
     {
       "type": "image",
-      "image": "/src/assets/uploads/20250626-114421-1.webp"
+      "image": "/src/assets/uploads/20250626-114421-1.webp",
+      "imageAlt": "Des participants travaillent en petits groupes autour de tables"
     },
     {
       "type": "text",
       "text": "**🌍 Associations et écologie : où en sommes-nous ?**\n\nL’écologie n’est plus une option, c’est un impératif. Dans un monde associatif déjà mobilisé sur de nombreux fronts — social, culturel, éducatif, solidaire —, la question écologique s’impose de plus en plus. Mais entre sensibilisation et passage à l’action, le chemin reste parfois long.\n\nAlors, où en sommes-nous réellement ? Et surtout : comment transformer les bonnes intentions en engagements concrets ?\n\n🔎 [Les résultats de l’enquête](https://recherches-solidarites.org/les-associations-face-a-la-transition-ecologique/)\n\nUne enquête menée par Recherches & Solidarités, en partenariat avec la Fondation Terre Solidaire, dresse un état des lieux instructif :\n\n\t•\t✅ 74 % des associations sont aujourd’hui sensibilisées aux enjeux de la transition écologique.\n\n\t•\t⚠️ 15 % se disent encore non mobilisées, faute de moyens, d’accompagnement ou de temps.\n\n\t•\t📌 Seules 14 % ont déjà intégré un plan d’action écologique clair dans leur projet associatif.\n\nAutrement dit : la prise de conscience est bien là, mais elle ne se traduit pas toujours en actes concrets.\n\n<br>\n\n**🌱 Où les associations agissent-elles le plus ?**\n\nParmi les associations engagées, les actions se concentrent surtout sur :\n\n\t•\tLa gestion des déchets et le tri,\n\n\t•\tLes économies d’énergie et la sobriété des locaux,\n\n\t•\tLes achats responsables (fournitures, alimentation, logistique).\n\nD’autres domaines restent en retrait, comme la sobriété numérique ou l’intégration systématique de critères écologiques dans l’ensemble du projet associatif.\n\n<br>\n\n**🚧 Les freins rencontrés**\n\nPourquoi un tel écart entre sensibilisation et action ? Les associations identifient plusieurs obstacles :\n\n\t\\1.\tLe manque de moyens financiers pour initier ou généraliser des pratiques plus vertes.\n\n\t\\2.\tL’absence d’expertise : savoir quoi faire, comment et avec quels outils.\n\n\t\\3.\tDes priorités concurrentes, notamment sociales, qui repoussent la transition écologique au second plan.\n\n\t\\4.\tLe manque de formalisation : beaucoup d’intentions, peu de plans stratégiques clairs.\n\n<br>\n\n**💡 Des leviers pour agir**\n\nPour aider les associations à franchir le pas, plusieurs leviers apparaissent :\n\n\t•\tFormer et accompagner dirigeants, bénévoles et salariés.\n\n\t•\tPartager les bonnes pratiques et s’inspirer de pairs.\n\n\t•\tFaciliter l’accès aux financements pour les projets écologiques.\n\n\t•\tIntégrer l’écologie dans le projet associatif dès la gouvernance.\n\n\t•\tValoriser les initiatives réussies pour en faire des modèles inspirants.\n\n<br>\n\n**🤝 Et maintenant ?**\n\nLes associations sont des acteurs essentiels de la transition écologique : elles mobilisent des bénévoles, sont proches des citoyens et des territoires, et peuvent incarner le changement au quotidien.\n\nMais pour transformer l’essai, il faut passer de la sensibilisation à la structuration, et donner aux associations les moyens d’agir.\n\n⸻\n\n📌 À lire aussi : [L’article complet de Loraine Derville, déléguée générale du Mouvement Tilt qui décrypte les résultats de l’enquête « Le monde associatif face au défi de la transition écologique ».](https://recherches-solidarites.org/wp-content/uploads/2024/11/Loraine-Derville-Article-.pdf)\n\n<br>"
-    },
-    {
-      "type": "image"
     }
   ]
 }

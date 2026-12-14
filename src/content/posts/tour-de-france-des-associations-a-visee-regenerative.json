@@ -4,6 +4,7 @@
   "publishedAt": "2026-07-24T09:23:24.399Z",
   "draft": false,
   "thumbnail": "/src/assets/uploads/design-blog-2.webp",
+  "thumbnailAlt": "Carte de France du tour des associations à visée régénérative",
   "tags": ["actualites", "etudes-et-publications", "temoignages"],
   "blocks": [
     {
@@ -13,6 +14,7 @@
     {
       "type": "image",
       "image": "/src/assets/uploads/design-blog-1.webp",
+      "imageAlt": "Carte de France retraçant l’itinéraire du tour en minibus",
       "caption": "Manon a rejoint le Mouvement Tilt pour partir, de mars à avril, à la rencontre d’une quinzaine d’associations de toutes tailles et de tous secteurs, en sillonnant les routes de France en van."
     },
     {

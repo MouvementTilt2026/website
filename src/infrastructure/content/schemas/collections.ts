@@ -2,20 +2,22 @@ import { reference, type SchemaContext } from 'astro:content';
 import { z } from 'astro/zod';
 import { dimensions, levers, territories, themes } from '../../../domain/atlas/association';
 import { callToAction, pageBlocks } from './blocks';
-import { href, optionalPicture, optionalText, picture, text } from './fields';
+import {
+  describedPicture,
+  href,
+  optionalPicture,
+  optionalText,
+  picture,
+  seo,
+  text,
+} from './fields';
 
 const order = z.number().int().nonnegative();
 
 export const page = ({ image }: SchemaContext) =>
   z.strictObject({
     title: text,
-    seo: z
-      .strictObject({
-        title: optionalText,
-        description: optionalText,
-        ...optionalPicture(image, 'image'),
-      })
-      .optional(),
+    seo: seo(image),
     blocks: z.array(pageBlocks(image)),
   });
 
@@ -26,7 +28,8 @@ export const post = ({ image }: SchemaContext) =>
     createdAt: z.coerce.date(),
     publishedAt: z.coerce.date(),
     draft: z.boolean().default(false),
-    ...picture(image, 'thumbnail'),
+    ...describedPicture(image, 'thumbnail'),
+    seo: seo(image),
     tags: z.array(reference('postTags')).default([]),
     blocks: z.array(
       z.discriminatedUnion('type', [
@@ -34,7 +37,7 @@ export const post = ({ image }: SchemaContext) =>
         z.strictObject({
           type: z.literal('image'),
           caption: optionalText,
-          ...optionalPicture(image, 'image'),
+          ...describedPicture(image, 'image'),
         }),
       ]),
     ),
@@ -120,6 +123,7 @@ export const resource = z.strictObject({
   seoText: optionalText,
   mainLevel: z.boolean(),
   order,
+  children: z.array(reference('resources')).default([]),
   links: z
     .array(
       z.strictObject({
