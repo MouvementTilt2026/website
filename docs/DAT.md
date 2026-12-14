@@ -121,3 +121,19 @@ Page statique unique : fiches, pratiques, ressources et démarche sont dans le H
 - Associations et pratiques : `src/content/atlas/`, éditables dans l’administration. Le point sur la carte vient de la latitude et de la longitude.
 - Documents à télécharger : `public/atlas/`, remplacés à la main en gardant le même nom de fichier.
 - Le CSV (`/atlas/Pratiques-Tilt.csv`) est produit à la construction du site ; les cellules commençant par `=`, `+`, `-` ou `@` sont neutralisées (formules de tableur).
+
+## Robust’Asso (`/robustasso/`)
+
+Application React montée par `src/pages/robustasso/_app/` (hors routage), qui assemble les trois couches :
+
+- règles : `src/domain/robustasso/` (catalogues de 35 risques et 45 leviers, scores, plan d’action, reprise des saisies) ;
+- contenu des fichiers Excel : `src/application/robustasso/` ;
+- navigateur (stockage local, écriture Excel) : `src/infrastructure/robustasso/` ;
+- écrans : `src/components/robustasso/`.
+
+Les réponses restent dans le navigateur, sous les mêmes clés qu’avant. Au changement d’adresse, l’ancienne page les transmet dans le fragment `#transfer=…` (jamais envoyé à un serveur) ; elles sont validées, puis importées seulement si le navigateur n’a encore aucune saisie.
+
+| Librairie | Rôle | Remarque |
+|---|---|---|
+| React, Recharts, lucide-react | écrans, graphiques, icônes | chargés par cette seule page |
+| `write-excel-file` | export Excel | remplace `xlsx` 0.18.5, vulnérable |

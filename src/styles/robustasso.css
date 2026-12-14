@@ -1,0 +1,214 @@
+@import 'tailwindcss';
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-ext-400.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-ext-500.css';
+@import '@fontsource/poppins/latin-600.css';
+@import '@fontsource/poppins/latin-ext-600.css';
+@import '@fontsource/poppins/latin-700.css';
+@import '@fontsource/poppins/latin-ext-700.css';
+@import '@fontsource/poppins/latin-800.css';
+@import '@fontsource/poppins/latin-900.css';
+
+/* The former application used the Tailwind 3 palette, kept to stay identical. */
+@theme {
+  --font-sans: 'Poppins', sans-serif;
+  --color-fluo: #c3fd97;
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-800: #1e293b;
+  --color-orange-50: #fff7ed;
+  --color-orange-100: #ffedd5;
+  --color-red-50: #fef2f2;
+  --color-red-100: #fee2e2;
+  --color-red-200: #fecaca;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bfdbfe;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-green-100: #dcfce7;
+  --color-green-600: #16a34a;
+  --color-pink-100: #fce7f3;
+}
+
+@layer base {
+  * {
+    border-color: #e2e8f0;
+  }
+
+  body {
+    @apply bg-[#f6f7f9] font-sans text-[#182f2b];
+  }
+
+  button,
+  select {
+    @apply cursor-pointer;
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgb(0 0 0 / 8%);
+  border-radius: 10px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background-color: white !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    font-size: 11pt;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  @page {
+    size: A4;
+    margin: 18mm 15mm;
+  }
+  .bg-white,
+  .bg-slate-50,
+  .rounded-3xl,
+  .rounded-2xl,
+  section,
+  .space-y-4 > div,
+  .space-y-6 > div,
+  .space-y-8 > div,
+  .grid > div {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .print-lexique-compact .space-y-8 {
+    gap: 0.25rem !important;
+  }
+  .print-lexique-compact .space-y-4 {
+    gap: 0.15rem !important;
+  }
+  .print-lexique-compact .p-3 {
+    padding: 0.15rem 0.5rem !important;
+  }
+  .print-lexique-compact .text-sm {
+    font-size: 8pt !important;
+    line-height: 1.2 !important;
+  }
+  .print-lexique-compact .text-xs,
+  .print-lexique-compact .text-\[10px\] {
+    font-size: 7pt !important;
+    line-height: 1.1 !important;
+  }
+  .print-lexique-compact .mb-4,
+  .print-lexique-compact .mt-4,
+  .print-lexique-compact .pt-6 {
+    margin-bottom: 0.15rem !important;
+    margin-top: 0.15rem !important;
+    padding-top: 0.15rem !important;
+  }
+  .print-lexique-compact .p-4,
+  .print-lexique-compact .md\:p-6 {
+    padding: 0.35rem 0.5rem !important;
+  }
+  .print-lexique-compact .gap-8 {
+    gap: 0.35rem !important;
+  }
+  .print-lexique-compact .gap-4 {
+    gap: 0.25rem !important;
+  }
+  .print-lexique-compact h4 {
+    font-size: 9pt !important;
+    margin-bottom: 0.1rem !important;
+  }
+  .print-lexique-compact .italic {
+    display: none !important;
+  }
+  .recharts-responsive-container,
+  .recharts-wrapper,
+  .recharts-surface {
+    max-width: 100% !important;
+  }
+
+  .print-category-break {
+    page-break-before: always;
+  }
+  .print-risk-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 0.3rem !important;
+    padding: 0.4rem 0.6rem !important;
+  }
+  .print-risk-card .text-lg,
+  .print-risk-card .md\:text-2xl {
+    font-size: 10pt !important;
+  }
+  .print-risk-card .space-y-10 {
+    gap: 0.2rem !important;
+  }
+  .print-risk-card .gap-10 {
+    gap: 0.3rem !important;
+  }
+  .print-risk-card .mb-8 {
+    margin-bottom: 0.2rem !important;
+  }
+  .print-risk-card .pt-6 {
+    padding-top: 0.2rem !important;
+  }
+  .print-risk-card .p-4,
+  .print-risk-card .md\:p-6,
+  .print-risk-card .md\:p-8,
+  .print-risk-card .p-8 {
+    padding: 0.3rem 0.5rem !important;
+  }
+  .print-risk-card .min-h-\[2\.5rem\] {
+    min-height: 0 !important;
+    display: none !important;
+  }
+  .print-risk-card .mt-3 {
+    margin-top: 0.1rem !important;
+  }
+  .print-risk-card .text-3xl {
+    font-size: 14pt !important;
+  }
+  main {
+    margin-left: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .max-w-4xl,
+  .max-w-6xl,
+  .max-w-7xl {
+    max-width: 100% !important;
+  }
+  .print-footer {
+    display: block !important;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+}

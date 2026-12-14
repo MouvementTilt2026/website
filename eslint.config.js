@@ -1,6 +1,7 @@
 import js from '@eslint/js';
 import { defineConfig } from 'eslint/config';
 import astro from 'eslint-plugin-astro';
+import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import ts from 'typescript-eslint';
 
@@ -32,6 +33,12 @@ export default defineConfig(
   {
     files: ['src/**'],
     rules: { 'max-lines': ['error', { max: 200, skipBlankLines: true }] },
+  },
+  { files: ['src/domain/**/*-catalog.ts'], rules: { 'max-lines': 'off' } },
+  {
+    files: ['**/*.tsx'],
+    plugins: { 'react-hooks': reactHooks },
+    rules: reactHooks.configs.flat.recommended.rules,
   },
   boundary(
     ['src/domain/**'],

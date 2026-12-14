@@ -1,0 +1,36 @@
+---
+import programmeLead from '../../assets/robustasso/team-2.webp';
+import trainer from '../../assets/robustasso/team-3.webp';
+import icon from '../../assets/robustasso/logo-icon.webp';
+import logo from '../../assets/robustasso/logo-mouvement-tilt.webp';
+import founder from '../../assets/robustasso/team-1.webp';
+import RobustAssoLayout from '../../layouts/RobustAssoLayout.astro';
+import { withBase } from '../../domain/url/with-base';
+
+const images = {
+  icon: icon.src,
+  logo: logo.src,
+  founder: founder.src,
+  programmeLead: programmeLead.src,
+  trainer: trainer.src,
+};
+const address = new URL(withBase(import.meta.env.BASE_URL, '/robustasso'), Astro.site);
+const source = `${address.host}${address.pathname}`;
+---
+
+<RobustAssoLayout
+  title="Robust'Asso - Mouvement Tilt"
+  description="Outil d'auto-diagnostic de robustesse pour les associations et fondations - Mouvement Tilt"
+>
+  <div id="app" data-props={JSON.stringify({ images, source })}></div>
+  <noscript>
+    <main class="p-8">
+      <h1>Robust'Asso</h1>
+      <p>Cet outil a besoin de JavaScript pour fonctionner.</p>
+    </main>
+  </noscript>
+</RobustAssoLayout>
+
+<script>
+  import './_app/mount';
+</script>
