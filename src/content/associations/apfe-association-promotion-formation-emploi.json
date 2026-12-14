@@ -1,5 +1,6 @@
 {
   "name": "APFE (Association Promotion Formation Emploi)",
+  "order": 2,
   "summary": "# Insertion Pro\n# Economie Circulaire",
   "website": "https://apfe.fr",
   "image": "/src/assets/uploads/logo-apfe-fond-blanc.webp"

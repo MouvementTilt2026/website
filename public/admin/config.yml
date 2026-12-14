@@ -109,6 +109,7 @@ collections:
             widget: string
             required: false
             hint: Décrire l’image ; laisser vide si elle est purement décorative
+        collapsed: true
       - name: blocks
         label: Contenu
         widget: list
@@ -134,6 +135,7 @@ collections:
                 widget: string
                 hint: Décrire en une phrase ce que montre l’image (lu aux personnes aveugles)
         hint: La page est composée de blocs, affichés dans cet ordre
+        collapsed: true
     description: Les articles du blog. Un brouillon n’est pas visible sur le site.
   - name: postTags
     label: 'Thèmes d’actualité'
@@ -195,6 +197,7 @@ collections:
             widget: string
             required: false
             hint: Décrire l’image ; laisser vide si elle est purement décorative
+        collapsed: true
       - name: blocks
         label: Blocs
         widget: list
@@ -263,6 +266,7 @@ collections:
                       - { label: Contour, value: borderAcide }
                     hint: Couleur du bouton
                 hint: Bouton affiché sous le texte
+                collapsed: true
               - name: image
                 label: Première image
                 widget: image
@@ -328,6 +332,7 @@ collections:
                     required: false
                     hint: 'Laisser vide : le pictogramme est décoratif'
                 hint: Ajouter, déplacer ou supprimer des cartes
+                collapsed: true
           - name: heroMovement
             label: Bannière « Se mettre en mouvement »
             fields:
@@ -389,6 +394,7 @@ collections:
                     required: false
                     hint: 'Laisser vide : le pictogramme est décoratif'
                 hint: Ajouter, déplacer ou supprimer des cartes
+                collapsed: true
           - name: accordion
             label: Accordéon
             fields:
@@ -427,6 +433,7 @@ collections:
                     required: false
                     hint: 'Laisser vide : le pictogramme est décoratif'
                 hint: Ajouter, déplacer ou supprimer des cartes
+                collapsed: true
           - name: offers
             label: Offres
             fields:
@@ -504,6 +511,7 @@ collections:
                           - { label: Contour, value: borderAcide }
                         hint: Couleur du bouton
                     hint: Bouton affiché sous le texte
+                    collapsed: true
                   - name: illustration
                     label: Illustration
                     widget: image
@@ -515,6 +523,7 @@ collections:
                     required: false
                     hint: Décrire l’image ; laisser vide si elle est purement décorative
                 hint: Ajouter, déplacer ou supprimer des cartes
+                collapsed: true
           - name: cards
             label: Cartes illustrées
             fields:
@@ -578,6 +587,7 @@ collections:
                     required: false
                     hint: Décrire l’image ; laisser vide si elle est purement décorative
                 hint: Ajouter, déplacer ou supprimer des cartes
+                collapsed: true
           - name: richCards
             label: Cartes de texte
             fields:
@@ -616,6 +626,7 @@ collections:
                     required: false
                     hint: 'Laisser vide : le pictogramme est décoratif'
                 hint: Ajouter, déplacer ou supprimer des cartes
+                collapsed: true
           - name: verticalList
             label: Liste verticale
             fields:
@@ -654,6 +665,7 @@ collections:
                     required: false
                     hint: 'Laisser vide : le pictogramme est décoratif'
                 hint: Ajouter, déplacer ou supprimer des cartes
+                collapsed: true
               - name: image
                 label: Image
                 widget: image
@@ -705,6 +717,7 @@ collections:
                     required: false
                     hint: 'Laisser vide : le pictogramme est décoratif'
                 hint: Ajouter, déplacer ou supprimer des cartes
+                collapsed: true
           - name: columnList
             label: Liste en colonnes
             fields:
@@ -743,6 +756,7 @@ collections:
                     required: false
                     hint: 'Laisser vide : le pictogramme est décoratif'
                 hint: Ajouter, déplacer ou supprimer des cartes
+                collapsed: true
           - name: team
             label: Équipe
             fields:
@@ -781,7 +795,9 @@ collections:
                         required: false
                         hint: 'Facultatif : sans texte, le nom est lu'
                     hint: Les personnes du groupe
+                    collapsed: true
                 hint: Une équipe par groupe
+                collapsed: true
           - name: testimonials
             label: Témoignages
             fields:
@@ -818,6 +834,7 @@ collections:
                     required: false
                     hint: 'Facultatif : sans texte, le nom est lu'
                 hint: Un bloc par témoignage
+                collapsed: true
           - name: partners
             label: Partenaires
             fields:
@@ -842,6 +859,7 @@ collections:
                     required: false
                     hint: 'Facultatif : sans texte, le nom est lu'
                 hint: Un bloc par partenaire
+                collapsed: true
           - name: logos
             label: Logos
             fields:
@@ -875,6 +893,7 @@ collections:
                     required: false
                     hint: 'Facultatif : sans texte, le nom est lu'
                 hint: Un bloc par logo
+                collapsed: true
           - name: companies
             label: Associations accompagnées
             fields:
@@ -942,6 +961,7 @@ collections:
                       - { label: Contour, value: borderAcide }
                     hint: Couleur du bouton
                 hint: Un ou plusieurs boutons
+                collapsed: true
           - name: linkBanner
             label: Bandeau de liens
             fields:
@@ -970,6 +990,7 @@ collections:
                     required: false
                     hint: 'Laisser vide : le pictogramme est décoratif'
                 hint: Ajouter, déplacer ou supprimer des liens
+                collapsed: true
           - name: manifesto
             label: Manifeste
             fields:
@@ -996,6 +1017,7 @@ collections:
                       - { label: Contour, value: borderAcide }
                     hint: Couleur du bouton
                 hint: Bouton affiché sous le texte
+                collapsed: true
               - name: image
                 label: Image
                 widget: image
@@ -1031,6 +1053,7 @@ collections:
                     widget: string
                     hint: Décrire en une phrase ce que montre l’image (lu aux personnes aveugles)
                 hint: Une entrée par ligne, dans l’ordre d’affichage
+                collapsed: true
           - name: video
             label: Vidéo
             fields:
@@ -1062,6 +1085,7 @@ collections:
                   - { label: Chemin, value: path }
                 hint: Dessin ajouté en arrière-plan
         hint: La page est composée de blocs, affichés dans cet ordre
+        collapsed: true
     description: Les pages du site et leurs blocs.
   - name: sections
     label: 'Textes de rubriques'
@@ -1091,6 +1115,7 @@ collections:
                 widget: text
                 required: false
                 hint: Résumé affiché par les moteurs de recherche ; 160 caractères au plus
+            collapsed: true
       - name: atlasApproach
         label: 'Atlas : démarche'
         file: src/content/settings/atlas-approach.json
@@ -1100,6 +1125,7 @@ collections:
             widget: list
             hint: La genèse du projet, un paragraphe par ligne
             field: { name: paragraph, label: Paragraphe, widget: text, hint: Texte affiché }
+            collapsed: true
       - name: accessibility
         label: Page « Accessibilité »
         file: src/content/settings/accessibility.json
@@ -1131,6 +1157,7 @@ collections:
                   required: false,
                   hint: Résumé affiché par les moteurs de recherche,
                 }
+            collapsed: true
       - name: postPage
         label: Bas des articles
         file: src/content/settings/post-page.json
@@ -1181,7 +1208,9 @@ collections:
                       - { label: Contour, value: borderAcide }
                     hint: Couleur du bouton
                 hint: Un ou plusieurs boutons
+                collapsed: true
             hint: Encadré affiché sous chaque article
+            collapsed: true
       - name: membersPage
         label: Page des membres
         file: src/content/settings/members-page.json
@@ -1243,6 +1272,7 @@ collections:
                 widget: text
                 required: false
                 hint: Résumé affiché par les moteurs de recherche ; 160 caractères au plus
+            collapsed: true
   - name: navigation
     label: 'Menus et bandeau'
     icon: menu
@@ -1274,7 +1304,9 @@ collections:
                     widget: string
                     hint: 'Page du site (exemple : /blog) ou adresse complète commençant par https://'
                 hint: Ajouter, déplacer ou supprimer des liens
+                collapsed: true
             hint: Une entrée par ligne, dans l’ordre d’affichage
+            collapsed: true
       - name: footer
         label: Pied de page
         file: src/content/settings/footer.json
@@ -1305,6 +1337,7 @@ collections:
                 widget: string
                 hint: Adresse complète, commençant par https://
             hint: Icônes affichées en bas de chaque page
+            collapsed: true
           - name: columns
             label: Colonnes de liens (deux)
             widget: list
@@ -1319,9 +1352,11 @@ collections:
                     widget: string
                     hint: 'Page du site (exemple : /blog) ou adresse complète commençant par https://'
                 hint: Ajouter, déplacer ou supprimer des liens
+                collapsed: true
             min: 2
             max: 2
             hint: Deux colonnes de liens
+            collapsed: true
       - name: banner
         label: Bandeau philanthropie
         file: src/content/settings/banner.json
@@ -1353,6 +1388,7 @@ collections:
                   - { label: Contour, value: borderAcide }
                 hint: Couleur du bouton
             hint: Bouton affiché sous le texte
+            collapsed: true
   - { divider: true }
   - name: members
     label: 'Membres'
@@ -1427,6 +1463,7 @@ collections:
     create: true
     slug: '{{name}}'
     identifier_field: name
+    reorder: true
     fields:
       - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
       - name: summary
@@ -1507,6 +1544,7 @@ collections:
         label: Secteurs
         widget: list
         hint: Un secteur par ligne ; reprendre exactement les intitulés déjà utilisés
+        collapsed: true
       - name: territories
         label: Territoire
         widget: select
@@ -1639,6 +1677,7 @@ collections:
             hint: Facultatif
           - { name: text, label: Description, widget: text, hint: Texte affiché dans ce bloc }
         hint: Les pratiques présentées sur la fiche
+        collapsed: true
     description: Les associations présentées dans l’Atlas.
   - name: atlasContributors
     label: 'Atlas : auteurs'
@@ -1765,6 +1804,7 @@ collections:
             multiple: true
             hint: Une ou plusieurs thématiques
         hint: Ajouter, déplacer ou supprimer des liens
+        collapsed: true
     description: Ces contenus sont conservés mais n’apparaissent sur aucune page.
   - name: resourceTags
     label: 'Thèmes ressources'
@@ -1822,6 +1862,7 @@ collections:
                 widget: text
                 required: false
                 hint: Résumé affiché par les moteurs de recherche ; 160 caractères au plus
+            collapsed: true
   - { divider: true }
   - name: settings
     label: 'Réglages'

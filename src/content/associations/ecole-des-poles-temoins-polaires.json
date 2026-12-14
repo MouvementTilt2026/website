@@ -1,5 +1,6 @@
 {
   "name": "École des pôles & Témoins Polaires",
+  "order": 6,
   "summary": "# Éducation Climat\n# Expédition Scientifique",
   "website": "https://ecoledespoles.fr/",
   "image": "/src/assets/uploads/logo-l-ecoledes-poles.webp"

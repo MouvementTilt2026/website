@@ -65,6 +65,7 @@ export const member = ({ image }: SchemaContext) =>
 export const association = ({ image }: SchemaContext) =>
   z.strictObject({
     name: text,
+    order: order.optional(),
     summary: optionalText,
     website: href.optional(),
     ...optionalPicture(image, 'image'),

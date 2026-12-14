@@ -1,5 +1,6 @@
 {
   "name": "Campus de la Transition",
+  "order": 5,
   "summary": "# Education \n# Environnement",
   "website": "https://campus-transition.org/",
   "image": "/src/assets/uploads/design-sans-titre-4.svg"

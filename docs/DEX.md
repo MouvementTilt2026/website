@@ -44,7 +44,7 @@ Si GitHub indique que le jeton attend une validation, un responsable de l’orga
 - Départ d’une personne : retirer son accès au dépôt.
 
 ## Ranger les contenus
-- Membres, types de membres, fiches et auteurs de l’Atlas, équipe Robust’Asso, thèmes et ressources : ouvrir la rubrique, cliquer « Réorganiser », glisser les lignes (ou utiliser les flèches), puis « Terminé ». L’ordre affiché est celui du site.
+- Membres, associations, types de membres, fiches et auteurs de l’Atlas, équipe Robust’Asso, thèmes et ressources : ouvrir la rubrique, cliquer « Réorganiser », glisser les lignes (ou utiliser les flèches), puis « Terminé ». L’ordre affiché est celui du site, sauf pour les associations : sur la page d’un membre, leur ordre se règle dans la fiche de ce membre.
 - Une nouvelle fiche se place en fin de liste.
 - Les actualités se classent par leur « date de création », la plus récente en premier : changer la date pour déplacer un article.
 

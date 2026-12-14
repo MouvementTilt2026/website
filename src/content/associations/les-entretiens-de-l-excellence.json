@@ -1,5 +1,6 @@
 {
   "name": "Les Entretiens de l'Excellence",
+  "order": 22,
   "summary": "# Formation et Insertion pro\n# Développement économique local",
   "website": "https://lesentretiens.org/",
   "image": "/src/assets/uploads/ee-logotype.webp"

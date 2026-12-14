@@ -1,5 +1,6 @@
 {
   "name": "For my Planet",
+  "order": 11,
   "summary": "#Jeunesse Et Écologie\n#Citoyenneté Active",
   "website": "http://www.formyplanet.fr/",
   "image": "/src/assets/uploads/logo-for-my-planet.webp"

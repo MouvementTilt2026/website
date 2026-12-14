@@ -21,15 +21,18 @@ export const mapCollections = (source, { picture, richText }, references) => {
   const { associationSlug, memberTagSlug, resourceTagSlug } = references;
 
   return {
-    associations: source.associations.map((item) => [
-      associationSlug(item),
-      compact({
-        name: item.name,
-        summary: item.shortDescription,
-        website: normalizeUrl(item.website),
-        ...picture('image', item.image),
-      }),
-    ]),
+    associations: source.associations
+      .toSorted((a, b) => a.name.localeCompare(b.name, 'fr'))
+      .map((item, index) => [
+        associationSlug(item),
+        compact({
+          name: item.name,
+          order: index + 1,
+          summary: item.shortDescription,
+          website: normalizeUrl(item.website),
+          ...picture('image', item.image),
+        }),
+      ]),
     'member-tags': source.memberTags.map((item, order) => [
       memberTagSlug(item),
       compact({

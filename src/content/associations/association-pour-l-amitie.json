@@ -1,5 +1,6 @@
 {
   "name": "Association pour l’Amitié",
+  "order": 3,
   "summary": "# Collocation solidaire \n# Accompagnement social",
   "website": "https://associationpourlamitie.com/",
   "image": "/src/assets/uploads/asso-amitie-logo-1.webp"

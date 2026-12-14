@@ -1,5 +1,6 @@
 {
   "name": "Action Education",
+  "order": 1,
   "summary": "# Éducation\n# Développement international",
   "website": "https://action-education.org/",
   "image": "/src/assets/uploads/logo-action-education.webp"

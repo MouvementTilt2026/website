@@ -1,5 +1,6 @@
 {
   "name": "Veni Verdi",
+  "order": 31,
   "summary": "# Agriculture Urbaine\n# Poximité, social & pédagogie",
   "website": "https://www.veniverdi.fr",
   "image": "/src/assets/uploads/logo-veni-verdi.webp"

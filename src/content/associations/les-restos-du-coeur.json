@@ -1,5 +1,6 @@
 {
   "name": "Les Restos du Coeur",
+  "order": 23,
   "summary": "# Social & Caritatif\n# Alimentation Saine et Durable",
   "website": "https://www.restosducoeur.org/",
   "image": "/src/assets/uploads/logo-rdc-badge-blanc.webp"

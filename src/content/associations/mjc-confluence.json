@@ -1,5 +1,6 @@
 {
   "name": "MJC Confluence",
+  "order": 25,
   "summary": "# Education \n# Jeunesse \n# Culture",
   "website": "https://www.mjc-confluence.fr/",
   "image": "/src/assets/uploads/logo-mjc-confluence-2020-rvb-ok.webp"
