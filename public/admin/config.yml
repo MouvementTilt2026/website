@@ -5,6 +5,7 @@ public_folder: /src/assets/uploads
 locale: fr
 output: { omit_empty_optional_fields: true }
 media_libraries:
+  stock_assets: { providers: [] }
   default:
     config:
       transformations:

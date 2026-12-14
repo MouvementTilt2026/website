@@ -27,7 +27,7 @@ Statuts : ✅ validé · 🟡 à valider · 🔨 en cours · ✔️ livré
 | [T13](T13-notification.md) | Notification de mise en ligne | Administration | T02, T11 | ✔️ livré |
 | [T14](T14-accessibilite.md) | Accessibilité RGAA | Qualité | T06–T10 | ✅ validé |
 | [T15](T15-seo.md) | Référencement | Qualité | T06–T10 | ✅ validé |
-| [T16](T16-securite.md) | Sécurité | Qualité | T06–T11 | ✅ validé |
+| [T16](T16-securite.md) | Sécurité | Qualité | T06–T11 | 🟡 en partie |
 | [T17](T17-tests.md) | Tests et performance | Qualité | T06–T10 | ✅ validé |
 | [T18](T18-conformite.md) | Recette de conformité | Production | T06–T17 | ✅ validé |
 | [T19](T19-bascule.md) | Bascule en production | Production | T18 | ✅ validé |

@@ -78,10 +78,22 @@ Hors périmètre, restent des liens externes : `ressources.`, `tilters.`, LearnW
 
 ## 6. Sécurité
 
-**Domaines tiers autorisés** : `www.youtube-nocookie.com` (vidéos, seulement après un clic).
+**Domaines tiers autorisés**
+
+| Domaine | Où | Pourquoi |
+|---|---|---|
+| `www.youtube-nocookie.com` | Site | Vidéos, seulement après un clic |
+| `api.github.com`, `*.githubusercontent.com` | `/admin` | Lire et écrire le contenu, état de la mise en ligne |
+| `unpkg.com` | `/admin` | Traductions et modules que Sveltia charge à la demande (conversion d’image, etc.) |
+| `cdn.jsdelivr.net` | `/admin` | Polices de Sveltia |
+| `www.githubstatus.com` | `/admin` | Signaler une panne de GitHub |
+
+Le site public ne charge rien d’ailleurs. `/admin` dépend de `unpkg.com` pour exécuter du code : un risque propre à Sveltia, accepté tant que ces modules ne sont pas tous hébergeables. Le jeton de connexion est gardé par le navigateur pour l’adresse du site : d’où une CSP sans script en ligne sur le site public.
+
+Les fichiers SVG envoyés par un éditeur sont publiés tels quels : n’envoyer que des SVG de confiance.
 
 - Aucun serveur applicatif, base de données ni secret en production. Le seul secret de la CI est la police (§ 3).
-- CSP posée en `<meta>` par Astro (`astro.config.mjs`), sauf sur `/admin` (ticket T16).
+- CSP posée en `<meta>` : par Astro (`astro.config.mjs`) pour le site, à la main dans `public/admin/index.html` pour l’administration.
 - **Limite de GitHub Pages** : pas d'en-têtes HTTP personnalisés. `frame-ancestors`, `X-Frame-Options`, `Permissions-Policy` ne peuvent pas être posés. Les obtenir demanderait un intermédiaire (ex. Cloudflare).
 - Écriture du contenu : droits GitHub. La double authentification est à exiger sur l'organisation.
 - Connexion à `/admin` par jeton personnel limité au dépôt (guide dans le DEX).

@@ -21,6 +21,7 @@ export default defineConfig(
       'dist/',
       '.astro/',
       'public/admin/sveltia-cms.js',
+      'public/admin/chunks/',
       'playwright-report/',
       'test-results/',
     ],

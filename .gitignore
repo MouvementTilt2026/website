@@ -9,5 +9,6 @@ playwright-report/
 !.env.example
 .claude/settings.local.json
 public/admin/sveltia-cms.js
+public/admin/chunks/
 # Licensed font, provided by the ES_REBOND_FONT_BASE64 secret
 src/assets/fonts/*.woff
