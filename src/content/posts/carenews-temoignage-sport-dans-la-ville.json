@@ -5,7 +5,9 @@
   "draft": false,
   "thumbnail": "/src/assets/uploads/image-sport-dans-la-ville.webp",
   "thumbnailAlt": "Un atelier de permaculture avec des jeunes autour de paniers de fruits",
-  "tags": ["temoignages"],
+  "tags": [
+    "temoignages"
+  ],
   "blocks": [
     {
       "type": "image",

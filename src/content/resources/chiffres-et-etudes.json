@@ -10,21 +10,28 @@
       "source": "Statistiques Développement Durable",
       "description": "Le portail du Service des données et études statistiques (SDES) propose un accès libre à des indicateurs, études et séries statistiques sur les grands enjeux environnementaux, économiques et sociaux liés à la transition écologique : climat, biodiversité, énergie, mobilité, consommation, territoires…\n\n<br>\n\nCette ressource constitue une base fiable pour fonder ses démarches sur des données actualisées et objectivées, utiles à la fois pour le diagnostic, l’évaluation d’impact, la sensibilisation ou la construction de plaidoyers. Indispensable pour toute structure souhaitant appuyer ses actions sur des faits et des chiffres solides.",
       "url": "https://www.statistiques.developpement-durable.gouv.fr/",
-      "tags": ["multi-media"]
+      "tags": [
+        "multi-media"
+      ]
     },
     {
       "name": "Les associations face à la transition écologique",
       "source": "Recherche & Solidarité",
       "description": "Cette étude explore la manière dont les associations abordent la transition écologique. Elle met en lumière les freins rencontrés, tels que le manque de ressources, de compétences spécifiques ou de temps, ainsi que les leviers d’action, comme l’engagement des bénévoles, les partenariats locaux et l’accès à des outils adaptés. L’analyse souligne également les dynamiques en cours, avec une prise de conscience croissante de l’importance d’intégrer les enjeux environnementaux dans les missions associatives.\n\n<br>\n\nEn offrant des repères concrets, cette étude vise à accompagner les associations dans leur transformation écologique. Elle propose des pistes pour renforcer leur capacité d’action, favoriser les synergies entre acteurs et inscrire durablement la transition écologique au cœur de leurs projets.",
       "url": "https://recherches-solidarites.org/blog/2024/11/04/les_associations_face_a_la_transition_ecologique/",
-      "tags": ["textes"]
+      "tags": [
+        "textes"
+      ]
     },
     {
       "name": "Mobiliser le monde associatif dans la transition écologique",
       "source": "Haut Conseil de la Vie Associative",
       "description": "Le Haut Conseil à la Vie Associative propose, à travers ce rapport, une analyse approfondie du rôle que peuvent jouer les associations face aux défis environnementaux. Il dresse un état des lieux des engagements existants, identifie les freins et formule des recommandations pour accompagner le secteur dans une transformation écologique à la hauteur des enjeux.\n\n<br>\n\nCe document constitue une ressource stratégique pour les acteurs associatifs, les pouvoirs publics et les partenaires souhaitant renforcer l’articulation entre action citoyenne et transition écologique. Il éclaire les leviers d’action à mobiliser pour faire des associations des moteurs de changement durable",
       "url": "https://www.associations.gouv.fr/rapport-du-haut-conseil-a-la-vie-associative-sur-la-transition-ecologique.html",
-      "tags": ["textes", "sensibilisation"]
+      "tags": [
+        "textes",
+        "sensibilisation"
+      ]
     }
   ]
 }

@@ -114,6 +114,7 @@ export type PageBlock =
   | { type: 'timeline'; title: string; entries: TimelineEntry[] }
   | {
       type: 'video';
+      poster?: ImageAsset | undefined;
       title: string;
       text?: string | undefined;
       url: string;

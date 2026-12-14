@@ -6,5 +6,8 @@
   "joinedYear": "2026",
   "order": 1,
   "logo": "/src/assets/uploads/logo-assemble-fond-rouge-1.webp",
-  "tags": ["mecenat-de-competences", "membre-ardoise"]
+  "tags": [
+    "mecenat-de-competences",
+    "membre-ardoise"
+  ]
 }

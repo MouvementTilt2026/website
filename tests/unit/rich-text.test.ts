@@ -14,6 +14,10 @@ describe('renderMarkdown', () => {
     expect(renderMarkdown('[Blog](/blog)', '/website/')).toContain('href="/website/blog"');
   });
 
+  it('does not turn indented lines into a code block', () => {
+    expect(renderMarkdown('\t• Premier\n\n\t• Second', '/')).not.toContain('<code>');
+  });
+
   it('keeps level 1 for the page title', () => {
     expect(renderMarkdown('# A', '/')).toContain('<h2>A</h2>');
   });

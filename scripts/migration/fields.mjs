@@ -18,5 +18,5 @@ export const createFields = (media) => {
     return compact({ label: button.title?.trim(), href, style: button.layout });
   };
 
-  return { image, picture, richText, link };
+  return { image, picture, poster: media.registerPoster, richText, link };
 };

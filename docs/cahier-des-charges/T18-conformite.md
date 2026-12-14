@@ -8,3 +8,7 @@
 
 ## Critères d'acceptation
 - [ ] Rapport validé ; aucun écart non expliqué
+
+## Réalisé
+- Recette en local : rapport dans `docs/recette.md`.
+- Reste à faire : la même comparaison sur l'adresse de recette (après T02) et la validation du rapport.

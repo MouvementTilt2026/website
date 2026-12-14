@@ -9,21 +9,29 @@
       "source": "INR - Numérique Responsable",
       "description": "Ce guide de l’Institut du Numérique Responsable recense une série de bonnes pratiques concrètes pour réduire l’impact environnemental et social du numérique. Il aborde l’ensemble du cycle de vie des équipements et des services numériques – de l’achat à la fin de vie – tout en intégrant des enjeux d’accessibilité, de sobriété et d’inclusion.\n\n<br>\n\nAccessible, actionnable et régulièrement mis à jour, ce guide s’adresse à toutes les structures souhaitant engager une démarche de numérique responsable, quelle que soit leur taille ou leur niveau de maturité. Un outil de référence pour repenser ses usages numériques dans une logique éthique, durable et efficace.",
       "url": "https://institutnr.org/guide-bonnes-pratiques-nr",
-      "tags": ["textes", "infographies"]
+      "tags": [
+        "textes",
+        "infographies"
+      ]
     },
     {
       "name": "Visualisez l’empreinte carbone de vos activités",
       "source": "ADEME - Impact CO2",
       "description": "Impact CO₂ est une plateforme pédagogique qui permet de comprendre et visualiser les ordres de grandeur des émissions de gaz à effet de serre liées aux activités humaines. Grâce à des simulateurs simples et accessibles, elle aide à estimer l’impact carbone de la mobilité, de l’alimentation, de la consommation d’énergie ou encore du numérique.\n\n<br>\n\nCette ressource est idéale pour sensibiliser, animer des ateliers ou accompagner une première démarche climat au sein d’une structure. Elle permet d’illustrer concrètement les enjeux de la transition écologique, en rendant les données scientifiques plus parlantes et directement actionnables.",
       "url": "https://impactco2.fr/",
-      "tags": ["mesure", "plan-d-action"]
+      "tags": [
+        "mesure",
+        "plan-d-action"
+      ]
     },
     {
       "name": "Les 5 étapes pour construire un plan de mobilité efficace",
       "source": "Déclic Mobilité",
       "description": "Déclic Mobilités propose une méthode simple et structurée pour mettre en place un plan de mobilité adapté à votre organisation. En cinq étapes clés – de la gouvernance au suivi – cette démarche permet d’initier des actions concrètes pour améliorer les déplacements professionnels, encourager des modes de transport durables et réduire l’empreinte carbone.\n\n<br>\n\nPensé pour les structures de toutes tailles, ce guide s’appuie sur des outils pédagogiques accessibles, dont une courte vidéo explicative et un support téléchargeable. Il constitue un point de départ idéal pour initier une réflexion collective sur la mobilité et intégrer pleinement cet enjeu dans votre stratégie de transition écologique.",
       "url": "https://www.declic-mobilites.org/outils-de-la-mobilite/methodologie-pdm/310-les-5-etapes-d-un-plan-de-mobilite-en-3-minutes-30-chrono",
-      "tags": ["plan-d-action"]
+      "tags": [
+        "plan-d-action"
+      ]
     },
     {
       "name": "Des conseils concrets pour agir au quotidien en faveur de la transition écologique",

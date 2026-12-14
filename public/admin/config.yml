@@ -72,6 +72,28 @@ collections:
             widget: text
             required: false
             hint: Résumé affiché par les moteurs de recherche ; 160 caractères au plus
+          - name: video
+            label: Vidéo YouTube
+            fields:
+              - {
+                  name: title,
+                  label: Titre de la vidéo,
+                  widget: string,
+                  hint: Lu par les lecteurs d’écran,
+                }
+              - {
+                  name: url,
+                  label: Adresse de la vidéo,
+                  widget: string,
+                  hint: 'Adresse YouTube, commençant par https://',
+                }
+              - {
+                  name: poster,
+                  label: Image d’aperçu,
+                  widget: image,
+                  required: false,
+                  hint: Image affichée avant de lancer la vidéo,
+                }
           - name: image
             label: Image de partage
             widget: image
@@ -1017,6 +1039,13 @@ collections:
                   widget: markdown,
                   required: false,
                   hint: Texte affiché dans ce bloc,
+                }
+              - {
+                  name: poster,
+                  label: Image d’aperçu,
+                  widget: image,
+                  required: false,
+                  hint: Image affichée avant de lancer la vidéo,
                 }
               - name: url
                 label: Adresse de la vidéo

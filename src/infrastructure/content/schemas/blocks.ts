@@ -153,6 +153,7 @@ const storyBlocks = (image: ImageField) => [
     ),
   }),
   block('video', {
+    poster: image().optional(),
     title: text,
     text: optionalText,
     url: href,

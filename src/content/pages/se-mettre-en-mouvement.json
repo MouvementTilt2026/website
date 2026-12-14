@@ -43,7 +43,8 @@
       "type": "video",
       "title": "Ce qui a fait Tilt entre nous ! Parole aux fondations membres",
       "url": "https://youtu.be/25bIS_V3qo8",
-      "decoration": "path"
+      "decoration": "path",
+      "poster": "/src/assets/uploads/video-25bis_v3qo8.webp"
     },
     {
       "type": "richCards",

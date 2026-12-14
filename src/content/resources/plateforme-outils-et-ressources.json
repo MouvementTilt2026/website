@@ -8,14 +8,20 @@
       "source": "GenAct",
       "description": "Créée et soutenue par le C3D, invite toutes celles et ceux qui souhaitent agir en ce sens et mettre en œuvre des projets concrets et devenir des GenActeurs.\n\n<br>\n\nGenAct s’appuie sur une plateforme de formation digitale, des contenus exclusifs apportés et créés par les acteurs pionniers et experts de la transition avec l’exigence régénérative.Ce sont aussi des événements, des projets qui concrétisent le « pouvoir d’agir » de chacun.e, partout dans les territoires.",
       "url": "https://www.genact.org/genact/",
-      "tags": ["sensibilisation"]
+      "tags": [
+        "sensibilisation"
+      ]
     },
     {
       "name": "Qualifier son modèle socio-économique",
       "source": "Modèle socio-économique",
       "description": "Ce parcours pédagogique en ligne accompagne les structures de l’intérêt général dans l’exploration et l’évolution de leur modèle socio-économique. À travers des vidéos, outils et témoignages, il permet de mieux articuler finalité sociale, gouvernance partagée et viabilité économique, en cohérence avec les valeurs de l’ESS et les Objectifs de Développement Durable.\n\n<br>\n\nAccessible gratuitement, ce parcours est conçu pour nourrir la réflexion stratégique, renforcer l’autonomie financière et soutenir les dynamiques de transformation. Une ressource précieuse pour les associations en quête de sens, d’impact et de résilience économique dans un monde en mutation.",
       "url": "https://modeles-socio-economiques.odd17.org/le-parcours-modeles-socio-economiques",
-      "tags": ["diagnostic-initial", "plan-d-action", "mesure"]
+      "tags": [
+        "diagnostic-initial",
+        "plan-d-action",
+        "mesure"
+      ]
     }
   ]
 }

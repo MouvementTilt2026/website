@@ -28,7 +28,18 @@ export const mapPages = (pages, { picture }, mapBlock) =>
     }),
   ]);
 
-export const mapPosts = (posts, { picture, richText }, draft) =>
+const EMBED = /<iframe\b[^>]*?\bsrc="([^"]+)"[^>]*>\s*<\/iframe>/;
+const SPACE_AROUND = /^\s+|\s+$/g;
+
+// Videos pasted as HTML code in the previous tool become video blocks.
+const textBlocks = (markdown, title, poster) =>
+  (markdown ?? '').split(EMBED).flatMap((part, index) => {
+    if (index % 2) return [compact({ type: 'video', title, url: part, poster: poster(part) })];
+    const text = part.replace(SPACE_AROUND, '');
+    return text ? [{ type: 'text', text }] : [];
+  });
+
+export const mapPosts = (posts, { picture, poster, richText }, draft) =>
   posts.map((post) => [
     post.slug,
     compact({
@@ -41,13 +52,15 @@ export const mapPosts = (posts, { picture, richText }, draft) =>
       tags: post.tags?.map((tag) => tag.slug),
       blocks: post.content
         .filter((block) => block.__component !== 'blog.image' || block.image)
-        .map((block) =>
+        .flatMap((block) =>
           block.__component === 'blog.image'
-            ? {
-                type: 'image',
-                ...compact({ ...picture('image', block.image), caption: block.text }),
-              }
-            : { type: 'text', ...compact({ text: richText(block.text) }) },
+            ? [
+                {
+                  type: 'image',
+                  ...compact({ ...picture('image', block.image), caption: block.text }),
+                },
+              ]
+            : textBlocks(richText(block.text), post.title, poster),
         ),
     }),
   ]);

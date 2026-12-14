@@ -6,5 +6,7 @@
   "joinedYear": "2025",
   "order": 14,
   "logo": "/src/assets/uploads/logo-derver.webp",
-  "tags": ["membre-ardoise"]
+  "tags": [
+    "membre-ardoise"
+  ]
 }

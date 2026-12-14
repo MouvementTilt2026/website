@@ -6,7 +6,10 @@
   "draft": false,
   "thumbnail": "/src/assets/uploads/banniere-blog-tilt.webp",
   "thumbnailAlt": "Logos de Climate House, du Mouvement Tilt, de JoinForces et du Centre français des fonds et fondations",
-  "tags": ["actualites", "etudes-et-publications"],
+  "tags": [
+    "actualites",
+    "etudes-et-publications"
+  ],
   "blocks": [
     {
       "type": "text",

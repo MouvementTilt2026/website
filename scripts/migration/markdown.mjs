@@ -27,7 +27,11 @@ const inlineAll = (children) => children.map(inline).join('');
 
 const plainText = (node) => node.text ?? node.children.map(plainText).join('');
 
-const lines = (text) => text.split('\n').map(escapeLineStart).join('\\\n');
+const lines = (text) =>
+  text
+    .split('\n')
+    .map((line) => escapeLineStart(line.trimStart()))
+    .join('\\\n');
 
 const listItems = (list, depth) => {
   let position = 0;

@@ -4,7 +4,12 @@
   "budgetTitle": "Mise à jour en cours... ",
   "percentage": 91,
   "rankTitle": "Chaque membre apporte sa pierre à l’édifice",
-  "ranks": ["membre-marbre", "membre-granite", "membre-ardoise", "membre-gres"],
+  "ranks": [
+    "membre-marbre",
+    "membre-granite",
+    "membre-ardoise",
+    "membre-gres"
+  ],
   "associationTitle": "Les associations en cordée avec ce membre",
   "associationText": "La cordée symbolise la relation privilégiée entre un mécène partenaire et les associations bénéficiaires qu’il accompagne tout au long du parcours proposé par le mouvement Tilt. À travers cette cordée, les mécènes contribuent à renforcer concrètement les capacités d’action et l’impact environnemental et sociétal des associations soutenues."
 }

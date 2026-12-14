@@ -5,7 +5,9 @@
   "draft": true,
   "thumbnail": "/src/assets/uploads/capture-d-ecran-2026-03-24-a-11-10-57.webp",
   "thumbnailAlt": "Affiche Tilt’Odyssée : cohorte 4, septembre 2026 à Lille, appel à manifestation d’intérêt",
-  "tags": ["actualites"],
+  "tags": [
+    "actualites"
+  ],
   "blocks": [
     {
       "type": "text",

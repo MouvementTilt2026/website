@@ -1,9 +1,11 @@
-import { copyFileSync, mkdirSync } from 'node:fs';
-import { extname, join } from 'node:path';
+import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
+import { extname, join, resolve } from 'node:path';
 import sharp from 'sharp';
 import { uniqueSlug } from './slug.mjs';
 
 const MAX_SIZE = 2560;
+const POSTERS = 'scripts/migration/posters';
+const YOUTUBE_ID = /(?:youtu\.be\/|watch\?v=|embed\/)([\w-]{11})/;
 
 export const createMediaLibrary = ({ sourceDir, targetDir, publicPath }) => {
   const taken = new Set();
@@ -20,8 +22,16 @@ export const createMediaLibrary = ({ sourceDir, targetDir, publicPath }) => {
     return `${publicPath}/${files.get(source)}`;
   };
 
+  const registerPoster = (url) => {
+    const id = YOUTUBE_ID.exec(url)?.[1];
+    const source = id && resolve(POSTERS, `${id}.webp`);
+    if (!source || !existsSync(source)) return undefined;
+    files.set(source, `video-${id.toLowerCase()}.webp`);
+    return `${publicPath}/${files.get(source)}`;
+  };
+
   const convert = async ([source, target]) => {
-    const from = join(sourceDir, source);
+    const from = resolve(sourceDir, source);
     const to = join(targetDir, target);
     if (target.endsWith('.svg')) return copyFileSync(from, to);
     await sharp(from, { animated: true })
@@ -37,5 +47,5 @@ export const createMediaLibrary = ({ sourceDir, targetDir, publicPath }) => {
     return files.size;
   };
 
-  return { register, write };
+  return { register, registerPoster, write };
 };

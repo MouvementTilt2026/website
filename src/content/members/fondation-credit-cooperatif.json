@@ -6,5 +6,7 @@
   "joinedYear": "2025",
   "order": 2,
   "logo": "/src/assets/uploads/fcc-logo-ss-signature-blanc.webp",
-  "tags": ["membre-gres"]
+  "tags": [
+    "membre-gres"
+  ]
 }

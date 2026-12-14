@@ -42,7 +42,8 @@
       "title": "La démarche Tilt",
       "text": "Nous pensons que la transformation écologique est l’affaire de toutes et tous. Les écosystèmes associatif et philanthrope doivent aller plus loin dans leurs engagements pour relever ces enjeux.\n\n*# Faire de la transition, un bien commun.*\n\nLa transformation écologique nous rassemble quelle que soit la cause que l’on porte. Cette transformation se doit d’être systémique et joyeuse. Elle régénère aussi bien les écosystèmes que les personnes.",
       "url": "https://www.youtube.com/watch?v=zRJg0TlvhTE",
-      "decoration": "leafs"
+      "decoration": "leafs",
+      "poster": "/src/assets/uploads/video-zrjg0tlvhte.webp"
     },
     {
       "type": "callToAction",

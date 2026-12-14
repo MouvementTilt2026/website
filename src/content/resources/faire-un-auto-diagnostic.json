@@ -10,83 +10,111 @@
       "source": "RSE / RSO - Mouvement Impact France",
       "description": "Impact Score est une plateforme qui permet d’évaluer l’impact environnemental et social des entreprises et des produits du quotidien. Elle propose un outil simple pour mieux comprendre les engagements des marques, leur niveau de transparence, et leur cohérence par rapport aux enjeux climatiques, sociaux et éthiques.\n\nCette ressource peut être utilisée comme support pédagogique ou outil de sensibilisation pour encourager une consommation plus responsable, tant au niveau individuel que collectif. Elle offre également des éclairages utiles pour les structures associatives qui souhaitent aligner leurs achats avec leurs valeurs et réduire leur empreinte globale.",
       "url": "https://www.impactscore.fr/",
-      "tags": ["diagnostic-initial"]
+      "tags": [
+        "diagnostic-initial"
+      ]
     },
     {
       "name": "La boîte à outils collaborative de l’économie sociale et solidaire",
       "source": "RSE / RSO - ESS Pratique",
       "description": "ESS Pratiques est une plateforme collaborative dédiée aux structures de l’économie sociale et solidaire. Elle centralise des outils, guides, retours d’expérience et ressources pratiques pour faciliter la gestion, la transition écologique, la gouvernance partagée ou encore l’évaluation de l’impact. Pensée par et pour les acteurs de terrain, elle repose sur la mutualisation des savoir-faire.\n\nC’est une ressource précieuse pour toute structure associative ou coopérative souhaitant progresser dans ses pratiques internes, structurer son organisation ou initier des démarches de transformation concrètes. Elle incarne l’esprit de coopération et de transmission propre à l’ESS.",
       "url": "https://esspratiques.fr/",
-      "tags": ["diagnostic-initial", "plan-d-action", "textes"]
+      "tags": [
+        "diagnostic-initial",
+        "plan-d-action",
+        "textes"
+      ]
     },
     {
       "name": "Évaluer sa maturité face aux enjeux climatiques",
       "source": "Energie / Climat - BPI",
       "description": "Le Climatomètre est un outil d’autoévaluation développé par Bpifrance pour aider les organisations à situer leur niveau de prise en compte des enjeux climatiques dans leur stratégie et leurs pratiques. En quelques questions simples, il permet d’identifier ses points forts, ses marges de progression et les premières pistes d’action pour s’engager plus loin dans la transition.\n\nCette ressource est particulièrement utile pour les structures qui souhaitent initier un diagnostic rapide, engager une démarche de progrès ou sensibiliser leur équipe. Accessible et pédagogique, elle constitue un excellent point de départ pour structurer une stratégie climat à la hauteur des enjeux.",
       "url": "https://www.bpifrance-universite.fr/formation/climatometre/",
-      "tags": ["diagnostic-initial", "infographies"]
+      "tags": [
+        "diagnostic-initial",
+        "infographies"
+      ]
     },
     {
       "name": "Autodiagnostic gouv.fr",
       "source": "RSE / RSO - AFDAS",
       "description": "L’AFDAS propose un outil d’autodiagnostic en ligne pour aider les structures à évaluer leur maturité en matière de responsabilité sociétale (RSE). Cet outil explore différents volets – gouvernance, environnement, conditions de travail, ancrage territorial… – et permet d’identifier ses forces, ses axes d’amélioration et des ressources adaptées pour progresser.\n\nConçu pour les acteurs de la culture, de la communication, des médias et du sport, il est aussi pertinent pour toute organisation souhaitant initier une démarche RSE globale. Simple d’accès et pédagogique, il constitue une première étape concrète vers une structuration plus durable et responsable de son activité.",
       "url": "https://autodiagnostic-rse.afdas.com/",
-      "tags": ["diagnostic-initial"]
+      "tags": [
+        "diagnostic-initial"
+      ]
     },
     {
       "name": "Autodiagnostic RSE",
       "source": "RSE / RSO - Ekodev",
       "description": "Ekodev met à disposition un outil d’autodiagnostic RSE gratuit pour aider les organisations à évaluer leur engagement en matière de responsabilité sociétale. Basé sur la norme ISO 26000, ce diagnostic permet de faire un point rapide sur ses pratiques en matière de gouvernance, d’environnement, de relations humaines, d’éthique ou encore d’impact territorial.\n\nDestiné aux structures de toutes tailles et secteurs, cet outil offre une première grille de lecture pour initier une démarche RSE structurée. Il est particulièrement utile pour identifier les leviers d’amélioration, prioriser ses actions et enclencher un plan de transformation cohérent et durable.",
       "url": "https://diagnostic-rse.ekodev.com/",
-      "tags": ["diagnostic-initial"]
+      "tags": [
+        "diagnostic-initial"
+      ]
     },
     {
       "name": "Autodiagnostics thématiques",
       "source": "Multicritère - Riposte Verte",
       "description": "Riposte Verte propose plusieurs outils d’auto-évaluation pour mesurer l’engagement RSE des organisations, en particulier dans le secteur tertiaire. Ces diagnostics thématiques (éco-engagement, numérique responsable, achats durables, etc.) permettent d’identifier les bonnes pratiques déjà en place et de repérer les marges de progression sur des sujets clés de la responsabilité sociétale.\n\nAccessibles et rapides à compléter, ces outils sont particulièrement adaptés aux structures souhaitant initier ou approfondir une démarche RSE de manière concrète et ciblée. Ils offrent également des recommandations pratiques pour enclencher des actions adaptées à son contexte et à ses moyens.",
       "url": "https://www.riposteverte.com/auto-%C3%A9valuations-RSE",
-      "tags": ["diagnostic-initial"]
+      "tags": [
+        "diagnostic-initial"
+      ]
     },
     {
       "name": "Valor'ESS",
       "source": "Carbone - UDES",
       "url": "https://www.valoress-udes.fr/mesurez-votre-empreinte-carbone",
-      "tags": ["diagnostic-initial"]
+      "tags": [
+        "diagnostic-initial"
+      ]
     },
     {
       "name": "Base empreinte - ACV simplifiée",
       "source": "ACV Simplifiée - ADEME",
       "description": "La Base Empreinte® est le référentiel officiel de données environnementales développé par l’ADEME. Elle permet d’accéder à des données fiables pour réaliser des évaluations d’impact environnemental, notamment dans le cadre d’analyses de cycle de vie (ACV) ou de bilans carbone. Son contenu est rigoureux et structuré pour guider les démarches de mesure environnementale au plus près des normes méthodologiques.\n\n<br>\n\nBien que son accès soit restreint, cette base constitue une ressource essentielle pour les structures accompagnées dans une évaluation environnementale approfondie. Elle complète les outils plus simplifiés en offrant une base scientifique solide pour construire des démarches robustes et comparables.",
       "url": "https://base-empreinte.ademe.fr/auth/access-restricted",
-      "tags": ["mesure"]
+      "tags": [
+        "mesure"
+      ]
     },
     {
       "name": "Valor'ESS mesure de l'Impact Social",
       "source": "Impact Social - UDES",
       "description": "Cette ressource proposée par l’UDES vise à accompagner les structures de l’économie sociale et solidaire dans la mesure de leur impact social. Elle fournit une méthodologie claire et progressive, des outils adaptés et des retours d’expérience concrets pour permettre à chaque organisation de valoriser ses effets positifs sur ses bénéficiaires, son territoire et la société.\n\n<br>\n\nAccessible à toutes les structures, même débutantes, cette démarche permet d’objectiver les résultats, de renforcer la légitimité des actions menées et d’appuyer les décisions stratégiques. Un levier utile pour améliorer sa communication, ses partenariats et son pilotage interne autour de la valeur sociale créée.",
       "url": "https://www.valoress-udes.fr/mesurer-votre-impact-social-presentation",
-      "tags": ["mesure"]
+      "tags": [
+        "mesure"
+      ]
     },
     {
       "name": "Mesurer et améliorer l’inclusion dans les organisations",
       "source": "Inclusion - Mouvement Associatif",
       "description": "Inclusiscore est un outil en ligne, proposé par le Mouvement Associatif, qui permet aux organisations d’évaluer leur niveau d’inclusion et de diversité, à travers une analyse fine des pratiques internes, des perceptions des équipes et des dynamiques collectives. L’outil génère un score global, des indicateurs thématiques et des recommandations concrètes pour progresser.\n\n<br>\n\nAccessible et structurant, Inclusiscore est conçu pour sensibiliser, diagnostiquer et accompagner les démarches d’amélioration continue en matière d’égalité, de diversité et d’inclusion. Il s’adresse à toutes les structures, quelle que soit leur taille ou leur niveau de maturité, souhaitant faire de l’inclusion un levier de transformation sociale.",
       "url": "https://www.inclusiscore.org/",
-      "tags": ["mesure"]
+      "tags": [
+        "mesure"
+      ]
     },
     {
       "name": "Réaliser son diagnostic numérique",
       "source": "Numérique - SolidaTech",
       "description": "Le diagnostic numérique proposé par SolidaTech aide les structures de l’économie sociale et solidaire à évaluer leur niveau de maturité numérique. En répondant à un questionnaire rapide, les organisations obtiennent un état des lieux de leurs usages, de leurs outils et de leurs compétences, ainsi que des conseils personnalisés pour progresser.\n\n<br>\n\nCet outil accessible et pratique permet de repérer les leviers d’amélioration dans les domaines de la gestion, de la communication, de la collaboration ou encore de la sécurité numérique. Une première étape précieuse pour initier une transformation digitale alignée avec les valeurs et les besoins du secteur associatif.",
       "url": "https://diagnostic-numerique.solidatech.fr/",
-      "tags": ["mesure"]
+      "tags": [
+        "mesure"
+      ]
     },
     {
       "name": "Calculez l’empreinte carbone de vos usages numériques",
       "source": "Empreinte Numérique - ADEME",
       "description": "Ce simulateur développé par l’ADEME permet de calculer l’impact carbone des usages numériques du quotidien, que ce soit au travail ou à la maison. En quelques clics, il évalue les émissions associées à l’envoi d’e-mails, au stockage de données, à la visio ou encore à l’utilisation d’équipements, afin de mieux comprendre les ordres de grandeur.\n\n<br>\n\nL’outil est idéal pour sensibiliser aux effets invisibles du numérique sur le climat et identifier des gestes simples pour réduire son empreinte. Il peut aussi servir de support pédagogique dans le cadre d’animations ou d’ateliers autour du numérique responsable au sein d’une organisation",
       "url": "https://agirpourlatransition.ademe.fr/particuliers/bureau/numerique/calculez-lempreinte-carbone-usages-numeriques",
-      "tags": ["mesure", "infographies"]
+      "tags": [
+        "mesure",
+        "infographies"
+      ]
     }
   ]
 }

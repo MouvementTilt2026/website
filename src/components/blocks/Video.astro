@@ -12,7 +12,7 @@ import VideoPlayer from './VideoPlayer.astro';
 
 type Props = BlockOf<'video'>;
 
-const { title, text, url, decoration } = Astro.props;
+const { title, text, url, poster, decoration } = Astro.props;
 ---
 
 <Section light>
@@ -50,7 +50,7 @@ const { title, text, url, decoration } = Astro.props;
       />
     )}
     <div class="mt-14 flex justify-center">
-      <VideoPlayer url={url} title={title} />
+      <VideoPlayer url={url} title={title} poster={poster} />
     </div>
   </Wrapper>
 </Section>

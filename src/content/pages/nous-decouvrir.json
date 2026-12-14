@@ -43,7 +43,8 @@
       "type": "video",
       "title": "Découvrir la démarche Tilt en vidéo",
       "url": "https://www.youtube.com/watch?v=4oJYeIceWEc",
-      "decoration": "path"
+      "decoration": "path",
+      "poster": "/src/assets/uploads/video-4ojyeicewec.webp"
     },
     {
       "type": "team",
@@ -219,7 +220,7 @@
         {
           "year": "2023",
           "title": "La naissance d’une dynamique collective",
-          "text": "2023 : la naissance d’une dynamique collective\n\nNourri par cette urgence partagée, un mouvement a vu le jour, fédérant l’énergie de 15 structures autour d’une ambition commune. Le premier semestre a été celui de l’intelligence collective :\n\n\t•\tUn kick-off inspirant a posé les bases du projet, réunissant motivations et visions.\n\n\t•\tUn webinaire riche d’échanges a permis de mieux comprendre les besoins des associations.\n\n\t•\tDes groupes de travail dynamiques ont exploré les parcours d’accompagnement et défini une structure juridique adaptée.\n\nLe second semestre a marqué la structuration concrète du mouvement : une plénière et une Assemblée Générale constitutive ont donné naissance à une association. Des mécènes pionniers se sont engagés, apportant un soutien pluriannuel, et des projets pilotes ont vu le jour pour expérimenter et apprendre ensemble.\n\n<br>",
+          "text": "2023 : la naissance d’une dynamique collective\n\nNourri par cette urgence partagée, un mouvement a vu le jour, fédérant l’énergie de 15 structures autour d’une ambition commune. Le premier semestre a été celui de l’intelligence collective :\n\n•\tUn kick-off inspirant a posé les bases du projet, réunissant motivations et visions.\n\n•\tUn webinaire riche d’échanges a permis de mieux comprendre les besoins des associations.\n\n•\tDes groupes de travail dynamiques ont exploré les parcours d’accompagnement et défini une structure juridique adaptée.\n\nLe second semestre a marqué la structuration concrète du mouvement : une plénière et une Assemblée Générale constitutive ont donné naissance à une association. Des mécènes pionniers se sont engagés, apportant un soutien pluriannuel, et des projets pilotes ont vu le jour pour expérimenter et apprendre ensemble.\n\n<br>",
           "image": "/src/assets/uploads/2023.webp",
           "imageAlt": "Un mur d’atelier couvert de notes adhésives sur l’éducation et le zéro déchet"
         },

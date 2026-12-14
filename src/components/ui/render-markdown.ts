@@ -18,6 +18,8 @@ const levelShift = (marked: Marked, markdown: string, topLevel: number) => {
 export const renderMarkdown = (markdown: string, base: string, topLevel?: number): string => {
   let shift = 0;
   const marked = new Marked({
+    // A line starting with a tab is an indented list typed by an editor, not a code sample.
+    tokenizer: { code: () => undefined },
     renderer: {
       heading({ tokens, depth: written }: Tokens.Heading) {
         // The page title is the only level 1.

@@ -1,6 +1,6 @@
 import { compact, normalizeUrl } from './values.mjs';
 
-export const createBlockMapper = ({ picture, richText, link }, associationSlug) => {
+export const createBlockMapper = ({ picture, richText, link, poster }, associationSlug) => {
   const cards = (list, extra) =>
     list?.map((card) =>
       compact({
@@ -94,7 +94,13 @@ export const createBlockMapper = ({ picture, richText, link }, associationSlug) 
     ],
     'content.section-video': (b) => [
       'video',
-      { title: b.title, text: richText(b.text), url: b.url, decoration: b.decoration },
+      {
+        title: b.title,
+        text: richText(b.text),
+        url: b.url,
+        decoration: b.decoration,
+        ...compact({ poster: poster(b.url) }),
+      },
     ],
     'content.section-accordion': (b) => ['accordion', { title: b.title, cards: cards(b.card) }],
     'content.section2-boxes': (b) => [

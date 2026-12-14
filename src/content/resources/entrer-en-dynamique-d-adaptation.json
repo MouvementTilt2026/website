@@ -10,14 +10,18 @@
       "source": "Territoire au Futur",
       "description": "Territoires au Futur est une plateforme collaborative qui vise à soutenir les transitions écologiques et sociales à l’échelle des territoires. Elle propose des ressources, outils et récits pour penser collectivement les futurs possibles, en croisant prospective, créativité et intelligence collective. L’ambition : nourrir des dynamiques locales en reconnectant les enjeux systémiques aux réalités du terrain.\n\n<br>\n\nC’est un espace vivant, nourri par des initiatives concrètes, des ateliers et des expériences inspirantes, qui permet aux collectivités, associations, acteurs citoyens et élus de co-construire des trajectoires de transformation soutenables. Une invitation à agir en profondeur, en réinventant nos façons d’habiter et de faire territoire ensemble.",
       "url": "https://territoiresaufutur.org/",
-      "tags": ["infographies"]
+      "tags": [
+        "infographies"
+      ]
     },
     {
       "name": "Anticiper les effets du changement climatique à l’échelle locale",
       "source": "Climadiag Commune",
       "description": "Climadiag Commune est un outil développé par Météo-France permettant d’évaluer l’évolution du climat à l’échelle d’une commune. En quelques clics, il fournit des projections climatiques localisées (températures, vagues de chaleur, précipitations…) selon différents scénarios d’émissions de gaz à effet de serre, à l’horizon 2050 ou 2100.\n\n<br>\n\nConçu pour sensibiliser et aider à la décision, cet outil est précieux pour les collectivités, les associations locales et les acteurs territoriaux qui souhaitent adapter leurs actions aux futurs impacts climatiques. Un point de départ clair et scientifique pour intégrer l’adaptation dans les stratégies locales de transition.",
       "url": "https://meteofrance.com/climadiag-commune",
-      "tags": ["infographies"]
+      "tags": [
+        "infographies"
+      ]
     }
   ]
 }

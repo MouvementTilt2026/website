@@ -6,6 +6,10 @@
   "joinedYear": "2023",
   "order": 11,
   "logo": "/src/assets/uploads/mobivia.webp",
-  "tags": ["membre-granite"],
-  "associations": ["epal-asso"]
+  "tags": [
+    "membre-granite"
+  ],
+  "associations": [
+    "epal-asso"
+  ]
 }

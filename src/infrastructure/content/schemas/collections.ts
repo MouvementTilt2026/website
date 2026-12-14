@@ -35,6 +35,12 @@ export const post = ({ image }: SchemaContext) =>
       z.discriminatedUnion('type', [
         z.strictObject({ type: z.literal('text'), text }),
         z.strictObject({
+          type: z.literal('video'),
+          title: text,
+          url: href,
+          poster: image().optional(),
+        }),
+        z.strictObject({
           type: z.literal('image'),
           caption: optionalText,
           ...describedPicture(image, 'image'),

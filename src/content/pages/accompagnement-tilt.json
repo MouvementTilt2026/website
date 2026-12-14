@@ -133,7 +133,8 @@
       "title": "Parole aux Alumnis - Leurs témoignages en 3 min",
       "text": "Découvrez tous les témoignages de nos bénéficiaires [ici](https://www.youtube.com/@MouvementTilt).",
       "url": "https://youtu.be/U08fjNAgEw0?si=bmIJLAtxDE1TkW89",
-      "decoration": "leafs"
+      "decoration": "leafs",
+      "poster": "/src/assets/uploads/video-u08fjnagew0.webp"
     },
     {
       "type": "companies",

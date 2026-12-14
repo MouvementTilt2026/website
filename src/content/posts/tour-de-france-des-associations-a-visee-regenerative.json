@@ -5,7 +5,11 @@
   "draft": false,
   "thumbnail": "/src/assets/uploads/design-blog-2.webp",
   "thumbnailAlt": "Carte de France du tour des associations à visée régénérative",
-  "tags": ["actualites", "etudes-et-publications", "temoignages"],
+  "tags": [
+    "actualites",
+    "etudes-et-publications",
+    "temoignages"
+  ],
   "blocks": [
     {
       "type": "text",

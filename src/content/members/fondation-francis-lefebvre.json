@@ -6,5 +6,7 @@
   "joinedYear": "2025",
   "order": 5,
   "logo": "/src/assets/uploads/logo-fondation-f-l-avatar-blanc-2.webp",
-  "tags": ["membre-gres"]
+  "tags": [
+    "membre-gres"
+  ]
 }

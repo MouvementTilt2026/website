@@ -6,5 +6,7 @@
   "joinedYear": "2024",
   "order": 6,
   "logo": "/src/assets/uploads/fcm.webp",
-  "tags": ["membre-marbre"]
+  "tags": [
+    "membre-marbre"
+  ]
 }

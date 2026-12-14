@@ -5,7 +5,9 @@
   "draft": true,
   "thumbnail": "/src/assets/uploads/capture-d-ecran-2025-09-22-a-16-02-27.webp",
   "thumbnailAlt": "Affiche 2026 : appel à manifestation d’intérêt",
-  "tags": ["actualites"],
+  "tags": [
+    "actualites"
+  ],
   "blocks": [
     {
       "type": "text",
