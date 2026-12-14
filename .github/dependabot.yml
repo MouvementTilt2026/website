@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      mineures: { update-types: [minor, patch] }
+    ignore:
+      # Non supporté par @astrojs/check et typescript-eslint (voir docs/DAT.md).
+      - dependency-name: typescript
+        versions: ['>=7']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      actions: { patterns: ['*'] }
+  - package-ecosystem: docker
+    directory: /
+    schedule: { interval: monthly }

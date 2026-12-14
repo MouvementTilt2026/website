@@ -1,0 +1,41 @@
+name: mouvement-tilt
+x-app: &app
+  build: .
+  image: mouvement-tilt-dev
+  volumes:
+    - .:/app
+    - node_modules:/app/node_modules
+  environment:
+    ASTRO_TELEMETRY_DISABLED: '1'
+
+services:
+  # Serveur de développement : http://localhost:4321
+  dev:
+    <<: *app
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
+    ports:
+      - '127.0.0.1:4321:4321'
+
+  # Site construit comme en production : http://localhost:4322
+  preview:
+    <<: *app
+    profiles: [preview]
+    command: sh -c "npm ci && npm run build && npm run preview -- --host 0.0.0.0 --port 4322"
+    ports:
+      - '127.0.0.1:4322:4322'
+
+  # Parcours et accessibilité dans un vrai navigateur
+  e2e:
+    <<: *app
+    image: mcr.microsoft.com/playwright:v1.66.0-noble
+    build: !reset null
+    profiles: [test]
+    user: '1000:1000'
+    working_dir: /app
+    command: sh -c "npm run build && npm run test:e2e"
+    environment:
+      HOME: /tmp
+      ASTRO_TELEMETRY_DISABLED: '1'
+
+volumes:
+  node_modules:

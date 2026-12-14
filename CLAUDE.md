@@ -1,0 +1,39 @@
+# Site Mouvement Tilt
+
+Site statique (Astro + Sveltia CMS), hébergé sur GitHub Pages. Reprise à l'identique de https://mouvement-tilt.com (site vitrine, Atlas, Robust'Asso).
+
+## Interlocuteur
+Souvent une personne **non développeuse** : répondre en français simple, proposer une solution plutôt qu'un choix technique, montrer le résultat en local avant de livrer.
+
+## Règles
+- Design identique à l'existant : aucune modification visuelle non demandée.
+- `main` = production. Pousser seulement avec accord ; le code passe par une pull request.
+- Dépôt public : aucun secret.
+- Documentation mise à jour avec chaque développement (skill `livrer`).
+- Nouvelle librairie : dernière version stable (`npm view`), exceptions notées dans `docs/DAT.md`.
+- Commits co-signés `Co-Authored-By: Claude`, sans adresse e-mail.
+
+## Commandes (dans Docker)
+```bash
+docker compose up -d dev                       # http://localhost:4321  (admin : /admin/index.html)
+docker compose run --rm dev npm test           # tests unitaires
+docker compose run --rm dev npm run check      # tout sauf les parcours
+docker compose --profile test run --rm e2e     # parcours + accessibilité
+```
+Après un changement de `package.json`, relancer `dev` (il refait `npm ci`).
+
+## Où chercher
+| Quoi | Où |
+|---|---|
+| Contenu éditable | `src/content/`, schémas dans `src/content.config.ts` |
+| Pages, gabarits | `src/pages/`, `src/layouts/` |
+| Administration | `public/admin/config.yml` |
+| Cahier des charges | `docs/cahier-des-charges/` (lire seulement le ticket en cours) |
+
+Tout champ ajouté au schéma doit l'être aussi dans `public/admin/config.yml`, et inversement.
+
+## Économie
+Lire les fichiers utiles seulement, lancer le test ciblé avant `check`, pas de sous-agents sauf demande.
+
+## Skills
+`contenu`, `images`, `rgaa`, `seo`, `securite`, `tests`, `livrer`.

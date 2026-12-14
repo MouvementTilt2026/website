@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/seo';
+---
+
+<Base title="Page introuvable" noindex>
+  <h1>Page introuvable</h1>
+  <p>
+    <a href={withBase(import.meta.env.BASE_URL, '/')}>Retour à l'accueil</a>
+  </p>
+</Base>

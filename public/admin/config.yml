@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# Configuration minimale : les collections complètes arrivent avec le ticket T12.
+backend:
+  name: github
+  repo: A-RENSEIGNER/website # ticket T02
+  branch: main
+
+media_folder: src/assets/uploads
+public_folder: /src/assets/uploads
+locale: fr
+
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 2560
+          height: 2560
+        svg:
+          optimize: true
+
+singletons:
+  - name: site
+    label: Réglages du site
+    file: src/content/reglages/site.json
+    fields:
+      - { name: nom, label: Nom du site, widget: string }
+      - { name: description, label: Description (référencement), widget: text }

@@ -1,0 +1,22 @@
+{
+  "attribution": {
+    "commit": "Co-Authored-By: Claude",
+    "pr": "🤖 Réalisé avec Claude Code"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(docker compose up:*)",
+      "Bash(docker compose down:*)",
+      "Bash(docker compose logs:*)",
+      "Bash(docker compose --profile test run --rm e2e:*)",
+      "Bash(docker compose run --rm dev npm run:*)",
+      "Bash(docker compose run --rm dev npm test:*)",
+      "Bash(npm run check)",
+      "Bash(npm test)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Bash(git push --force:*)", "Bash(git push -f:*)"]
+  }
+}

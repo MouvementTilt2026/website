@@ -1,0 +1,12 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+// Page provisoire : remplacée par la reprise du site (tickets T04 à T06).
+const { data: site } = (await getEntry('reglages', 'site'))!;
+---
+
+<Base>
+  <h1>{site.nom}</h1>
+  <p>{site.description}</p>
+</Base>

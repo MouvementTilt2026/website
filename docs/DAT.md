@@ -1,0 +1,76 @@
+# Dossier d'architecture technique
+
+## 1. Contexte
+Le site actuel repose sur six services (Next.js/Vercel, Strapi/Railway, PostgreSQL, S3, ImageKit, Gandi), et deux applications annexes sur Netlify (Atlas, Robust'Asso). La cible est un **site statique** unique : GitHub et Gandi.
+
+## 2. Vue d'ensemble
+
+```
+Éditeur ──► /admin (Sveltia, dans le navigateur) ──► commit sur GitHub (main)
+Claude  ──► pull request ──► CI ──► fusion sur main
+                                        │
+                        GitHub Actions : vérifications puis build Astro
+                                        │
+Visiteur ◄── mouvement-tilt.com ◄── GitHub Pages (fichiers statiques)
+```
+
+## 3. Composants
+
+| Composant | Choix | Raison |
+|---|---|---|
+| Générateur | Astro 7 | HTML statique, JavaScript seulement où nécessaire |
+| Styles | Tailwind CSS 4 | Le site d'origine utilise Tailwind |
+| Contenu | Fichiers dans `src/content/`, schémas Zod | Versionné ; une saisie invalide bloque la mise en ligne |
+| Administration | Sveltia CMS, auto-hébergé | Formulaires sans serveur |
+| Images | `src/assets/`, converties en webp (Sveltia à l'envoi, Astro au build) | Pas de S3 ni d'ImageKit |
+| Hébergement | GitHub Pages | Gratuit pour un dépôt public |
+| Développement | Docker Compose, Node 26 LTS | Même environnement partout |
+
+## 4. Adresses cibles
+
+| Adresse | Contenu |
+|---|---|
+| `/`, `/nous-decouvrir`, `/se-mettre-en-mouvement`, `/accompagnement-tilt` | Pages composées de blocs |
+| `/blog`, `/blog/<slug>` | Actualités |
+| `/les-membres`, `/les-membres/<slug>` | Membres |
+| `/atlas/` | Atlas (aujourd'hui `atlas.mouvement-tilt.com`) |
+| `/robustasso/` | Robust'Asso (aujourd'hui `robustasso.mouvement-tilt.com`) |
+| `/admin/index.html` | Administration |
+| `/version.json` | Commit et date de la version en ligne |
+
+Hors périmètre, restent des liens externes : `ressources.`, `tilters.`, LearnWorlds.
+
+## 5. Sécurité
+
+- Aucun serveur applicatif, base de données ni secret en production.
+- CSP posée en `<meta>` par Astro (`astro.config.mjs`), sauf sur `/admin` (ticket T16).
+- **Limite de GitHub Pages** : pas d'en-têtes HTTP personnalisés. `frame-ancestors`, `X-Frame-Options`, `Permissions-Policy` ne peuvent pas être posés. Les obtenir demanderait un intermédiaire (ex. Cloudflare).
+- Écriture du contenu : droits GitHub. La double authentification est à exiger sur l'organisation.
+- CI : actions épinglées par SHA, permissions minimales, `npm audit`, recherche de secrets, CodeQL, Dependabot.
+
+## 6. Qualité
+
+| Contrôle | Quand |
+|---|---|
+| ESLint (dont accessibilité), Prettier, types | Chaque pull request et mise en ligne |
+| Tests unitaires et d'intégration, validation HTML | idem |
+| Parcours et axe (WCAG 2.1 AA), ordinateur et mobile | idem |
+| Sécurité | idem, et chaque lundi |
+| Lighthouse et liens externes sur le site en ligne | Chaque lundi |
+
+## 7. Versions : exceptions à « la dernière version »
+
+| Librairie | Retenue | Dernière | Raison |
+|---|---|---|---|
+| TypeScript | 6.0 | 7.0 | Non supporté par `@astrojs/check` et `typescript-eslint` |
+| Règles d'accessibilité ESLint | `eslint-plugin-jsx-a11y-x` | `eslint-plugin-jsx-a11y` | L'original ne supporte pas ESLint 10 |
+
+Alerte connue (14/12/2026) : 5 vulnérabilités *modérées* via `svgo` (dépendance d'Astro et de Sveltia), utilisé au build et dans l'administration sur les fichiers de l'équipe. Pas de correctif en amont ; la CI bloque à partir du niveau *élevé*.
+
+## 8. Décisions
+
+| Décision | Choix |
+|---|---|
+| Back-office Strapi | Supprimé, contenu dans le dépôt |
+| Images | Dans le dépôt, sans S3 (à revoir si le dépôt dépasse environ 1 Go) |
+| Prévisualisation en ligne | Aucune : vérification en local ou après publication |

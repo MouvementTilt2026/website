@@ -1,0 +1,36 @@
+name: Qualité du site en ligne
+
+on:
+  schedule:
+    - cron: '43 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    if: vars.SITE_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: treosh/lighthouse-ci-action@f7e634c1119b73c70851271c2182a2be93d762a1 # v13
+        with:
+          urls: |
+            ${{ vars.SITE_URL }}
+          configPath: .lighthouserc.json
+          uploadArtifacts: true
+
+  liens:
+    name: Liens externes
+    if: vars.SITE_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: npx --yes linkinator@8.1.0 "$SITE_URL" --recurse --retry --verbosity error
