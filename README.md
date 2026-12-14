@@ -54,7 +54,7 @@ La mise en place est détaillée dans les tickets [T02](docs/cahier-des-charges/
 |---|---|---|
 | `SITE_URL` | Adresse publique | `https://mouvement-tilt.com` |
 | `BASE_PATH` | Sous-chemin, seulement sans domaine propre | `/website/` |
-| `NOINDEX` | `true` sur une préproduction | `false` |
+| `NOINDEX` | `true` sur l’adresse de recette | `false` |
 
 4. Dans `public/admin/config.yml`, renseigner `backend.repo`.
 5. *Settings → Rules* : sur `main`, interdire la réécriture d'historique et la suppression.

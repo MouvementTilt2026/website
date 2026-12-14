@@ -13,7 +13,7 @@ Statuts : ✅ validé · 🟡 à valider · 🔨 en cours · ✔️ livré
 | # | Ticket | Lot | Dépend de | Statut |
 |---|---|---|---|---|
 | [T01](T01-socle.md) | Socle du dépôt | Fondations | — | 🟡 livré, à valider |
-| [T02](T02-github.md) | GitHub et préproduction | Fondations | T01 | ✅ en attente des dépôts |
+| [T02](T02-github.md) | GitHub et publication | Fondations | T01 | ✅ en attente des dépôts |
 | [T03](T03-reference.md) | Figer la référence (contenu, captures, fichiers) | Fondations | — | 🔨 export et captures faits |
 | [T04](T04-gabarit.md) | Gabarit commun et identité graphique | Vitrine | T03 | 🟡 |
 | [T05](T05-contenu.md) | Modèle de contenu et migration | Vitrine | T03 | 🟡 |
