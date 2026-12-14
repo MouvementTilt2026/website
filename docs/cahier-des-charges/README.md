@@ -24,7 +24,7 @@ Statuts : ✅ validé · 🟡 à valider · 🔨 en cours · ✔️ livré
 | [T10](T10-robustasso.md) | Robust'Asso | Applications | T04 | ✅ validé |
 | [T11](T11-sveltia.md) | Administration : contenus et menu | Administration | T05 | ✅ validé |
 | [T12](T12-connexion.md) | Connexion à l'administration | Administration | T02 | ✅ validé |
-| [T13](T13-notification.md) | Notification de mise en ligne | Administration | T02, T11 | 🟡 |
+| [T13](T13-notification.md) | Notification de mise en ligne | Administration | T02, T11 | ✅ validé |
 | [T14](T14-accessibilite.md) | Accessibilité RGAA | Qualité | T06–T10 | 🟡 |
 | [T15](T15-seo.md) | Référencement | Qualité | T06–T10 | 🟡 |
 | [T16](T16-securite.md) | Sécurité | Qualité | T06–T11 | 🟡 |

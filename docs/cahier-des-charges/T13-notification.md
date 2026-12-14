@@ -11,5 +11,5 @@ Complété par l'e-mail de GitHub en cas d'échec.
 ## Critères d'acceptation
 - [ ] Les trois états sont vérifiés, et annoncés aux lecteurs d'écran
 
-## À valider
-Le message affiché dans l'administration suffit-il, ou faut-il aussi un e-mail quand la mise en ligne réussit ?
+## Décision (14/12/2026)
+Le message dans l’administration suffit, avec l’e-mail automatique de GitHub en cas d’échec. Aucun e-mail de succès.
