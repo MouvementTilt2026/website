@@ -2,22 +2,54 @@ name: Deploy
 
 on:
   push:
-    branches: [main]
+    branches: [develop, main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: deploy-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   ci:
     uses: ./.github/workflows/ci.yml
+    with:
+      site-url: ${{ github.ref == 'refs/heads/main' && 'https://mouvement-tilt.com' || 'https://staging.mouvement-tilt.com' }}
+      noindex: ${{ github.ref != 'refs/heads/main' }}
 
-  deploy:
+  staging:
     needs: ci
+    if: github.ref == 'refs/heads/develop' && vars.STAGING_REPOSITORY != ''
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: https://staging.mouvement-tilt.com
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: dist
+      - name: Publish to the staging repository
+        env:
+          DEPLOY_KEY: ${{ secrets.STAGING_DEPLOY_KEY }}
+          REPOSITORY: ${{ vars.STAGING_REPOSITORY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          (umask 077 && printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_ed25519)
+          curl -sSf https://api.github.com/meta | jq -r '.ssh_keys[] | "github.com " + .' > ~/.ssh/known_hosts
+          cd dist
+          echo staging.mouvement-tilt.com > CNAME
+          touch .nojekyll
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -q -m "Deploy $GITHUB_SHA"
+          git push --force "git@github.com:$REPOSITORY.git" gh-pages
+
+  production:
+    needs: ci
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write

@@ -3,6 +3,13 @@ name: CI
 on:
   pull_request:
   workflow_call:
+    inputs:
+      site-url:
+        type: string
+        required: true
+      noindex:
+        type: boolean
+        required: true
 
 permissions:
   contents: read
@@ -12,9 +19,8 @@ jobs:
     name: Lint, types, tests and build
     runs-on: ubuntu-latest
     env:
-      SITE_URL: ${{ vars.SITE_URL }}
-      BASE_PATH: ${{ vars.BASE_PATH }}
-      NOINDEX: ${{ vars.NOINDEX }}
+      SITE_URL: ${{ inputs.site-url }}
+      NOINDEX: ${{ inputs.noindex }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

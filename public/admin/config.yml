@@ -2,7 +2,7 @@
 backend:
   name: github
   repo: OWNER-TO-BE-SET/website
-  branch: main
+  branch: develop
 
 media_folder: src/assets/uploads
 public_folder: /src/assets/uploads

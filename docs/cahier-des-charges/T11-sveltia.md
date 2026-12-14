@@ -12,6 +12,8 @@ Tout ce qui est éditable dans Strapi, en français, avec une aide sur chaque ch
 7. **Ressources** (non publiées)
 8. **Réglages** : référencement, partage
 
+L'administration enregistre sur `develop` : une publication apparaît en préproduction, puis en production après la mise en production.
+
 Images converties en webp à l'envoi ; texte alternatif obligatoire. Brouillon possible (article non publié).
 
 ## Critères d'acceptation

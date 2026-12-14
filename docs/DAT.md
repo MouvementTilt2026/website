@@ -6,12 +6,13 @@ Le site actuel repose sur six services (Next.js/Vercel, Strapi/Railway, PostgreS
 ## 2. Vue d'ensemble
 
 ```
-Éditeur ──► /admin (Sveltia, dans le navigateur) ──► commit sur GitHub (main)
-Claude  ──► pull request ──► CI ──► fusion sur main
+Éditeur ──► /admin (Sveltia) ──► commit sur develop ◄── pull request ◄── Claude
                                         │
-                        GitHub Actions : vérifications puis build Astro
+                         GitHub Actions : vérifications, build
                                         │
-Visiteur ◄── mouvement-tilt.com ◄── GitHub Pages (fichiers statiques)
+                  dépôt website-staging ──► staging.mouvement-tilt.com
+
+develop ──► pull request ──► main ──► vérifications, build ──► mouvement-tilt.com
 ```
 
 ## 3. Composants
@@ -62,7 +63,7 @@ Hors périmètre, restent des liens externes : `ressources.`, `tilters.`, LearnW
 
 ## 6. Sécurité
 
-- Aucun serveur applicatif, base de données ni secret en production.
+- Aucun serveur applicatif, base de données ni secret en production. Seul secret de la CI : la clé de déploiement, limitée au dépôt `website-staging`.
 - CSP posée en `<meta>` par Astro (`astro.config.mjs`), sauf sur `/admin` (ticket T16).
 - **Limite de GitHub Pages** : pas d'en-têtes HTTP personnalisés. `frame-ancestors`, `X-Frame-Options`, `Permissions-Policy` ne peuvent pas être posés. Les obtenir demanderait un intermédiaire (ex. Cloudflare).
 - Écriture du contenu : droits GitHub. La double authentification est à exiger sur l'organisation.
@@ -93,4 +94,6 @@ Alerte connue (14/12/2026) : 5 vulnérabilités *modérées* via `svgo` (dépend
 |---|---|
 | Back-office Strapi | Supprimé, contenu dans le dépôt |
 | Images | Dans le dépôt, sans S3 (à revoir si le dépôt dépasse environ 1 Go) |
-| Prévisualisation en ligne | Aucune : vérification en local ou après publication |
+| Prévisualisation en ligne | Aucune dans l'administration : la préproduction en tient lieu |
+| Branches | `develop` (principale, préproduction), `main` (production) |
+| Préproduction | Second dépôt `website-staging`, GitHub Pages n'acceptant qu'un domaine par dépôt |

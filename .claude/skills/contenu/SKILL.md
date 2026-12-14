@@ -7,6 +7,8 @@ description: Modifier le contenu du site (texte, image, article de blog, membre,
 
 La personne n'est pas forcément développeuse : parler français, sans jargon.
 
+Travailler sur la branche `develop`.
+
 1. Si le changement est faisable dans l'administration (`/admin`), le proposer d'abord : c'est immédiat et sans risque.
 2. Sinon, ne toucher qu'à `src/content/` et `src/assets/`. Les champs autorisés sont dans `src/content.config.ts`.
 3. Image : suivre le skill `images`. Toujours demander le texte alternatif s'il n'est pas évident.

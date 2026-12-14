@@ -8,6 +8,9 @@
 - Les PDF et le zip de l'Atlas ne sont pas dans la source, mais sont téléchargeables en ligne.
 - Robust'Asso en ligne : à comparer à la source.
 
+## Décisions (14/12/2026)
+Les modifications de contenu sont gelées jusqu'à la bascule.
+
 ## Contenu
 - Nouvel export du contenu Strapi et des images.
 - Copie de l'Atlas en ligne : page, logos, 17 fiches PDF, 5 documents.

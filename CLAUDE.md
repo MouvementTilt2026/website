@@ -10,7 +10,7 @@ Souvent une personne **non développeuse** : répondre en français simple, prop
 - Clean code et clean architecture (`domain` → `application` → `infrastructure` → affichage).
 - Code en anglais, **sans commentaire** sauf raison non déductible du code. Textes affichés et documentation en français.
 - Composants réutilisables dans `src/components/`, styles en Tailwind uniquement.
-- `main` = production. Pousser seulement avec accord ; le code passe par une pull request.
+- `develop` = branche principale (staging.mouvement-tilt.com), `main` = production. Ne jamais committer sur `main` : mise en production par pull request `develop` → `main`, sur demande explicite. Pousser seulement avec accord.
 - Dépôt public : aucun secret.
 - Documentation mise à jour avec chaque développement (skill `livrer`).
 - Nouvelle librairie : dernière version stable (`npm view`), exceptions notées dans `docs/DAT.md`.

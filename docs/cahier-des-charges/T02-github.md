@@ -1,18 +1,25 @@
 # T02 — GitHub et préproduction
 
-**Objectif** : dépôt en ligne, publication automatique, adresse de recette avant la bascule.
+**Objectif** : dépôts en ligne, publication automatique, préproduction.
+
+## Décisions (14/12/2026)
+- Dépôt public.
+- `develop`, branche principale, publie `staging.mouvement-tilt.com` ; `main` publie la production.
 
 ## Contenu
 - Organisation GitHub au nom de Tilt, double authentification exigée.
-- Dépôt `website`, Pages en mode GitHub Actions, variables (voir README).
-- Protection de `main` : pas de réécriture ni de suppression. L'éditeur doit pouvoir y publier depuis `/admin`.
+- Dépôts `website` et `website-staging`, réglages détaillés dans le README.
+- Enregistrement DNS `staging` chez Gandi.
 - Alertes Dependabot et détection de secrets activées.
-- Préproduction non indexée (`NOINDEX=true`).
 
 ## Points d'attention
-- GitHub Pages gratuit impose un **dépôt public** : code, contenu et brouillons sont visibles de tous.
+- Dépôt public : code, contenu et brouillons sont visibles de tous.
 - La police **ES Rebond Grotesque** est commerciale : vérifier que la licence autorise sa présence dans un dépôt public.
 
-## À valider
-1. Nom de l'organisation, et dépôt public (recommandé) ou offre payante pour un dépôt privé ?
-2. Adresse de préproduction : `nouveau.mouvement-tilt.com` (recommandé, rendu identique à la production) ou `<org>.github.io/website` ?
+## Critères d'acceptation
+- [ ] Un push sur `develop` met à jour la préproduction, non indexée
+- [ ] Une fusion sur `main` met à jour la production
+- [ ] Workflows verts
+
+## En attente
+Nom de l'organisation et création des dépôts (fournis plus tard).
