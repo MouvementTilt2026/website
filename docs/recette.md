@@ -18,7 +18,7 @@ Comparaison du site construit avec la référence du 14/12/2026 : 31 pages, aux 
 ## Écarts restants, à accepter
 | Écart | Raison |
 |---|---|
-| Pages plus hautes d'environ 20 pixels | lien « Accessibilité » en pied de page (décidé) |
+| Pages plus hautes d'environ 20 pixels | liens « Accessibilité » et « Plan du site » en pied de page (décidés) |
 | Lecteur vidéo : bouton de lecture du site au lieu de celui de YouTube | rien n'est chargé depuis YouTube avant le clic |
 | Traits décoratifs absents de la liste des images | dessinés directement dans la page |
 | Le lien « Accueil » mène à `/` au lieu de `/home` | `/home` redirige |
@@ -26,7 +26,6 @@ Comparaison du site construit avec la référence du 14/12/2026 : 31 pages, aux 
 | Menu « Atlas » ouvert dans le même onglet, à `/atlas/` | l'Atlas fait partie du site |
 | Titre d'onglet ajouté à trois pages qui n'en avaient pas ; descriptions complétées | référencement (T15) |
 | Robust'Asso un peu plus long, sans débordement sur mobile | l'ancien débordait |
-| Deux articles débordent encore sur mobile | comme le site actuel ; décision n° 5 de `accessibilite.md` |
 
 Les captures ne sont pas comparées pixel à pixel : les hauteurs, les textes, les liens et les images le sont, avec un contrôle visuel des pages qui différaient.
 
@@ -34,3 +33,5 @@ Les captures ne sont pas comparées pixel à pixel : les hauteurs, les textes, l
 - Textes alternatifs des images (`scripts/migration/alt-texts.mjs`).
 - Trois descriptions de pages (`scripts/migration/editorial.mjs`).
 - Page « Accessibilité ».
+
+**Depuis la comparaison** : page « Plan du site » ajoutée et débordements sur petit écran corrigés.

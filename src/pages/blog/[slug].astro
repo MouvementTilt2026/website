@@ -65,14 +65,14 @@ const structuredData = [
               <h1 class="bg-paleGreen text-deepGreen md:text-vw-40 inline-block px-[4px] text-[30px] font-bold 2xl:text-[40px]">
                 {post.title}
               </h1>
-              <div class="mt-vw-48 flex items-center justify-center gap-6 2xl:mt-12">
+              <div class="mt-vw-48 flex flex-wrap items-center justify-center gap-6 2xl:mt-12">
                 <p class="text-fluid-sm flex items-center gap-2">
                   Publié le{' '}
                   <time datetime={post.publishedAt.toISOString()}>
                     {formatPublicationDate(post.publishedAt)}
                   </time>
                 </p>
-                <ul class="flex items-center gap-2">
+                <ul class="flex flex-wrap items-center justify-center gap-2">
                   {post.tags.map((tag) => (
                     <li class="border-deepGreen flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium">
                       <span class="bg-deepGreen flex h-6 w-6 items-center justify-center rounded-full p-[5px]">

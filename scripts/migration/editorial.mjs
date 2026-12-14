@@ -65,7 +65,10 @@ export const mapPosts = (posts, { picture, poster, richText }, draft) =>
     }),
   ]);
 
-const accessibilityLink = { label: 'Accessibilité', href: '/accessibilite' };
+const siteLinks = [
+  { label: 'Accessibilité', href: '/accessibilite' },
+  { label: 'Plan du site', href: '/plan-du-site' },
+];
 
 export const mapSettings = (source, { richText, link }, { memberTagSlug }) => {
   const { config, membersPage, blogPage, postPage } = source;
@@ -81,7 +84,7 @@ export const mapSettings = (source, { richText, link }, { memberTagSlug }) => {
       headline: footer.haedline,
       legal: richText(footer.text),
       socials: footer.socials.map(({ type, url }) => ({ network: type, url })),
-      columns: [links(footer.nav.buttonNav), [...links(footer.nav2), accessibilityLink]].map(
+      columns: [links(footer.nav.buttonNav), [...links(footer.nav2), ...siteLinks]].map(
         (items) => ({ links: items }),
       ),
     }),

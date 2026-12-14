@@ -24,7 +24,7 @@ const { id, label, links } = Astro.props;
   </button>
   <ul
     id={id}
-    class="bg-lightGreen border-deepGreen text-fluo/50 md:text-fluo md:p-vw-24 md:gap-vw-16 md:text-vw-16 flex flex-col items-start gap-4 border-r border-b border-l p-6 text-[18px] transition-all duration-300 group-data-open:visible group-data-open:opacity-100 md:invisible md:absolute md:bottom-0 md:left-0 md:translate-y-full md:opacity-0 md:group-hover:visible md:group-hover:opacity-100 2xl:gap-4 2xl:p-6 2xl:text-[16px]"
+    class="bg-lightGreen border-deepGreen text-fluo/50 md:text-fluo md:p-vw-24 md:gap-vw-16 md:text-vw-16 flex flex-col items-start gap-4 border-r border-b border-l p-6 text-[18px] transition-all duration-300 group-data-open:visible group-data-open:opacity-100 md:invisible md:absolute md:bottom-0 md:left-0 md:translate-y-full md:opacity-0 md:group-hover:visible md:group-hover:opacity-100 md:group-data-dismissed:invisible! md:group-data-dismissed:opacity-0! 2xl:gap-4 2xl:p-6 2xl:text-[16px]"
   >
     {links.map((link) => (
       <li>

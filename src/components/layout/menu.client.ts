@@ -29,3 +29,19 @@ const bindAll = (containerSelector: string, toggleSelector: string) => {
 
 bindAll('[data-submenu]', '[data-submenu-toggle]');
 bindAll('[data-menu]', '[data-menu-toggle]');
+
+// A submenu shown on mouse over must be closable without moving the pointer.
+const submenus = [...document.querySelectorAll<HTMLElement>('[data-submenu]')];
+
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  submenus
+    .filter((submenu) => submenu.matches(':hover, :focus-within'))
+    .forEach((submenu) => submenu.setAttribute('data-dismissed', ''));
+});
+
+submenus.forEach((submenu) => {
+  const restore = () => submenu.removeAttribute('data-dismissed');
+  submenu.addEventListener('mouseleave', restore);
+  submenu.addEventListener('click', restore);
+});

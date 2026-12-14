@@ -1,0 +1,68 @@
+---
+import Link from '../components/ui/Link.astro';
+import Wrapper from '../components/ui/Wrapper.astro';
+import { getMembers } from '../infrastructure/content/member-repository';
+import { getPages } from '../infrastructure/content/page-repository';
+import { getPublishedPosts } from '../infrastructure/content/post-repository';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const pages = await getPages();
+const posts = await getPublishedPosts();
+const members = await getMembers();
+
+const sections = [
+  {
+    title: 'Pages',
+    links: [
+      { label: 'Accueil', href: '/' },
+      ...pages
+        .filter((page) => page.slug !== 'home')
+        .map((page) => ({ label: page.title, href: `/${page.slug}` })),
+    ],
+  },
+  {
+    title: 'Actualités',
+    links: [
+      { label: 'Toutes les actualités', href: '/blog' },
+      ...posts.map((post) => ({ label: post.title, href: `/blog/${post.slug}` })),
+    ],
+  },
+  {
+    title: 'Membres',
+    links: [
+      { label: 'Tous les membres', href: '/les-membres' },
+      ...members.map((member) => ({ label: member.name, href: `/les-membres/${member.slug}` })),
+    ],
+  },
+  {
+    title: 'Outils et informations',
+    links: [
+      { label: 'Atlas des pratiques inspirantes', href: '/atlas/' },
+      { label: 'Robust’Asso', href: '/robustasso/' },
+      { label: 'Accessibilité', href: '/accessibilite' },
+    ],
+  },
+];
+---
+
+<BaseLayout title="Plan du site" description="Toutes les pages du site du Mouvement Tilt.">
+  <Wrapper class="py-14">
+    <h1 class="title-section text-fluo mb-10">Plan du site</h1>
+    <div class="grid gap-10 md:grid-cols-2">
+      {sections.map(({ title, links }) => (
+        <section>
+          <h2 class="title-section mb-4">{title}</h2>
+          <ul class="flex flex-col gap-2">
+            {links.map((link) => (
+              <li>
+                <Link href={link.href} class="underline underline-offset-2">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </Wrapper>
+</BaseLayout>
