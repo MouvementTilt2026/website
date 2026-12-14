@@ -3,6 +3,7 @@ backend: { name: github, repo: OWNER-TO-BE-SET/website, branch: main }
 media_folder: src/assets/uploads
 public_folder: /src/assets/uploads
 locale: fr
+slug: { encoding: ascii, clean_accents: true }
 output: { omit_empty_optional_fields: true }
 media_libraries:
   stock_assets: { providers: [] }

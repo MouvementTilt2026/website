@@ -19,7 +19,9 @@ export const renderMarkdown = (markdown: string, base: string, topLevel?: number
   let shift = 0;
   const marked = new Marked({
     renderer: {
-      heading({ tokens, depth }: Tokens.Heading) {
+      heading({ tokens, depth: written }: Tokens.Heading) {
+        // The page title is the only level 1.
+        const depth = Math.max(written, 2);
         const content = this.parser.parseInline(tokens);
         const level = shift ? ` aria-level="${depth - shift}"` : '';
         return content.trim() ? `<h${depth}${level}>${content}</h${depth}>` : '<p></p>';

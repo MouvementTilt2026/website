@@ -31,7 +31,9 @@ jobs:
         env:
           ES_REBOND_FONT_BASE64: ${{ secrets.ES_REBOND_FONT_BASE64 }}
           REQUIRE_FONT: ${{ github.ref == 'refs/heads/main' }}
+      # Publishing from the administration must stay quick, and journeys name real content.
       - name: Journeys and accessibility
+        if: github.event_name == 'pull_request'
         run: |
           npx playwright install --with-deps chromium
           npm run test:e2e

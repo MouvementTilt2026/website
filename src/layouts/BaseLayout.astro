@@ -1,6 +1,7 @@
 ---
 import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
+import bodyFont from '@fontsource/poppins/files/poppins-latin-400-normal.woff2?url';
 import JsonLd from '../components/seo/JsonLd.astro';
 import SeoHead from '../components/seo/SeoHead.astro';
 import SkipLink from '../components/ui/SkipLink.astro';
@@ -45,6 +46,7 @@ const asset = (path: string) => withBase(import.meta.env.BASE_URL, path);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#1A2F2F" />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href={asset('/favicon.ico')} sizes="48x48" />
     <link rel="icon" href={asset('/icon.svg')} type="image/svg+xml" />
     <SeoHead

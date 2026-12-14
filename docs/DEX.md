@@ -63,6 +63,7 @@ GitHub désactive les tâches planifiées d'un dépôt public sans activité dep
 |---|---|
 | La modification n'apparaît pas | Onglet *Actions* ; puis recharger en vidant le cache |
 | La mise en production échoue sur `content` | Champ invalide : le message cite le fichier et le champ |
+| La mise en production échoue après une publication | Ouvrir « Voir le détail » : lien interne vers une page absente, ou champ invalide ; corriger dans `/admin` |
 | `npm audit` échoue sans changement de code | Nouvelle vulnérabilité : mettre à jour la dépendance |
 | Site injoignable | https://www.githubstatus.com, puis les DNS chez Gandi |
 | Connexion à l'administration impossible | Vérifier les droits sur le dépôt et le jeton ou la session GitHub |

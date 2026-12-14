@@ -14,6 +14,10 @@ describe('renderMarkdown', () => {
     expect(renderMarkdown('[Blog](/blog)', '/website/')).toContain('href="/website/blog"');
   });
 
+  it('keeps level 1 for the page title', () => {
+    expect(renderMarkdown('# A', '/')).toContain('<h2>A</h2>');
+  });
+
   it('closes heading level gaps for screen readers without changing the tags', () => {
     expect(renderMarkdown('### A\n#### B', '/', 2)).toContain('<h4 aria-level="3">B</h4>');
     expect(renderMarkdown('## A', '/', 2)).toContain('<h2>A</h2>');

@@ -106,9 +106,11 @@ Les fichiers SVG envoyés par un éditeur sont publiés tels quels : n’envoyer
 |---|---|
 | ESLint (dont accessibilité), Prettier, types | Chaque pull request et mise en ligne |
 | Tests unitaires et d'intégration, validation HTML | idem |
-| Parcours et axe (WCAG 2.1 AA), ordinateur et mobile | idem |
+| Parcours et axe (WCAG 2.1 AA), ordinateur et mobile | Pull requests seulement : une publication depuis `/admin` n’attend pas et ne dépend pas d’eux |
 | Sécurité | idem, et chaque lundi |
 | Lighthouse et liens externes sur le site en ligne | Chaque lundi |
+
+Le contenu (`src/content/`) est exclu de Prettier : l’administration l’écrit à sa façon. Certains parcours citent des contenus réels : si l’un d’eux disparaît, adapter le test dans la pull request.
 
 ## 8. Versions : exceptions à « la dernière version »
 
