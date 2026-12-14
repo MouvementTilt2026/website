@@ -130,6 +130,7 @@ Alerte connue (14/12/2026) : 5 vulnérabilités *modérées* via `svgo` (dépend
 | Back-office Strapi | Supprimé, contenu dans le dépôt |
 | Images | Dans le dépôt, sans S3 (à revoir si le dépôt dépasse environ 1 Go) |
 | Prévisualisation en ligne | Aucune : vérification en local ou après publication |
+| Ressources (non publiées) | Conservées dans `src/content/`, absentes de l’administration ; à réintroduire dans `public/admin/config.yml` avec leur future page |
 
 ## Atlas des pratiques (`/atlas/`)
 
