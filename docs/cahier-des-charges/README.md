@@ -22,7 +22,7 @@ Statuts : ✅ validé · 🟡 à valider · 🔨 en cours · ✔️ livré
 | [T08](T08-membres.md) | Membres et ressources | Vitrine | T06 | ✔️ livré |
 | [T09](T09-atlas.md) | Atlas des pratiques | Applications | T04 | ✔️ livré |
 | [T10](T10-robustasso.md) | Robust'Asso | Applications | T04 | ✔️ livré |
-| [T11](T11-sveltia.md) | Administration : contenus et menu | Administration | T05 | ✔️ livré |
+| [T11](T11-sveltia.md) | Administration : contenus et menu | Administration | T05 | ✔️ livré, à valider par l’éditeur |
 | [T12](T12-connexion.md) | Connexion à l'administration | Administration | T02 | ✅ validé |
 | [T13](T13-notification.md) | Notification de mise en ligne | Administration | T02, T11 | ✅ validé |
 | [T14](T14-accessibilite.md) | Accessibilité RGAA | Qualité | T06–T10 | ✅ validé |

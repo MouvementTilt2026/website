@@ -15,7 +15,7 @@ Tout ce qui est éditable dans Strapi, en français, avec une aide sur chaque ch
 Images converties en webp à l'envoi ; texte alternatif obligatoire. Brouillon possible (article non publié).
 
 ## Critères d'acceptation
-- [x] Parcours « publier un article » réalisé par la personne non développeuse sans aide
+- [ ] Parcours « publier un article » réalisé par la personne non développeuse sans aide
 - [x] Aucun champ Strapi manquant
 
 ## Décision (14/12/2026)
