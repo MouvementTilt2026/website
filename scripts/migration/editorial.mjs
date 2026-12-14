@@ -1,3 +1,4 @@
+import { inLiveOrder } from './page-order.mjs';
 import { compact, pathOf } from './values.mjs';
 
 export const mapPages = (pages, { picture }, mapBlock) =>
@@ -12,7 +13,7 @@ export const mapPages = (pages, { picture }, mapBlock) =>
             ...picture('image', page.seo.metaImage),
           })
         : undefined,
-      blocks: page.content.map(mapBlock),
+      blocks: inLiveOrder(page.slug, page.content).map(mapBlock),
     }),
   ]);
 

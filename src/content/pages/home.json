@@ -7,34 +7,11 @@
   },
   "blocks": [
     {
-      "type": "partners",
-      "title": "Nos partenaires",
-      "partners": [
-        {
-          "name": "ABC",
-          "text": "Adaptation, formation, et mise à disposition d’un outil de pilotage de la stratégie bas carbone.",
-          "url": "https://abc-transitionbascarbone.fr/",
-          "logo": "/src/assets/uploads/logo-abc-1200px-1.webp"
-        },
-        {
-          "name": "makesense",
-          "text": "Pédagogie, animation de communauté, et expertise autour de la transition juste.",
-          "url": "https://makesense.org/",
-          "logo": "/src/assets/uploads/makesense-logo.webp"
-        },
-        {
-          "name": "Climate Dividends",
-          "text": "Méthodologie de valorisation des contributions positives et nouvel indicateur de performance extra-financière",
-          "url": "https://www.climate-dividends.com/",
-          "logo": "/src/assets/uploads/climate-dividende-sombre-horizontal.webp"
-        },
-        {
-          "name": "2050analytics",
-          "text": "Benchmarks RSE/RSO par secteur, territoire, écosystème ou organisation.",
-          "url": "https://2050analytics.com/fr/",
-          "logo": "/src/assets/uploads/logo-2050analytics-vertical-s-transpa-1-1.webp"
-        }
-      ]
+      "type": "hero",
+      "title": "Faisons de la transformation\nécologique un chemin commun",
+      "subtitle": "Ecosystème philanthropique, monde associatif,",
+      "text": "Grâce au soutien de la communauté philanthrope, le Mouvement Tilt élabore et déploie des parcours d'accompagnement à la transformation écologique, accessibles gratuitement à tous les acteurs de l'intérêt général.",
+      "image": "/src/assets/uploads/chemin-paysage.webp"
     },
     {
       "type": "cards",
@@ -306,11 +283,34 @@
       ]
     },
     {
-      "type": "hero",
-      "title": "Faisons de la transformation\nécologique un chemin commun",
-      "subtitle": "Ecosystème philanthropique, monde associatif,",
-      "text": "Grâce au soutien de la communauté philanthrope, le Mouvement Tilt élabore et déploie des parcours d'accompagnement à la transformation écologique, accessibles gratuitement à tous les acteurs de l'intérêt général.",
-      "image": "/src/assets/uploads/chemin-paysage.webp"
+      "type": "partners",
+      "title": "Nos partenaires",
+      "partners": [
+        {
+          "name": "ABC",
+          "text": "Adaptation, formation, et mise à disposition d’un outil de pilotage de la stratégie bas carbone.",
+          "url": "https://abc-transitionbascarbone.fr/",
+          "logo": "/src/assets/uploads/logo-abc-1200px-1.webp"
+        },
+        {
+          "name": "makesense",
+          "text": "Pédagogie, animation de communauté, et expertise autour de la transition juste.",
+          "url": "https://makesense.org/",
+          "logo": "/src/assets/uploads/makesense-logo.webp"
+        },
+        {
+          "name": "Climate Dividends",
+          "text": "Méthodologie de valorisation des contributions positives et nouvel indicateur de performance extra-financière",
+          "url": "https://www.climate-dividends.com/",
+          "logo": "/src/assets/uploads/climate-dividende-sombre-horizontal.webp"
+        },
+        {
+          "name": "2050analytics",
+          "text": "Benchmarks RSE/RSO par secteur, territoire, écosystème ou organisation.",
+          "url": "https://2050analytics.com/fr/",
+          "logo": "/src/assets/uploads/logo-2050analytics-vertical-s-transpa-1-1.webp"
+        }
+      ]
     },
     {
       "type": "manifesto",

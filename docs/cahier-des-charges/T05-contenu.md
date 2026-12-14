@@ -18,3 +18,5 @@ Les deux articles dépubliés sont migrés **en brouillon** : éditables, absent
 4 pages, 6 articles et 2 brouillons, 17 membres, 31 associations, 13 rubriques de ressources, 178 images.
 
 Seule correction apportée au contenu : les adresses web sans `https://` ou précédées d’une espace, qui menaient à des liens cassés.
+
+L’export Strapi ne conserve pas l’ordre des blocs affiché en ligne : il est rétabli par `scripts/migration/page-order.mjs`, relevé sur le site. Un bloc vide, invisible en ligne, est écarté.

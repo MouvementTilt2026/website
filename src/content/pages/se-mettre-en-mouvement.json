@@ -2,79 +2,59 @@
   "title": "Se mettre en mouvement",
   "blocks": [
     {
-      "type": "linkBanner",
-      "title": "Besoin de s’informer à tête reposée avant de prendre une décision ? Téléchargez notre documentation.",
-      "subtitle": "Se documenter",
-      "links": [
+      "type": "heroMovement",
+      "title": "Se mettre en mouvement",
+      "subtitle": "Pour l’écosystème philanthropique",
+      "text": "“J’ai bien envie de Tilter avec vous … mais dites-moi ce que ça implique”",
+      "listTitle": "En devenant membre de l’association Mouvement Tilt :",
+      "cover": "/src/assets/uploads/movement-ef041e6a26.webp",
+      "cards": [
         {
-          "label": "La présentation du Mouvement pour l’écosystème philanthropique",
-          "href": "https://drive.google.com/file/d/1rdsTEP9CwMV3ZnR-yXXPUvTTmm5lyIKt/view?usp=drive_link",
+          "title": "Prenez part à la gouvernance du mouvement",
+          "text": "Vous avez la possibilité de participer aux assemblées générales annuelles en tant que membre.\n\nLors de ces assemblées, vous pouvez, si vous le souhaitez, candidater pour intégrer une instance de gouvernance et contribuer activement aux orientations stratégiques du mouvement.",
           "icon": "/src/assets/uploads/vector.svg"
         },
         {
-          "label": "Le budget prévisionnel de 2025",
-          "href": "https://drive.google.com/file/d/139MuA9z-XcyV30gI3Ga1hl3Lb-fdvdqd/view?usp=drive_link",
+          "title": "Contribuez activement à nos actions",
+          "text": "Vous pouvez rejoindre un ou plusieurs groupes de travail thématiques alignés avec vos compétences et centres d’intérêt, afin de contribuer à l’atteinte des ambitions du Mouvement Tilt.\n\nVous avez la possibilité de participer à des projets collaboratifs qui renforcent la transition écologique.",
           "icon": "/src/assets/uploads/vector-1.svg"
         },
         {
-          "label": "Le dernier rapport d'activité",
-          "href": "https://drive.google.com/file/d/1GEWC0r8i9msfM3ybXQm2PNBQCdpm0ZdG/view?usp=drive_link",
+          "title": "Confirmez votre alignement avec nos valeurs",
+          "text": "Votre adhésion implique la signature du manifeste du Mouvement Tilt, garantissant votre engagement envers nos valeurs de transformation écologique comme un bien commun.\n\nSi possible, inscrivez-vous dans une dynamique pluriannuelle afin de se construire et d’assurer une continuité des projets.",
           "icon": "/src/assets/uploads/vector-2.svg"
-        }
-      ]
-    },
-    {
-      "type": "callToAction",
-      "title": "Alors, ça fait Tilt ?",
-      "text": "Votre engagement auprès du Mouvement Tilt ne se limite pas à un soutien financier : il devient un levier pour initier une transition systémique et durable, en partenariat avec des acteurs qui partagent vos ambitions pour un monde soutenable.",
-      "dark": false,
-      "decorationColor": "kaki",
-      "buttons": [
+        },
         {
-          "label": "tiltez avec nous !",
-          "href": "https://haphfh3nbbo.typeform.com/to/tY3sqSBz",
-          "style": "fullAcide"
-        }
-      ]
-    },
-    {
-      "type": "accordion",
-      "title": "Acteurs de la philanthropie : pourquoi rejoindre le Mouvement Tilt ?",
-      "cards": [
-        {
-          "title": "Accélérez l’impact de vos financements au service de la transition écologique",
-          "text": "Rejoindre le Mouvement Tilt, c’est maximiser l’efficacité de vos investissements philanthropiques en soutenant un collectif engagé qui accompagne concrètement les acteurs de l’intérêt général dans leur transition écologique.",
+          "title": "Rejoignez une communauté engagée",
+          "text": "Vous intégrez la communauté des Tilteurs, un réseau solidaire et dynamique qui partage les mêmes aspirations pour un monde plus juste, soutenable et désirable.\n\nNous mettrons tout en œuvre pour vous offrir des moments enrichissants et apprenants à travers des ateliers, événements et échanges permettant une montée en compétences collective.",
           "icon": "/src/assets/uploads/vector-3.svg"
         },
         {
-          "title": "Renforcez votre rôle de levier pour une transformation durable",
-          "text": "Avec le Mouvement Tilt, vous participez à une dynamique collective qui amplifie les capacités du secteur de l'intérêt général à inscrire la question environnementale au cœur de leurs actions. Vous devenez un acteur clé de la transformation des modèles organisationnels et sociaux nécessaires pour relever les défis environnementaux.",
-          "icon": "/src/assets/uploads/vector-1-2.svg"
-        },
-        {
-          "title": "Démultipliez l’impact systémique de votre action philanthropique",
-          "text": "Soutenir le Mouvement Tilt, c’est intégrer un réseau qui fait le lien entre les enjeux sociaux et environnementaux. Cela vous permet de contribuer à des projets transversaux qui préservent les écosystèmes vivants tout en renforçant la résilience et l’équité sociale.\n\n<br>",
-          "icon": "/src/assets/uploads/vector-2-2.svg"
-        },
-        {
-          "title": "Associez votre fondation à une démarche apprenante et collaborative",
-          "text": "En rejoignant le Mouvement, vous accédez à des espaces d’échanges et de co-construction avec des experts, des associations, et d’autres mécènes engagés. Cette démarche enrichit votre compréhension des enjeux écologiques et renforce votre capacité à déployer des stratégies philanthropiques innovantes et alignées avec les besoins réels du terrain.",
-          "icon": "/src/assets/uploads/vector-3-2.svg"
-        },
-        {
-          "title": "Incarnez votre rôle de précurseur pour inspirer le secteur philanthropique",
-          "text": "Intégrer le Mouvement Tilt, c’est afficher votre leadership en matière de transition écologique. Vous démontrez l’exemple en associant vos valeurs et votre action pour répondre aux attentes sociétales croissantes envers les philanthropes et contribuer directement aux objectifs globaux de soutenabilité.",
+          "title": "Devenez un ambassadeur de nos actions",
+          "text": "Vous pourrez diffuser nos appels à manifestations d’intérêt (AMI) auprès des associations ou structures que vous soutenez.\n\nVous aurez la possibilité de proposer aux associations partenaires de bénéficier des parcours d’accompagnement développés par le mouvement.",
           "icon": "/src/assets/uploads/vector-4.svg"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "title": "Ce qui a fait Tilt entre nous ! Parole aux fondations membres",
+      "url": "https://youtu.be/25bIS_V3qo8",
+      "decoration": "path"
+    },
+    {
+      "type": "richCards",
+      "title": "Très concrètement, votre apport peut être de deux natures :",
+      "cards": [
+        {
+          "title": "Adhésion financière",
+          "text": "Pour contribuer à apporter les ressources nécessaires au financement et à la conduite des projets portés par le mouvement. \n\nLe montant est libre, à vous de [<u>choisir quelle pierre vous apporterez à l’édifice.</u>](/les-membres#cairn)",
+          "icon": "/src/assets/uploads/group-84.svg"
         },
         {
-          "title": "Valorisez vos engagements et renforcez votre crédibilité",
-          "text": "Soutenir le Mouvement Tilt, c’est aussi renforcer l’image de votre fondation en valorisant vos engagements auprès de vos parties prenantes.",
+          "title": "Mécénat de compétences",
+          "text": "Afin de mobiliser vos ressources humaines et compétences techniques essentielles pour la mise en œuvre des projets et l’accompagnement des associations partenaires.",
           "icon": "/src/assets/uploads/vector-5.svg"
-        },
-        {
-          "title": "Préparez-vous aux enjeux futurs et diversifiez vos impacts",
-          "text": "En accompagnant la transition écologique des associations, vous anticipez les mutations sociales, économiques et réglementaires à venir, tout en diversifiant les impacts de vos engagements financiers pour une portée extra-financière encore plus significative.",
-          "icon": "/src/assets/uploads/vector-6.svg"
         }
       ]
     },
@@ -104,59 +84,79 @@
       ]
     },
     {
-      "type": "richCards",
-      "title": "Très concrètement, votre apport peut être de deux natures :",
+      "type": "accordion",
+      "title": "Acteurs de la philanthropie : pourquoi rejoindre le Mouvement Tilt ?",
       "cards": [
         {
-          "title": "Adhésion financière",
-          "text": "Pour contribuer à apporter les ressources nécessaires au financement et à la conduite des projets portés par le mouvement. \n\nLe montant est libre, à vous de [<u>choisir quelle pierre vous apporterez à l’édifice.</u>](/les-membres#cairn)",
-          "icon": "/src/assets/uploads/group-84.svg"
+          "title": "Accélérez l’impact de vos financements au service de la transition écologique",
+          "text": "Rejoindre le Mouvement Tilt, c’est maximiser l’efficacité de vos investissements philanthropiques en soutenant un collectif engagé qui accompagne concrètement les acteurs de l’intérêt général dans leur transition écologique.",
+          "icon": "/src/assets/uploads/vector-6.svg"
         },
         {
-          "title": "Mécénat de compétences",
-          "text": "Afin de mobiliser vos ressources humaines et compétences techniques essentielles pour la mise en œuvre des projets et l’accompagnement des associations partenaires.",
-          "icon": "/src/assets/uploads/vector-7.svg"
+          "title": "Renforcez votre rôle de levier pour une transformation durable",
+          "text": "Avec le Mouvement Tilt, vous participez à une dynamique collective qui amplifie les capacités du secteur de l'intérêt général à inscrire la question environnementale au cœur de leurs actions. Vous devenez un acteur clé de la transformation des modèles organisationnels et sociaux nécessaires pour relever les défis environnementaux.",
+          "icon": "/src/assets/uploads/vector-1-2.svg"
+        },
+        {
+          "title": "Démultipliez l’impact systémique de votre action philanthropique",
+          "text": "Soutenir le Mouvement Tilt, c’est intégrer un réseau qui fait le lien entre les enjeux sociaux et environnementaux. Cela vous permet de contribuer à des projets transversaux qui préservent les écosystèmes vivants tout en renforçant la résilience et l’équité sociale.\n\n<br>",
+          "icon": "/src/assets/uploads/vector-2-2.svg"
+        },
+        {
+          "title": "Associez votre fondation à une démarche apprenante et collaborative",
+          "text": "En rejoignant le Mouvement, vous accédez à des espaces d’échanges et de co-construction avec des experts, des associations, et d’autres mécènes engagés. Cette démarche enrichit votre compréhension des enjeux écologiques et renforce votre capacité à déployer des stratégies philanthropiques innovantes et alignées avec les besoins réels du terrain.",
+          "icon": "/src/assets/uploads/vector-3-2.svg"
+        },
+        {
+          "title": "Incarnez votre rôle de précurseur pour inspirer le secteur philanthropique",
+          "text": "Intégrer le Mouvement Tilt, c’est afficher votre leadership en matière de transition écologique. Vous démontrez l’exemple en associant vos valeurs et votre action pour répondre aux attentes sociétales croissantes envers les philanthropes et contribuer directement aux objectifs globaux de soutenabilité.",
+          "icon": "/src/assets/uploads/vector-4-2.svg"
+        },
+        {
+          "title": "Valorisez vos engagements et renforcez votre crédibilité",
+          "text": "Soutenir le Mouvement Tilt, c’est aussi renforcer l’image de votre fondation en valorisant vos engagements auprès de vos parties prenantes.",
+          "icon": "/src/assets/uploads/vector-5-2.svg"
+        },
+        {
+          "title": "Préparez-vous aux enjeux futurs et diversifiez vos impacts",
+          "text": "En accompagnant la transition écologique des associations, vous anticipez les mutations sociales, économiques et réglementaires à venir, tout en diversifiant les impacts de vos engagements financiers pour une portée extra-financière encore plus significative.",
+          "icon": "/src/assets/uploads/vector-6-2.svg"
         }
       ]
     },
     {
-      "type": "video",
-      "title": "Ce qui a fait Tilt entre nous ! Parole aux fondations membres",
-      "url": "https://youtu.be/25bIS_V3qo8",
-      "decoration": "path"
+      "type": "callToAction",
+      "title": "Alors, ça fait Tilt ?",
+      "text": "Votre engagement auprès du Mouvement Tilt ne se limite pas à un soutien financier : il devient un levier pour initier une transition systémique et durable, en partenariat avec des acteurs qui partagent vos ambitions pour un monde soutenable.",
+      "dark": false,
+      "decorationColor": "kaki",
+      "buttons": [
+        {
+          "label": "tiltez avec nous !",
+          "href": "https://haphfh3nbbo.typeform.com/to/tY3sqSBz",
+          "style": "fullAcide"
+        }
+      ]
     },
     {
-      "type": "heroMovement",
-      "title": "Se mettre en mouvement",
-      "subtitle": "Pour l’écosystème philanthropique",
-      "text": "“J’ai bien envie de Tilter avec vous … mais dites-moi ce que ça implique”",
-      "listTitle": "En devenant membre de l’association Mouvement Tilt :",
-      "cover": "/src/assets/uploads/movement-ef041e6a26.webp",
-      "cards": [
+      "type": "linkBanner",
+      "title": "Besoin de s’informer à tête reposée avant de prendre une décision ? Téléchargez notre documentation.",
+      "subtitle": "Se documenter",
+      "links": [
         {
-          "title": "Prenez part à la gouvernance du mouvement",
-          "text": "Vous avez la possibilité de participer aux assemblées générales annuelles en tant que membre.\n\nLors de ces assemblées, vous pouvez, si vous le souhaitez, candidater pour intégrer une instance de gouvernance et contribuer activement aux orientations stratégiques du mouvement.",
-          "icon": "/src/assets/uploads/vector-8.svg"
+          "label": "La présentation du Mouvement pour l’écosystème philanthropique",
+          "href": "https://drive.google.com/file/d/1rdsTEP9CwMV3ZnR-yXXPUvTTmm5lyIKt/view?usp=drive_link",
+          "icon": "/src/assets/uploads/vector-7.svg"
         },
         {
-          "title": "Contribuez activement à nos actions",
-          "text": "Vous pouvez rejoindre un ou plusieurs groupes de travail thématiques alignés avec vos compétences et centres d’intérêt, afin de contribuer à l’atteinte des ambitions du Mouvement Tilt.\n\nVous avez la possibilité de participer à des projets collaboratifs qui renforcent la transition écologique.",
+          "label": "Le budget prévisionnel de 2025",
+          "href": "https://drive.google.com/file/d/139MuA9z-XcyV30gI3Ga1hl3Lb-fdvdqd/view?usp=drive_link",
           "icon": "/src/assets/uploads/vector-1-3.svg"
         },
         {
-          "title": "Confirmez votre alignement avec nos valeurs",
-          "text": "Votre adhésion implique la signature du manifeste du Mouvement Tilt, garantissant votre engagement envers nos valeurs de transformation écologique comme un bien commun.\n\nSi possible, inscrivez-vous dans une dynamique pluriannuelle afin de se construire et d’assurer une continuité des projets.",
+          "label": "Le dernier rapport d'activité",
+          "href": "https://drive.google.com/file/d/1GEWC0r8i9msfM3ybXQm2PNBQCdpm0ZdG/view?usp=drive_link",
           "icon": "/src/assets/uploads/vector-2-3.svg"
-        },
-        {
-          "title": "Rejoignez une communauté engagée",
-          "text": "Vous intégrez la communauté des Tilteurs, un réseau solidaire et dynamique qui partage les mêmes aspirations pour un monde plus juste, soutenable et désirable.\n\nNous mettrons tout en œuvre pour vous offrir des moments enrichissants et apprenants à travers des ateliers, événements et échanges permettant une montée en compétences collective.",
-          "icon": "/src/assets/uploads/vector-3-3.svg"
-        },
-        {
-          "title": "Devenez un ambassadeur de nos actions",
-          "text": "Vous pourrez diffuser nos appels à manifestations d’intérêt (AMI) auprès des associations ou structures que vous soutenez.\n\nVous aurez la possibilité de proposer aux associations partenaires de bénéficier des parcours d’accompagnement développés par le mouvement.",
-          "icon": "/src/assets/uploads/vector-4-2.svg"
         }
       ]
     }
