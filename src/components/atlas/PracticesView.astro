@@ -1,0 +1,31 @@
+---
+import { dimensions, levers, themes, type AtlasAssociation } from '../../domain/atlas/association';
+import EmptyResult from './EmptyResult.astro';
+import PracticeCard from './PracticeCard.astro';
+import Toolbar from './Toolbar.astro';
+
+interface Props {
+  associations: AtlasAssociation[];
+}
+
+const { associations } = Astro.props;
+const total = associations.reduce((sum, association) => sum + association.practices.length, 0);
+const same = (value: string) => ({ value, label: value });
+const filters = [
+  { name: 'theme' as const, label: 'Thématique', options: themes.map(same) },
+  { name: 'dimension' as const, label: 'Dimension DD', options: dimensions.map(same) },
+  { name: 'lever' as const, label: 'Levier', options: levers.map(same) },
+];
+---
+
+<section data-view="practices" data-count-template="{shown} pratiques" hidden>
+  <Toolbar placeholder="Rechercher une pratique…" filters={filters} count={`${total} pratiques`} />
+  <ul class="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-4">
+    {associations.flatMap((association) =>
+      association.practices.map((practice, position) => (
+        <PracticeCard association={association} practice={practice} position={position} />
+      )),
+    )}
+  </ul>
+  <EmptyResult message="Aucune pratique ne correspond à ces filtres." />
+</section>

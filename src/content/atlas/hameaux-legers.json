@@ -1,0 +1,49 @@
+{
+  "name": "Hameaux Légers",
+  "tagline": "Un habitat plus écologique, accessible et participatif",
+  "sectors": ["Développement économique et local"],
+  "city": "Saint-André-des-Eaux",
+  "created": 2017,
+  "employees": 15,
+  "employeesLabel": "15 salariés (dont temps partiel) et 3 services civiques",
+  "budget": 922252,
+  "budgetLabel": "922 252 € (2025)",
+  "volunteers": "~ 50 bénévoles réguliers et 500 adhérents",
+  "beneficiaries": "~ 30 projets accompagnés en France, dont 9 hameaux finalisés",
+  "financing": "Prestations communes (accompagnement, formations), subventions publiques (Ministères, Régions, ADEME, appels à projets) et mécénat privé",
+  "territoryLabel": "Échelle nationale (Bretagne, Sud-Est, Nord, Sud-Ouest)",
+  "description": "Créée en 2017 en Ardèche par des architectes navals et des élus locaux, reprise en 2019 par un groupe d'amis, Hameaux Légers accompagne la création de lieux de vie participatifs et accessibles au service d'une ruralité vivante. Dans un écohameau, chaque foyer est propriétaire de son habitat réversible et l'association d'habitants contractualise avec la mairie pour la location du terrain communal. Les communes gardent la maîtrise foncière, neutralisant la spéculation. Le hameau léger combine trois dimensions : économique, écologique et sociale.",
+  "order": 7,
+  "territories": ["National"],
+  "stakes": "La stratégie 2026-2030 fixe le cap pour faire de l'écohameau une alternative crédible au lotissement bétonné à l'échelle nationale. Cela implique une évolution des imaginaires mais aussi une transmission des compétences pour que d'autres structures accompagnent des projets en autonomie.",
+  "strength": "Reconnu par les institutions, le bail réel solidaire (BRS) offre un cadre juridique solide. En dissociant la propriété de l'habitat de celle du terrain, il sécurise les habitants sur le long terme, facilite l'accès au crédit et rend le modèle accessible à 87 % de la population française.",
+  "obstacle": "Un hameau léger prend 2 à 3 ans à se constituer, de l'étude de faisabilité à l'installation des habitants. Avec seulement 9 hameaux finalisés, l'association manque encore de recul pour documenter, témoigner et convaincre à grande échelle. Le temps long est inhérent au modèle.",
+  "website": "https://hameaux-legers.org",
+  "latitude": 48.3024,
+  "longitude": -2.204,
+  "logo": "/src/assets/atlas/logos/hameaux-legers.png",
+  "logoAlt": "Hameaux Légers",
+  "sheet": "/atlas/fiches/hameaux-legers.pdf",
+  "practices": [
+    {
+      "title": "Gouverner en holacratie",
+      "theme": "Gouvernance",
+      "dimensions": ["Social"],
+      "levers": ["Décider avec les personnes concernées"],
+      "text": "L'association fonctionne en gouvernance partagée depuis 2019, organisée en quatre pôles opérationnels : Accompagner, Sensibiliser & Relier, Transmettre, et Pérenniser. Chaque pôle, représenté par un coordinateur élu et porte-parole des sujets transversaux, fonctionne en cercle autonome. Les décisions se prennent par consentement et les responsables sont désignés par élection sans candidat avec des mandats d'un an. Cette gouvernance a d'abord été portée par les fondateurs déjà formés à ces pratiques car elle demande un temps d'apprentissage réel, mais une fois l'équipe formée, elle devient naturelle et libère de l'autonomie."
+    },
+    {
+      "title": "Transmettre et documenter son modèle",
+      "theme": "Pratiques opérationnelles & technologiques",
+      "dimensions": ["Social"],
+      "levers": ["Essaimer, transmettre et partager"],
+      "text": "Hameaux Légers souhaite former, documenter et transmettre pour que l'habitat léger soit davantage reconnu. Pour cela, l'association partage des ressources (publication d'un livre, MOOC sur l'habitat léger, parcours en ligne gratuit pour accompagner concrètement de développement d'un écohameau), propose des formations en présentiel, ou encore collabore avec des organismes locaux (par exemple, avec Éclis et Steredenn, l'association vise à créer un nouveau métier : “accompagnateur à l'autoconstruction et à l'autoréhabilitation”, un profil entre artisan et facilitateur de projet). Pour transmettre sa soif de partage, l'association anime également un réseau intercollectif pour que les habitants des hameaux s'échangent directement leurs expériences."
+    },
+    {
+      "title": "Convaincre et accompagner les communes",
+      "theme": "Modèle socio-économique",
+      "dimensions": ["Économique"],
+      "text": "Tout hameau léger débute par l'engagement d'une commune, qui met un terrain à disposition et signe un bail de longue durée avec les habitants. Par conséquent, l'association a structuré un accompagnement complet à destination des collectivités comprenant : études de faisabilité, appui juridique, administratif et financier, et animation d'un réseau d'élus pour favoriser les retours d'expérience entre communes. L'association organise également des réunions d'information ouvertes aux habitants du territoire pour lever les préjugés sur l'habitat léger et co-concevoir les projets dès le départ. À terme, l'objectif est de former des partenaires locaux qui connaissent déjà leurs élus et leur territoire, pour qu'ils soient capables de porter cet accompagnement en autonomie."
+    }
+  ]
+}

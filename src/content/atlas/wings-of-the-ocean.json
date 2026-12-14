@@ -1,0 +1,49 @@
+{
+  "name": "Wings of the Ocean",
+  "tagline": "Milite pour un océan sans déchet",
+  "sectors": ["Sensibilisation et mobilisation pour la transition écologique et solidaire"],
+  "city": "Bordeaux",
+  "created": 2018,
+  "employees": 15,
+  "employeesLabel": "15 ETP en CDI, ~8 CDD saisonniers, 4-5 services civiques",
+  "budget": 1850000,
+  "budgetLabel": "1,85 million d'euros (2025)",
+  "volunteers": "~ 120 personnes/an sur les missions et 18 antennes bénévoles actives",
+  "beneficiaries": "Grand public sensibilisé sur tout le territoire",
+  "financing": "~ 95 % mécénat privé (fondations et entreprises) et ~ 5 % subventions publiques et collecte grand public",
+  "territoryLabel": "Échelle nationale",
+  "description": "Tout commence par un bateau, le Kraken, et la conviction qu'il fallait embarquer pour chasser le plastique en mer. Mais l'association comprend vite que 80 % des déchets viennent des terres. Wings of the Ocean pose l'ancre à terre et construit un modèle autour des littoraux et des territoires, articulé autour de trois axes : la collecte et la caractérisation des déchets, la production de données fiables via une approche scientifique, et la formation citoyenne par l'engagement bénévole de long terme. L'association travaille sur le continuum terre-mer.",
+  "order": 4,
+  "territories": ["National"],
+  "stakes": "Pour confronter ses choix et ne pas avancer seule, l'association structure un comité d'orientation stratégique réunissant mécènes, scientifiques, élus et sociologues. L'enjeu : rester une organisation apprenante, capable d'évoluer, afin de maintenir sa crédibilité scientifique au service d'une action de long terme.",
+  "strength": "Sa crédibilité scientifique, forgée par la rigueur du travail de terrain, s'est imposée comme boussole de l'association. Les chercheurs soulignent leur besoin de ces données fiables, patiemment collectées sur le terrain.",
+  "obstacle": "Le déploiement des missions de terrain dépend de la disponibilité de logements pour héberger les bénévoles. Cette contrainte pèse sur le calendrier et limite la fréquence et la portée des missions, jusqu'à la suppression de certaines missions estivales.",
+  "website": "https://www.wingsoftheocean.com",
+  "latitude": 44.7941,
+  "longitude": -0.6917,
+  "logo": "/src/assets/atlas/logos/wings-of-the-ocean.png",
+  "logoAlt": "Wings of the Ocean",
+  "sheet": "/atlas/fiches/wings-of-the-ocean.pdf",
+  "practices": [
+    {
+      "title": "Engager les bénévoles dans une mission immersive",
+      "theme": "Pratiques managériales",
+      "dimensions": ["Environnement", "Social"],
+      "levers": ["Densifier avant de croître"],
+      "text": "Les bénévoles s'engagent pour une durée minimale d'un mois à temps plein sur les missions. Ils vivent ensemble et évoluent dans un mode de vie slowlife avec une attention particulière portée à l'impact environnemental du quotidien (alimentation végétarienne et anti-gaspi grâce à la récupération d'invendus, réduction des déchets...). Après avoir été formés aux enjeux liés à l'océan et à la pollution plastique, leurs journées s'alternent entre ramassages et caractérisation des déchets, ainsi qu'actions de sensibilisation auprès du grand public. Les bénévoles s'engagent souvent par forte sensibilité aux questions environnementales, une sensibilité parfois teintée d'inquiétude ou d'un sentiment d'impuissance face à l'ampleur des défis écologiques. Au contact du terrain et du groupe, ces questionnements trouvent un espace pour être partagés et approfondis, avec les autres bénévoles comme avec les salariés de l'association. La mission agit alors comme un révélateur : le sentiment d'impuissance laisse progressivement place à une envie d'agir. Beaucoup de bénévoles parlent d'un véritable avant et après, non seulement dans leur compréhension des enjeux environnementaux, mais aussi dans leur conviction d'avoir un rôle à jouer."
+    },
+    {
+      "title": "Mobiliser grâce à ses propres outils participatifs",
+      "theme": "Pratiques opérationnelles & technologiques",
+      "dimensions": ["Environnement"],
+      "levers": ["Densifier avant de croître"],
+      "text": "La collecte de données est au cœur du modèle de l'association que ce soit pour sensibiliser ou soutenir la science. Après avoir longtemps utilisé des outils de science participative pour capitaliser ses données, limitant sa capacité d'analyse, l'association a finalement développé son propre outil de géolocalisation des déchets, WingsMap, et recruté une personne dédiée à la gestion des données. L'outil est conçu à la fois pour remonter les données collectées par les ramassages de terrain, mais aussi rendre les données consultables et exploitables par tous depuis leur site. Ainsi, l'outil permet d'enrichir la science participative et de sensibiliser par l'accès à la donnée."
+    },
+    {
+      "title": "Informer pour agir",
+      "theme": "Pratiques opérationnelles & technologiques",
+      "dimensions": ["Environnement"],
+      "text": "L'association transforme ses observations de terrain en ressources concrètes, sous différents formats (infographies, guide, support scolaire). Son dernier livre blanc \"Le plastique entre ambitions et contradictions : Comment être à la hauteur du changement ?\" explore les blocages systémiques de la lutte contre la pollution plastique et propose des pistes d'action concrètes à l'échelle des territoires. Il s'adresse aussi bien aux collectivités et élus qu'aux associations, chercheurs et citoyens qui souhaitent passer du constat à l'action."
+    }
+  ]
+}

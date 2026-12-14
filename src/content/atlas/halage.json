@@ -1,0 +1,53 @@
+{
+  "name": "Halage",
+  "tagline": "Réhabiliter les personnes et les territoires urbains",
+  "sectors": [
+    "Éducation, formation et insertion professionnelle",
+    "Développement économique et local"
+  ],
+  "city": "L'Île-Saint-Denis",
+  "created": 1994,
+  "employees": 40,
+  "employeesLabel": "~ 40 ETP",
+  "budget": 4618505,
+  "budgetLabel": "4 618 505 € (budget 2025)",
+  "volunteers": "Bénévoles et partenaires mobilisés autour des projets",
+  "beneficiaries": "116 personnes en insertion, 288 stagiaires, 141 participants au jardin l'Univert, 3 062 personnes accueillies sur Lil'Ô (2025)",
+  "financing": "~ 42 % chiffre d'affaires, 50 % subventions publiques et 7 % subventions privées",
+  "territoryLabel": "Échelle locale – 4 départements franciliens (75, 92, 93, 95)",
+  "description": "Halage est une association agréée Structure d'Insertion par l'Activité Économique (SIAE), créée en 1994 à L'Île-Saint-Denis. Spécialisée dans les espaces verts et l'horticulture urbaine, elle révèle les compétences des personnes éloignées de l'emploi en les engageant dans des activités utiles au territoire. Depuis trente ans, elle tisse un écosystème social, écologique et solidaire : chantiers d'insertion, ferme florale (Fleurs d'Halage), jardin solidaire (l'Univert), centre de formation agréé, pôle d'activités sur une ancienne friche (Lil'Ô) et pôle ESS coopératif (SCIC Cité PHARES).",
+  "order": 8,
+  "territories": ["Local"],
+  "stakes": "Consolider un modèle économique pérenne, capable de garantir la viabilité de chaque brique de l'écosystème malgré la baisse des financements publics, en préservant un modèle où les activités se renforcent mutuellement et produisent un impact durable.",
+  "strength": "Chaque nouvelle activité (formation, écoconstruction…) est pensée pour compléter et renforcer les autres. Cette approche lui permet de s'ancrer durablement dans les ressources du territoire tout en développant un écosystème où les projets se soutiennent et s'enrichissent mutuellement.",
+  "obstacle": "La dépendance aux appels à projets, que l'association cherche à dépasser en privilégiant des partenariats de long terme, plus stables et cohérents. Comme le résume son directeur : « On est tellement tout le temps dans une course qui nous épuise qu'on perd le sens et la motivation. »",
+  "website": "https://www.halage.fr",
+  "latitude": 48.929,
+  "longitude": 2.0081,
+  "logo": "/src/assets/atlas/logos/halage.png",
+  "logoAlt": "Halage",
+  "sheet": "/atlas/fiches/halage.pdf",
+  "practices": [
+    {
+      "title": "Co-construire avec les collectivités avec une formule magique de 7 Ps",
+      "theme": "Gouvernance",
+      "dimensions": ["Économique"],
+      "levers": ["S'allier plutôt que se faire concurrence"],
+      "text": "Halage a théorisé une autre manière de travailler avec les collectivités, qu'elle appelle le PPPPPPP : un Partenariat entre acteurs Publics, acteurs Privés (dont l'ESS) et Populations, construit de manière Pédagogique, pour la Paix et la Planète. Stéphane Berdoulet, son directeur, y ajouterait volontiers un huitième P : le Potentiel propre à chaque territoire. Derrière cet acronyme, l'association défend une conviction : ne pas être un simple prestataire, mais co-construire les diagnostics et les solutions avec les collectivités, en s'appuyant sur les ressources locales. Lil'Ô (voir action 3) en est une illustration : le projet est né de la coopération entre le département de la Seine-Saint-Denis, la ville de L'Île-Saint-Denis, les habitants et Halage. Cette logique dépasse ses propres projets. Face à la fragilisation du tissu associatif francilien, Halage a également initié un mouvement collectif d'associations pour interpeller les collectivités."
+    },
+    {
+      "title": "Coopérer en réseau pour aller plus loin",
+      "theme": "Modèle socio-économique",
+      "dimensions": ["Économique"],
+      "levers": ["S'allier plutôt que se faire concurrence"],
+      "text": "Le travail en réseau est l'une des valeurs fondatrices d'Halage. Il se concrétise à travers de nombreux partenariats : Faiseurs de Terres, porté avec Néo-Eco et Topager ; la cofondation des Alchimistes ; ou encore le projet européen Erasmus+ Welcome Work!, mené avec cinq partenaires autour de l'inclusion des personnes issues de la migration dans les métiers de la construction. Cette logique de coopération se retrouve aussi dans ses lieux : le PHARES réunit une dizaine de structures de l'ESS, tandis que La Balise, ancien hangar industriel réhabilité en 2024, accueille de nouveaux espaces de travail partagés."
+    },
+    {
+      "title": "Transformer une friche en laboratoire vivant (Lil'Ô)",
+      "theme": "Pratiques opérationnelles & technologiques",
+      "dimensions": ["Environnement"],
+      "levers": ["Tisser ensemble l'écologique et le social"],
+      "text": "En 2018, Halage s'est vu confier la réhabilitation d'une ancienne friche industrielle de 3,6 hectares à la pointe nord de L'Île-Saint-Denis. L'objectif de Lil'Ô : transformer cette friche en espace naturel avec des activités écologiques ouvertes à tous en 10 ans. On y trouve aujourd'hui 6 000 m de fleurs cultivées en bio sur un ancien sol pollué, une plateforme de recherche sur la reconstruction des sols (Faiseurs de Terres), des formations proposées par les École Être, des visites et des ateliers de sensibilisation ainsi que plusieurs programmes de recherche scientifique, dont l'IPAUP 93, mené avec des chercheurs en pédologie, écologie, sociologie et anthropologie sur la pollution des sols en Seine-Saint-Denis. En quelques années, cette friche est devenue un lieu vivant, productif et partagé."
+    }
+  ]
+}

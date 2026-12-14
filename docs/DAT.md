@@ -22,7 +22,7 @@ Visiteur ◄── mouvement-tilt.com ◄── GitHub Pages (fichiers statiques
 | Styles | Tailwind CSS 4 | Le site d'origine utilise Tailwind |
 | Contenu | Fichiers dans `src/content/`, schémas Zod | Versionné ; une saisie invalide bloque la mise en ligne |
 | Administration | Sveltia CMS, auto-hébergé | Formulaires sans serveur |
-| Police Poppins | `@fontsource/poppins`, auto-hébergée | Aucun appel à Google |
+| Polices Poppins et Space Grotesk | `@fontsource/*`, auto-hébergées | Aucun appel à Google ; Space Grotesk sert aux titres de l’Atlas, comme sur l’ancien |
 | Texte enrichi | Markdown, rendu par `marked` au build | Lisible et modifiable dans l’administration |
 | Images | `src/assets/`, converties en webp (Sveltia à l'envoi, Astro au build) | Pas de S3 ni d'ImageKit |
 | Hébergement | GitHub Pages | Gratuit pour un dépôt public |
@@ -112,3 +112,12 @@ Alerte connue (14/12/2026) : 5 vulnérabilités *modérées* via `svgo` (dépend
 | Back-office Strapi | Supprimé, contenu dans le dépôt |
 | Images | Dans le dépôt, sans S3 (à revoir si le dépôt dépasse environ 1 Go) |
 | Prévisualisation en ligne | Aucune : vérification en local ou après publication |
+
+## Atlas des pratiques (`/atlas/`)
+
+Page statique unique : fiches, pratiques, ressources et démarche sont dans le HTML ; le script ne fait que filtrer, afficher et suivre l’adresse (`#/asso/<slug>`, `#/pratiques`…).
+
+- Règles : `src/domain/atlas/` (filtres, recherche, CSV, adresses, carte). Composants : `src/components/atlas/`.
+- Associations et pratiques : `src/content/atlas/`, éditables dans l’administration. Le point sur la carte vient de la latitude et de la longitude.
+- Documents à télécharger : `public/atlas/`, remplacés à la main en gardant le même nom de fichier.
+- Le CSV (`/atlas/Pratiques-Tilt.csv`) est produit à la construction du site ; les cellules commençant par `=`, `+`, `-` ou `@` sont neutralisées (formules de tableur).

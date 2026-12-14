@@ -1,0 +1,49 @@
+{
+  "name": "MJC Berlioz",
+  "tagline": "Cultiver un contre-pouvoir positif",
+  "sectors": ["Loisir, sport, vie sociale"],
+  "city": "Pau",
+  "created": 1979,
+  "employees": 6,
+  "employeesLabel": "6 ETP",
+  "budget": 800000,
+  "budgetLabel": "~ 800 000 € (2025)",
+  "volunteers": "~ 200/an – 30 actifs/semaine – équivalent à 11 ETP",
+  "beneficiaries": "~ 1 000 adhérents, 40 % habitent le quartier Berlioz",
+  "financing": "40 % autofinancement, 60 % de subventions publiques et privées (Ville, CAF, Région, Département, fondations)",
+  "territoryLabel": "Échelle locale – Quartier de Berlioz à Pau",
+  "description": "Fondée en 1979 à l'initiative de femmes migrantes espagnoles en quête d'un lieu de rencontre, la MJC Berlioz s'est construite autour de la volonté de permettre aux habitants d'agir collectivement sur leur cadre de vie via des projets artistiques et participatifs. Elle propose ateliers (cuisine, couture, bois, réparation de vélo…), café citoyen, épicerie sociale et solidaire (Épisol) et animations avec les associations du quartier. Implantée dans un quartier prioritaire de Pau, son ambition est de « passer d'un quartier vivable à un quartier vivant ».",
+  "email": "contact@mjcberlioz.org",
+  "order": 3,
+  "territories": ["Local"],
+  "stakes": "Après 15 ans de construction patiente, la MJC souhaite affirmer pleinement son identité d'écolieu. Déjà incarnée au quotidien, cette identité donnerait une cohérence uniforme à l'ensemble des projets afin d'embarquer plus largement habitants, bénévoles, partenaires et élus.",
+  "strength": "Profondément ancrée dans son quartier depuis 45 ans, reconnue et légitime, elle a construit un fort sentiment d'appartenance : les habitants ne sont pas usagers du lieu, ils en sont les acteurs. Cette mobilisation collective fait la force de la structure.",
+  "obstacle": "Le rythme intense des dernières années a conduit à l'épuisement de l'équipe salariée et à une fatigue des bénévoles. À cela s'ajoutent des coupes budgétaires publiques brutales et imprévisibles s'élevant à 90 000 € en 2025.",
+  "website": "https://www.mjcberlioz.org",
+  "latitude": 43.2724,
+  "longitude": -0.4742,
+  "logo": "/src/assets/atlas/logos/mjc-berlioz.png",
+  "logoAlt": "MJC Berlioz",
+  "sheet": "/atlas/fiches/mjc-berlioz.pdf",
+  "practices": [
+    {
+      "title": "Sensibiliser à l'environnement par un écolieu",
+      "theme": "Pratiques opérationnelles & technologiques",
+      "dimensions": ["Environnement"],
+      "levers": ["Tisser ensemble l'écologique et le social"],
+      "text": "La MJC Berlioz s'est peu à peu construite en écolieu, assurant une cohérence entre l'ensemble de ses projets. L'écolieu dispose notamment 5 hectares d'espaces verts, en plein cœur d'un quartier prioritaire, dédiés à la préservation de la nature en ville et au vivre ensemble en convention avec la Ville. Sur ce terrain, elle dispose d'un café associatif, d'une épicerie solidaire, des jardins partagés, des espaces de promenade et une Aire Terrestre Éducative (labellisée par l'OFB) entretenue par les classes de l'école voisine. La MJC prépare également de nouveaux projets (forêt urbaine, mare écologique, espaces de construction libre pour les enfants, espaces de production agricole) alignés sur les objectifs de l'écolieu : faire de ce site un lieu pour reconnecter les habitants à la nature, lutter contre les effets du changement climatique et cultiver une citoyenneté écologique pour tous les publics."
+    },
+    {
+      "title": "Accueillir chaque bénévole individuellement",
+      "theme": "Pratiques managériales",
+      "dimensions": ["Social"],
+      "text": "Chaque personne souhaitant s'engager bénévolement bénéficie d'un rendez-vous individuel d'une heure pour visiter le lieu et découvrir les activités. Elle repart ainsi avec une idée claire des missions qu'elle pourrait mener. La MJC accueille aussi volontiers les projets que les bénévoles souhaitent porter. Comme le dit Jean-Michel : « on ne dit jamais non »."
+    },
+    {
+      "title": "Construire une vision commune avec « Berlioz 2030 »",
+      "theme": "Gouvernance",
+      "dimensions": ["Social"],
+      "text": "Pour se donner une vision commune et un cap partagé, la MJC a lancé le programme Berlioz 2030, en s'appuyant sur une démarche participative appelée AOC (Approches Orientées Changement). Ouverts aux administrateurs, bénévoles, sympathisants, habitants et acteurs du quartier, les 4 ateliers ont réuni une soixantaine de participants sur toute l'année 2024. L'AOC part d'une vision positive de l'avenir plutôt qu'alarmiste, et mobilise les acteurs dans une dynamique de coresponsabilité pour renforcer leur pouvoir d'agir collectif. Ce travail a permis de faire émerger une feuille de route pour les 5 années à venir partagée autour de grandes orientations, ensuite traduite sous la forme d'une grande frise illustrée affichée dans les locaux de la MJC."
+    }
+  ]
+}

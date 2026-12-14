@@ -1,0 +1,54 @@
+{
+  "name": "CéCler",
+  "tagline": "L'insertion autrement",
+  "sectors": ["Accès aux biens et services essentiels", "Inclusion sociale"],
+  "city": "Clermont-Ferrand",
+  "created": 1994,
+  "employees": 160,
+  "employeesLabel": "160 salariés",
+  "budget": 15000000,
+  "budgetLabel": "~ 15 M€ (2026)",
+  "volunteers": "Une cinquantaine de bénévoles réguliers (modèle reposant essentiellement sur le salariat professionnel)",
+  "beneficiaries": "3 000 personnes accompagnées quotidiennement",
+  "financing": "Principalement institutionnels (État, collectivités territoriales, Union européenne) et mécénat privé ponctuel",
+  "territoryLabel": "Échelle départementale – Puy-de-Dôme",
+  "description": "Née de la volonté de travailleurs sociaux convaincus que l'hébergement n'est pas une fin en soi, CéCler accompagne les personnes en situation de vulnérabilité vers un parcours d'insertion durable, en favorisant l'accès au logement, à l'emploi, à la santé et à l'autonomie. Portée par cette conviction depuis plus de 30 ans, CéCler connaît une croissance continue depuis dix ans, réunissant aujourd'hui 7 pôles d'expertise : Hébergement d'urgence (sans-abri, femmes victimes de violences, victimes de prostitution...), Insertion (CHRS, logement accompagné...), Asile (CADA, HUDA), Réfugiés (CPH, Réinstallation, Déplacés d'Ukraine...), Protection de l'enfance (Mineurs non accompagnés et jeunes majeurs), Santé (Lits Halte Soins Santé, Lits d'Accueil Médicalisés), Intégration et Territoires (Programme Agir, Intégration des primo-arrivants, programmes d'insertion professionnelle...). En parallèle, l'association s'attache depuis plusieurs années à intégrer une démarche écoresponsable dans son fonctionnement.",
+  "email": "contact@cecler.fr",
+  "order": 15,
+  "territories": ["Local"],
+  "stakes": "Intégrer l'écoresponsabilité dans toutes les actions de l'association — sans que ce soit vécu comme une contrainte, ni par les équipes ni par les personnes accompagnées — et aller jusqu'à faire de la transition écologique un vecteur d'insertion.",
+  "strength": "Leur capacité à agir dans l'urgence, sans attendre que toutes les conditions soient réunies. Pierre Brun, le directeur, le résume ainsi : « On y va, et on gère l'intendance après. » C'est cet état d'esprit qui a permis à l'association d'ouvrir un centre Covid de 115 places en quinze jours pendant le confinement, d'accueillir des salariés afghans dans la semaine suivant la chute de Kaboul, ou encore de mobiliser ses équipes entre Noël et le Jour de l'An lors du démantèlement de Calais.",
+  "obstacle": "CéCler constate un renforcement des exigences en matière de qualité et de pilotage, avec des référentiels d'évaluation qui tendent à s'harmoniser entre des structures aux missions et aux modèles économiques pourtant très différents. L'association souligne la nécessité d'adapter ces attentes aux réalités de l'hébergement d'urgence et s'interroge sur l'évolution de sa relation avec les financeurs, afin de préserver une logique de partenariat.",
+  "website": "https://cecler.fr",
+  "latitude": 45.7323,
+  "longitude": 3.1075,
+  "logo": "/src/assets/atlas/logos/cecler.png",
+  "logoAlt": "CéCler",
+  "sheet": "/atlas/fiches/cecler.pdf",
+  "practices": [
+    {
+      "title": "Diffuser l'écoresponsabilité par capillarité",
+      "theme": "Pratiques opérationnelles & technologiques",
+      "dimensions": ["Environnement", "Social"],
+      "levers": ["Tisser ensemble l'écologique et le social"],
+      "text": "La réflexion sur l'écoresponsabilité est d'abord venue du conseil d'administration. Comme CéCler ne fabrique rien et ne possède pas ses bâtiments, l'association a décidé de commencer par agir sur les comportements (tri, limiteurs d'eau, circuits de récupération...). Les salariés ont montré l'exemple, puis les personnes hébergées se sont approprié ces pratiques par capillarité. Celles-ci ont même poussé l'association à accélérer, estimant qu'on les sous-estimait en pensant qu'elles n'étaient pas prêtes. Les chantiers bénévoles, menés depuis quinze ans, ont suivi la même dynamique avec la revégétalisation de friches urbaines, la promotion des circuits courts et la récupération de matériaux. Désormais, insertion professionnelle et transition écologique se rejoignent régulièrement."
+    },
+    {
+      "title": "S'appuyer sur des « champions » et un peu de jeu",
+      "theme": "Pratiques managériales",
+      "dimensions": ["Social"],
+      "levers": [
+        "Tisser ensemble l'écologique et le social",
+        "Décider avec les personnes concernées"
+      ],
+      "text": "Pour embarquer les équipes sur l'écoresponsabilité, l'association a nommé des \"champions\" dans chaque service. Ces salariés relais donnent du sens à la démarche sur le terrain et œuvrent pour convaincre leurs collègues et les personnes accompagnées. Ils se réunissent tous les deux mois pour partager ce qui marche ou non. Entre les établissements, un baromètre interne crée une émulation, les services jouent en se mesurant sur des critères d'écoresponsabilité, sachant que le classement est sans cesse remis en cause au rythme du renouvellement des personnes accompagnées. Être en tête en avril ne garantit rien pour juin car il faut recommencer la sensibilisation à chaque fois que les résidents changent."
+    },
+    {
+      "title": "Assumer ses arbitrages sur les achats",
+      "theme": "Pratiques opérationnelles & technologiques",
+      "dimensions": ["Environnement", "Économique"],
+      "levers": ["Tisser ensemble l'écologique et le social"],
+      "text": "CéCler a entamé cette année une révision de sa politique d'achat sur des critères environnementaux et de proximité. L'association sélectionne ainsi ses nouveaux fournisseurs sur les critères définis, en allant jusqu'à accepter de payer plus cher lorsque c'est justifié. Les décisions sont discutées collectivement et toujours assorties d'une clause de revoyure à deux ans, ce qui oblige à trancher sans prétendre avoir trouvé la vérité définitive. Dans cette même logique, l'association souhaite convertir sa flotte vers des véhicules hybrides et électriques. Elle a poussé le raisonnement jusqu'au bout : un véhicule électrique neuf ne devient « rentable » sur le plan carbone qu'après 30 000 à 50 000 km. Comme l'association roule peu (elle est ancrée localement), elle achète ces véhicules d'occasion, avec ces kilomètres déjà au compteur. Ils sont ainsi à l'équilibre carbone dès l'achat, tout en consommant moins que les véhicules thermiques à l'usage."
+    }
+  ]
+}

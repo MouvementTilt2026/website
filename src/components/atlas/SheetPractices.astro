@@ -1,0 +1,35 @@
+---
+import type { Practice } from '../../domain/atlas/association';
+import { themeBackground, themeBorder } from './theme-colors';
+
+interface Props {
+  practices: Practice[];
+}
+
+const { practices } = Astro.props;
+---
+
+<ol class="mt-1.5 flex flex-col gap-3">
+  {practices.map((practice, index) => (
+    <li
+      class:list={[
+        'border-line rounded-field border-[1.5px] border-l-5 border-dashed border-l-solid px-4 py-3.5 data-highlighted:animate-flash',
+        themeBorder[practice.theme],
+      ]}
+    >
+      <div class="mb-1.5 flex flex-wrap items-center gap-2.5">
+        <span class="font-atlas-title text-heading text-[15px] font-bold">{index + 1}.</span>
+        <h4 class="flex-auto text-[15px]">{practice.title}</h4>
+        <span
+          class:list={[
+            'text-foret rounded-full px-[9px] py-0.5 text-[10px] font-bold',
+            themeBackground[practice.theme],
+          ]}
+        >
+          {practice.theme}
+        </span>
+      </div>
+      <p class="text-muted text-[12.8px]">{practice.text}</p>
+    </li>
+  ))}
+</ol>

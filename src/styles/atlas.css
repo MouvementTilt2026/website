@@ -1,0 +1,112 @@
+@import 'tailwindcss';
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-ext-400.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-ext-500.css';
+@import '@fontsource/poppins/latin-600.css';
+@import '@fontsource/poppins/latin-ext-600.css';
+@import '@fontsource/poppins/latin-700.css';
+@import '@fontsource/poppins/latin-ext-700.css';
+@import '@fontsource/space-grotesk/latin-500.css';
+@import '@fontsource/space-grotesk/latin-ext-500.css';
+@import '@fontsource/space-grotesk/latin-600.css';
+@import '@fontsource/space-grotesk/latin-ext-600.css';
+@import '@fontsource/space-grotesk/latin-700.css';
+@import '@fontsource/space-grotesk/latin-ext-700.css';
+
+@custom-variant light (&:where([data-theme='light'] *));
+
+@theme {
+  --color-foret: #1a2f2f;
+  --color-foret-clair: #244040;
+  --color-vert: #c3fd97;
+  --color-vert-clair: #d8ffba;
+  --color-jaune: #effba6;
+  --color-jaune-clair: #fcffec;
+  --color-kaki: #9db280;
+  --color-kaki-clair: #a1cca5;
+  --color-fluo: #c3fd97;
+
+  --font-poppins: 'Poppins', sans-serif;
+  --font-atlas-title: 'Space Grotesk', 'Poppins', sans-serif;
+
+  --radius-card: 18px;
+  --radius-field: 12px;
+
+  --animate-flash: flash 1.6s ease;
+  --animate-pop: pop 0.22s ease;
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
+  @keyframes flash {
+    30% {
+      background-color: color-mix(in srgb, #c3fd97 20%, transparent);
+    }
+  }
+}
+
+@theme inline {
+  --color-bg: var(--atlas-bg);
+  --color-surface: var(--atlas-surface);
+  --color-surface-2: var(--atlas-surface-2);
+  --color-ink: var(--atlas-ink);
+  --color-muted: var(--atlas-muted);
+  --color-heading: var(--atlas-heading);
+  --color-line: var(--atlas-line);
+  --color-field: var(--atlas-field);
+  --color-land: var(--atlas-land);
+  --shadow-card: var(--atlas-shadow);
+}
+
+@layer base {
+  [data-theme='dark'] {
+    --atlas-bg: var(--color-foret);
+    --atlas-surface: var(--color-foret-clair);
+    --atlas-surface-2: #2c4a4a;
+    --atlas-ink: var(--color-jaune-clair);
+    --atlas-muted: var(--color-kaki-clair);
+    --atlas-heading: var(--color-vert);
+    --atlas-line: rgb(195 253 151 / 18%);
+    --atlas-field: #1e3838;
+    --atlas-land: #33565657;
+    --atlas-shadow: 0 10px 30px rgb(0 0 0 / 35%);
+  }
+
+  [data-theme='light'] {
+    --atlas-bg: var(--color-jaune-clair);
+    --atlas-surface: #ffffff;
+    --atlas-surface-2: #f2f6e8;
+    --atlas-ink: var(--color-foret);
+    --atlas-muted: #5a736b;
+    --atlas-heading: var(--color-foret);
+    --atlas-line: rgb(26 47 47 / 12%);
+    --atlas-field: #ffffff;
+    --atlas-land: #e4efd6;
+    --atlas-shadow: 0 10px 26px rgb(26 47 47 / 10%);
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-bg text-ink font-poppins leading-[1.55] antialiased transition-colors duration-300;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    @apply font-atlas-title font-bold tracking-[0.2px];
+  }
+
+  button {
+    @apply cursor-pointer leading-[normal];
+  }
+}

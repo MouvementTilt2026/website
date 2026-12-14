@@ -12,6 +12,7 @@ export const collections = {
     loader: folder('associations'),
     schema: collection.association,
   }),
+  atlas: defineCollection({ loader: folder('atlas'), schema: collection.atlasAssociation }),
   memberTags: defineCollection({ loader: folder('member-tags'), schema: collection.memberTag }),
   postTags: defineCollection({ loader: folder('post-tags'), schema: collection.tag }),
   resourceTags: defineCollection({ loader: folder('resource-tags'), schema: collection.tag }),

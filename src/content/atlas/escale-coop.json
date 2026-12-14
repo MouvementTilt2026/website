@@ -1,0 +1,49 @@
+{
+  "name": "Escale Coop'",
+  "tagline": "Un centre social coopératif",
+  "sectors": ["Loisir, sport, vie sociale", "Accès aux biens et services essentiels"],
+  "city": "Beauvois-en-Cambrésis",
+  "created": 2025,
+  "employees": 10,
+  "employeesLabel": "10 ETP (dont 4 fonctionnaires mis à disposition)",
+  "budget": 550000,
+  "budgetLabel": "~ 550 000 € (2025)",
+  "volunteers": "~ 50 personnes – équivalent à 3 ETP par an",
+  "beneficiaries": "13 500 habitants couverts",
+  "financing": "Financements publics et privés (CAF, Département du Nord, CARSAT, MSA… & part communale équivalent à 1 €/habitant)",
+  "territoryLabel": "Échelle locale – 10 communes de la Communauté d'agglomération du Caudrésis Catésis (CA2C)",
+  "description": "Née en 1996 comme Maison des Jeunes à Beauvois-en-Cambrésis, la structure devient Centre Social en régie municipale en 2006. En 2022, face au refus de la CAF de continuer à financer un centre social sur un si petit territoire et à la nécessité de sécuriser les emplois, la directrice démarche les maires voisins et transforme la structure en association en janvier 2025. L'Escale Coop regroupe aujourd'hui 10 communes rurales de la Communauté d'agglomération du Caudrésis Catésis. L'équipe anime la vie locale et accompagne les habitants dans leurs démarches administratives, pour lutter contre l'isolement et créer du lien entre ces villages.",
+  "email": "centresocial.lescale@gmail.com",
+  "order": 0,
+  "territories": ["Local"],
+  "stakes": "Stabiliser et ancrer le modèle. Trois communes supplémentaires souhaitent rejoindre le projet, mais l'enjeu immédiat est de consolider la confiance des dix communes déjà embarquées et de faire reconnaître leur modèle fondé sur l'Économie de la Fonctionnalité et de la Coopération.",
+  "strength": "Grâce à la mobilisation de leurs habitants, les maires constatent des gains financiers immédiats et une capacité nouvelle à offrir des services qu'ils ne pouvaient pas proposer seuls. La confiance des maires est la ressource la plus précieuse de l'association.",
+  "obstacle": "L'équipe a atteint sa capacité maximale avec les moyens actuels. Accueillir de nouvelles communes supposerait de recruter, donc de sécuriser des financements publics supplémentaires — or le modèle reste largement dépendant de ces ressources, aujourd'hui sous pression.",
+  "website": "https://www.cslescale-coop.fr",
+  "latitude": 50.0222,
+  "longitude": 3.3787,
+  "logo": "/src/assets/atlas/logos/escale-coop.png",
+  "logoAlt": "Escale Coop'",
+  "sheet": "/atlas/fiches/escale-coop.pdf",
+  "practices": [
+    {
+      "title": "Placer les habitants aux commandes",
+      "theme": "Gouvernance",
+      "dimensions": ["Social"],
+      "levers": ["Décider avec les personnes concernées"],
+      "text": "L'Escale Coop est l'une des rares structures passées du modèle municipal au modèle associatif, élargissant son périmètre de 1 à 10 communes. Elle a profité de cette évolution pour repenser sa gouvernance autour des habitants : ils occupent aujourd'hui 20 places au Conseil d'Administration, soit le double des élus. L'action est structurée en commissions thématiques (jeunesse, parentalité, santé...) où des bénévoles imaginent, pilotent et mettent en place les projets aux côtés d'un salarié. Les Commissions Santé et Jeunesse ont ainsi repéré 8 collégiens en difficulté (confiance en soi, affectif, famille) — accompagnés tout au long de l'année par le projet Santé Mentale. Chaque action étant co-construite entre habitants, bénévoles et élus, l'association couvre 10 communes à effectif salarié constant. Pour réussir ce pari, le modèle s'inscrit dans l'Économie de la Fonctionnalité et de la Coopération, approche découverte grâce à l'accompagnement du cabinet Adéneis et approfondie au sein du Club Noé."
+    },
+    {
+      "title": "S'appuyer sur des habitants « personnes ressources »",
+      "theme": "Pratiques opérationnelles & technologiques",
+      "dimensions": ["Social"],
+      "text": "L'équipe s'appuie sur un réseau d'une vingtaine d'habitants bénévoles par secteur, appelés \"personnes ressources\". Ces véritables piliers locaux, qui connaissent bien leur commune et leurs habitants, peuvent autant assurer le relais de communication avec les jeunes, entretenir des relations avec la mairie (ex : pour la réservation de salles) ou encore co-encadrer des projets sur le terrain. Ce fonctionnement permet à l'association d'assurer son efficacité avec un seul animateur salarié par champ d'action."
+    },
+    {
+      "title": "Mutualiser les équipements entre communes",
+      "theme": "Pratiques opérationnelles & technologiques",
+      "dimensions": ["Économique", "Environnement"],
+      "text": "Bus de sortie scolaire, véhicule 9 places ou simple taille-bordure : l'association encourage les communes à mettre leurs équipements en commun, pour réduire les coûts comme l'impact environnemental. Son rôle est d'abord celui d'un facilitateur — créer les espaces de dialogue où ces échanges deviennent possibles. Par exemple, lors de la dernière réunion entre maires, il a suffi qu'un élu évoque son taille-bordure en panne, et l'achat qu'il s'apprêtait à faire, pour qu'un homologue lui propose de lui prêter le sien."
+    }
+  ]
+}

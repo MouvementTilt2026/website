@@ -1,0 +1,107 @@
+---
+import { withBase } from '../../domain/url/with-base';
+import AtlasIcon, { type IconName } from './AtlasIcon.astro';
+import { panel, primaryPill } from './pill';
+
+interface Props {
+  sheetCount: number;
+  csvHref: string;
+}
+
+const { sheetCount, csvHref } = Astro.props;
+const document = (file: string) => ({
+  href: withBase(import.meta.env.BASE_URL, `/atlas/${file}`),
+  file,
+});
+
+const resources: {
+  icon: IconName;
+  title: string;
+  summary: string;
+  download?: { href: string; file: string; label: string };
+}[] = [
+  {
+    icon: 'file',
+    title: 'La genèse du projet',
+    summary: 'La présentation complète du projet « Tour de France » (PDF).',
+    download: { ...document('A-propos-du-projet-Tour-de-France.pdf'), label: 'Ouvrir le PDF' },
+  },
+  {
+    icon: 'sheets',
+    title: "Les fiches d'inspiration",
+    summary: `Les ${sheetCount} fiches associations réunies en un seul document (PDF).`,
+    download: { ...document('Fiches-inspiration-Mouvement-Tilt.pdf'), label: 'Télécharger (PDF)' },
+  },
+  {
+    icon: 'table',
+    title: 'La liste des pratiques',
+    summary: 'Toutes les pratiques inspirantes, téléchargeables au format CSV / tableur.',
+    download: { href: csvHref, file: 'Pratiques-Tilt.csv', label: 'Télécharger (CSV)' },
+  },
+  {
+    icon: 'book',
+    title: "Le rapport complet de l'enquête",
+    summary: "Les apprentissages détaillés de l'enquête réalisée et la méthodologie utilisée.",
+    download: { ...document('Rapport-enquete-Mouvement-Tilt.pdf'), label: 'Télécharger le PDF' },
+  },
+  {
+    icon: 'chat',
+    title: 'Synthèse communicante',
+    summary: 'Un format court et accessible de 3 pages pour partager les enseignements clés.',
+    download: { ...document('Synthese-enquete-Mouvement-Tilt.pdf'), label: 'Télécharger le PDF' },
+  },
+  {
+    icon: 'press',
+    title: 'Communiqué de presse',
+    summary: 'Le communiqué officiel autour de la démarche.',
+  },
+  {
+    icon: 'dice',
+    title: 'Jeu de plateau',
+    summary:
+      "Un jeu imprimable pour découvrir et s'approprier les pratiques inspirantes : le plateau, le guide d'animation et la fiche action.",
+    download: { ...document('Jeu-Tour-de-France.zip'), label: 'Télécharger (zip)' },
+  },
+];
+const late = 'order-3 ml-0 shrink-0 max-[621px]:ml-[60px]';
+---
+
+<section data-view="resources" class="mx-auto max-w-[1000px]" hidden>
+  <h2 class="light:text-foret text-heading mt-1 mb-1.5 text-[28px]">Ressources</h2>
+  <p class="text-muted mb-[22px] text-sm">
+    Tous les livrables de la démarche, à consulter et télécharger.
+  </p>
+  <ul class="flex flex-col gap-3">
+    {resources.map(({ icon, title, summary, download }) => (
+      <li
+        class:list={[
+          panel,
+          'flex items-center gap-4 px-[18px] py-4 max-[621px]:flex-wrap',
+          { 'opacity-70': !download },
+        ]}
+      >
+        <span class="bg-surface-2 text-heading rounded-field order-1 flex size-11 shrink-0 items-center justify-center">
+          <AtlasIcon name={icon} class="size-[22px]" />
+        </span>
+        <div class="order-2 min-w-0 flex-auto max-[621px]:basis-full">
+          <h3 class="text-heading mb-[3px] text-base">{title}</h3>
+          <p class="text-muted text-[13px]">{summary}</p>
+        </div>
+        {download ? (
+          <a href={download.href} download={download.file} class:list={[primaryPill, late]}>
+            {download.label}
+          </a>
+        ) : (
+          <span
+            class:list={[
+              late,
+              'border-line text-muted rounded-full border border-dashed px-3.5 py-2 text-xs font-semibold whitespace-nowrap',
+            ]}
+          >
+            Bientôt disponible
+          </span>
+        )}
+      </li>
+    ))}
+  </ul>
+</section>

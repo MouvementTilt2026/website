@@ -1,0 +1,14 @@
+---
+import AtlasIcon from './AtlasIcon.astro';
+
+interface Props {
+  message: string;
+}
+
+const { message } = Astro.props;
+---
+
+<div class="text-muted px-5 py-[60px] text-center" data-empty hidden>
+  <AtlasIcon name="search" class="mx-auto mb-2.5 size-[46px] opacity-50" />
+  <p>{message}</p>
+</div>

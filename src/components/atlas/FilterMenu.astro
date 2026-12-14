@@ -1,0 +1,33 @@
+---
+import type { FilterName } from '../../domain/atlas/filtering';
+import AtlasIcon from './AtlasIcon.astro';
+
+interface Props {
+  name: FilterName;
+  label: string;
+  options: { value: string; label: string }[];
+}
+
+const { name, label, options } = Astro.props;
+---
+
+<details class="group relative" data-filter={name}>
+  <summary class="border-line bg-surface text-ink inline-flex cursor-pointer list-none items-center gap-2 rounded-full border px-4 py-[11px] text-[13.5px] font-semibold select-none [&::-webkit-details-marker]:hidden">
+    {label}
+    <span
+      class="bg-vert text-foret rounded-full px-[7px] py-px text-[11px] font-bold"
+      data-selected
+      hidden
+    ></span>
+    <AtlasIcon name="chevron" class="size-3 transition duration-200 group-open:rotate-180" />
+  </summary>
+  <fieldset class="border-line bg-surface rounded-field shadow-card absolute top-[calc(100%+8px)] left-0 z-40 max-h-[340px] min-w-[250px] overflow-auto border p-2.5">
+    <legend class="sr-only">{label}</legend>
+    {options.map((option) => (
+      <label class="hover:bg-surface-2 flex cursor-pointer items-center gap-2.5 rounded-lg p-2 text-[13.5px]">
+        <input type="checkbox" value={option.value} class="accent-kaki size-4 shrink-0" />
+        <span>{option.label}</span>
+      </label>
+    ))}
+  </fieldset>
+</details>

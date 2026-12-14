@@ -1,0 +1,29 @@
+---
+import outline from '../../assets/atlas/france.json';
+import { projectOnMap } from '../../domain/atlas/map-projection';
+
+interface Props {
+  latitude: number;
+  longitude: number;
+  city: string;
+}
+
+const { latitude, longitude, city } = Astro.props;
+const { x, y } = projectOnMap(latitude, longitude);
+---
+
+<figure class="border-line bg-surface rounded-field mt-3.5 border p-3 text-center">
+  <svg
+    class="mx-auto h-auto w-[150px]"
+    viewBox={`0 0 ${outline.width} ${outline.height}`}
+    aria-hidden="true"
+  >
+    {outline.paths.map((path) => (
+      <path d={path} class="fill-land stroke-kaki" stroke-width="1.4" stroke-linejoin="round" />
+    ))}
+    <circle cx={x} cy={y} r="11" class="fill-vert stroke-foret" stroke-width="3"></circle>
+  </svg>
+  <figcaption class="text-ink mt-1 text-[12.5px] font-semibold">
+    📍 Siège / site principal : {city}
+  </figcaption>
+</figure>

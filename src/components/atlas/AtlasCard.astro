@@ -1,0 +1,66 @@
+---
+import type { AtlasAssociation } from '../../domain/atlas/association';
+import {
+  budgetBucket,
+  budgetBucketLabels,
+  employeeBucket,
+  employeeBucketLabels,
+} from '../../domain/atlas/facets';
+import { toFilterableAssociation } from '../../domain/atlas/filtering';
+import { associationHref } from '../../domain/atlas/route';
+import Picture from '../ui/Picture.astro';
+import AtlasIcon from './AtlasIcon.astro';
+import { panel, sectorChip } from './pill';
+
+interface Props {
+  association: AtlasAssociation;
+}
+
+const { association } = Astro.props;
+const figures = [
+  { label: 'Salariés', value: employeeBucketLabels[employeeBucket(association.employees)].short },
+  { label: 'Budget', value: budgetBucketLabels[budgetBucket(association.budget)].short },
+  { label: 'Créée', value: association.created },
+];
+---
+
+<li
+  class:list={[
+    panel,
+    'hover:shadow-card hover:border-kaki relative flex flex-col gap-2.5 overflow-hidden p-4 transition duration-200 hover:-translate-y-[3px]',
+  ]}
+  data-item={association.slug}
+  data-filterable={JSON.stringify(toFilterableAssociation(association))}
+>
+  <div class="rounded-field flex h-[66px] items-center justify-center bg-white p-2">
+    <Picture
+      image={association.logo}
+      alt={association.logoAlt}
+      sizes="250px"
+      class="max-h-[52px] w-auto max-w-full object-contain"
+    />
+  </div>
+  <h2 class="text-heading mt-0.5 text-[17px]">
+    <a href={associationHref(association.slug)} class="after:absolute after:inset-0">
+      {association.name}
+    </a>
+  </h2>
+  <p class="text-muted text-[12.5px]">{association.tagline}</p>
+  <p class="text-ink flex items-center gap-[5px] text-[12.5px] font-semibold">
+    <AtlasIcon name="pin" class="text-kaki size-3.5" />
+    {association.city}
+  </p>
+  <ul class="flex flex-wrap gap-[5px]" aria-label="Secteurs">
+    {association.sectors.map((sector) => (
+      <li class={sectorChip}>{sector}</li>
+    ))}
+  </ul>
+  <dl class="border-line mt-auto flex flex-wrap gap-3.5 border-t pt-2">
+    {figures.map(({ label, value }) => (
+      <div class="text-muted text-[11.5px]">
+        <dt>{label}</dt>
+        <dd class="text-ink font-atlas-title text-[13px] font-bold">{value}</dd>
+      </div>
+    ))}
+  </dl>
+</li>

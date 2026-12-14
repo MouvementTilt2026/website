@@ -1,0 +1,26 @@
+---
+import type { AtlasAssociation } from '../../domain/atlas/association';
+
+interface Props {
+  association: AtlasAssociation;
+}
+
+const { association } = Astro.props;
+const facts = [
+  ['Date de création', association.created],
+  ['Salariés', association.employeesLabel],
+  ['Bénévoles', association.volunteers],
+  ['Bénéficiaires', association.beneficiaries],
+  ['Budget', association.budgetLabel],
+  ['Financements', association.financing],
+  ['Territoire', association.territoryLabel],
+];
+---
+
+<ul class="border-line bg-surface rounded-field border px-4 py-3.5">
+  {facts.map(([label, value]) => (
+    <li class="border-line border-b py-1.5 text-[12.8px] last:border-0">
+      <b class="text-heading font-atlas-title">{label} :</b> {value}
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,49 @@
+{
+  "name": "Réseau Étincelle",
+  "tagline": "Remobiliser les jeunes sans diplôme par l'entreprise",
+  "sectors": ["Éducation, formation et insertion professionnelle"],
+  "city": "Ennevelin",
+  "created": 2010,
+  "employees": 6,
+  "employeesLabel": "6 ETP & 80 formateurs prestataires",
+  "budget": 700000,
+  "budgetLabel": "~ 700 000 € (2025)",
+  "volunteers": "700 à 800 collaborateurs d'entreprises mécènes impliqués chaque année",
+  "beneficiaries": "~ 600 jeunes accompagnés par an",
+  "financing": "95 % mécénat privé (taxe d'apprentissage et mécénat d'entreprise) et 5 % financements publics",
+  "territoryLabel": "Échelle nationale – 13 régions métropolitaines",
+  "description": "Depuis 15 ans, le Réseau Étincelle remobilise des jeunes sortis du système scolaire, sans diplôme ni qualification, pour qu'ils deviennent « entrepreneurs de leur vie ». En partant de leurs passions et centres d'intérêt, l'association anime des parcours au cœur d'entreprises partenaires, combinant rencontres avec des professionnels et travail sur la confiance en soi. Elle a progressivement maillé les 13 régions métropolitaines, fidèle aux principes de la perma-association, modèle adopté il y a trois ans.",
+  "order": 2,
+  "territories": ["National"],
+  "stakes": "Depuis 3 ans, le Réseau s'est engagé à devenir la première perma-association. L'enjeu est d'incarner ce modèle en interne comme en externe et à tous les niveaux de l'écosystème (formateurs, mécènes, partenaires) tout en poursuivant son développement.",
+  "strength": "Tout se joue à l'échelle locale. Formateurs comme entreprises mécènes sont sélectionnés sur le territoire, si bien que 45 % des jeunes parcourent moins de 5 km pour rejoindre leur lieu de formation. Ce circuit court limite l'empreinte carbone et renforce l'ancrage territorial.",
+  "obstacle": "La première fragilité vient du mécénat d'entreprise : enchaînant les crises, beaucoup s'engagent plus difficilement sur la durée. En parallèle, la baisse des financements publics augmente la concurrence sur le mécénat privé.",
+  "website": "https://reseau-etincelle.com",
+  "latitude": 50.417,
+  "longitude": 3.1515,
+  "logo": "/src/assets/atlas/logos/reseau-etincelle.png",
+  "logoAlt": "Réseau Étincelle",
+  "sheet": "/atlas/fiches/reseau-etincelle.pdf",
+  "practices": [
+    {
+      "title": "Structurer son modèle en perma-association",
+      "theme": "Gouvernance",
+      "dimensions": ["Environnement", "Social", "Économique"],
+      "levers": ["Tisser ensemble l'écologique et le social"],
+      "text": "Inspiré de la permaculture et du modèle de perma-entreprise, il repose sur trois principes éthiques : prendre soin des humains, préserver la planète, se fixer des limites et partager les richesses. La démarche est née pendant le Covid, d'un constat sévère de Sylvain Breuzard, président de l'association : « on n'a jamais autant développé d'actions RSE, et pourtant la planète et les humains ne se sont jamais aussi mal portés ». Partant du principe qu'être une association ne rend pas vertueux automatiquement, le Conseil d'Administration s'est réuni quatre week-ends d'affilée pour construire la matrice de la perma-association. Ces principes orientent aujourd'hui concrètement leurs décisions : choix des mécènes, déplacements, financement, rythme de développement (ex d'actions : mise en place d'un abonnement Citiz, reversement d'intérêts bancaires à d'autres associations, priorisation du train et du télétravail, intégration du module Puzzle Climat dans les parcours de remobilisation). Conçu comme une matrice évolutive, ce modèle ouvert interroge en continu la cohérence entre actions menées et objectifs poursuivis."
+    },
+    {
+      "title": "Embarquer ses partenaires avec une formation à l'image de l'association",
+      "theme": "Pratiques managériales",
+      "dimensions": ["Social"],
+      "text": "Les formateurs employés sur les parcours sont des professionnels en activité (coachs, experts) qui bénéficient d'une formation délivrée par l'académie du Réseau Étincelle elle-même. En formation initiale et continue, ils sont formés sur des pédagogies alternatives initialement utilisées pour des cadres, qu'ils adaptent ensuite aux jeunes. L'objectif est d'éviter de reproduire les schémas scolaires qui n'ont pas fonctionné avec les jeunes.."
+    },
+    {
+      "title": "Embarquer durablement ses mécènes dans son quotidien",
+      "theme": "Modèle socio-économique",
+      "dimensions": ["Économique"],
+      "levers": ["Consolider son modèle économique et savoir montrer sa valeur"],
+      "text": "70 % des mécènes s'engagent sur 3 ans minimum, et certains sont présents depuis le début, grâce à deux facteurs clés : 1. Leur implication ne se limite pas à un soutien financier : lorsque leurs collaborateurs passent une semaine aux côtés des jeunes accompagnés, beaucoup décrivent une expérience marquante, qui améliore leur sentiment d'utilité, leur fierté d'appartenance et leur regard sur leur propre environnement professionnel. 2. Pour garantir ce lien direct entre les réalités du terrain et avec les acteurs qui participent concrètement au déploiement des parcours, tous les membres du CA sont eux-mêmes mécènes ou issus d'entreprises mécènes."
+    }
+  ]
+}

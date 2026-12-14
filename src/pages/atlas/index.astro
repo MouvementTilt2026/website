@@ -1,0 +1,38 @@
+---
+import AboutView from '../../components/atlas/AboutView.astro';
+import AssociationsView from '../../components/atlas/AssociationsView.astro';
+import AtlasBanner from '../../components/atlas/AtlasBanner.astro';
+import AtlasHeader from '../../components/atlas/AtlasHeader.astro';
+import PracticesView from '../../components/atlas/PracticesView.astro';
+import ResourcesView from '../../components/atlas/ResourcesView.astro';
+import Sheet from '../../components/atlas/Sheet.astro';
+import { withBase } from '../../domain/url/with-base';
+import { getAtlasAssociations } from '../../infrastructure/content/atlas-repository';
+import AtlasLayout from '../../layouts/AtlasLayout.astro';
+
+const associations = await getAtlasAssociations();
+const asset = (path: string) => withBase(import.meta.env.BASE_URL, path);
+const csvHref = asset('/atlas/Pratiques-Tilt.csv');
+---
+
+<AtlasLayout
+  title="L'atlas des pratiques inspirantes — Le Mouvement Tilt"
+  description="Explorez, filtrez et téléchargez les fiches des associations inspirantes rencontrées par le Mouvement Tilt."
+>
+  <AtlasHeader slot="header" />
+  <AtlasBanner
+    sheetsHref={asset('/atlas/Fiches-inspiration-Mouvement-Tilt.pdf')}
+    csvHref={csvHref}
+  />
+  <AssociationsView associations={associations} />
+  <PracticesView associations={associations} />
+  <ResourcesView sheetCount={associations.length} csvHref={csvHref} />
+  <AboutView />
+  {associations.map((association) => (
+    <Sheet association={association} />
+  ))}
+</AtlasLayout>
+
+<script>
+  import '../../components/atlas/atlas.client';
+</script>

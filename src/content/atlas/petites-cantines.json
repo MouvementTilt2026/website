@@ -1,0 +1,57 @@
+{
+  "name": "Les Petites Cantines",
+  "tagline": "Le lien par l'alimentation",
+  "sectors": ["Alimentation saine et durable", "Inclusion sociale"],
+  "city": "Lyon",
+  "created": 2016,
+  "employees": 60,
+  "employeesLabel": "~ 60 ETP en CDI (50 dans les cantines, 10 au siège), alternants, stagiaires et volontaires",
+  "budget": 1043387,
+  "budgetLabel": "1 043 387 € (2025)",
+  "volunteers": "~ 250 bénévoles engagés, 10 à 20 personnes par cantine",
+  "beneficiaries": "~ 200 000 repas servis, + de 19 000 adhérents, + de 45 000 convives",
+  "financing": "Tête de réseau : 74 % subventions privées, 18 % subventions publiques, 8 % ressources propres",
+  "territoryLabel": "Échelle nationale – 23 cantines partout en France et 6 projets en montage",
+  "description": "Les Petites Cantines est un réseau non lucratif de cantines de quartier où les convives se rencontrent autour de repas durables, participatifs et à prix libre. Après avoir expérimenté leur concept à Lyon, les fondateurs ouvrent une première cantine. Fondées sur l'entraide et l'intelligence collective, les cantines visent à créer des liens de qualité et une société plus confiante. En 2019, le réseau se structure en franchise sociale à but non lucratif pour accompagner l'ouverture de nouvelles cantines (23 aujourd'hui).",
+  "order": 13,
+  "territories": ["National"],
+  "stakes": "Poursuivre son développement tout en préservant son modèle. En 1 an et demi, le nombre de cantines a presque doublé. L'enjeu est de grandir sans perdre ce qui fait sa force (qualité de l'accompagnement, dynamique collective, ancrage local) et en consolidant les cantines existantes. Le prix libre n'assure pas la viabilité et implique de diversifier les revenus.",
+  "strength": "Les Petites Cantines fédèrent facilement grâce à un projet simple, concret et ancré localement. Dès sa création, la cantine est co-construite avec les habitants qui participent au développement du projet. Cette implication crée une dynamique collective qui permet souvent de mobiliser un groupe pour lancer la cantine.",
+  "obstacle": "Le modèle repose sur l'engagement des habitants et des bénévoles. Avec seulement 1 à 2 salariés par cantine, leur mobilisation est essentielle pour préparer les repas, animer le lieu et faire vivre l'association. Maintenir cette dynamique dans le temps est un enjeu clé.",
+  "website": "https://www.lespetitescantines.org",
+  "latitude": 45.5245,
+  "longitude": 4.5978,
+  "logo": "/src/assets/atlas/logos/petites-cantines.png",
+  "logoAlt": "Les Petites Cantines",
+  "sheet": "/atlas/fiches/petites-cantines.pdf",
+  "practices": [
+    {
+      "title": "Accueillir tous les publics par le prix libre",
+      "theme": "Modèle socio-économique",
+      "dimensions": ["Social"],
+      "levers": ["Tisser ensemble l'écologique et le social"],
+      "text": "Les repas et l'adhésion fonctionnent au prix libre : chacun donne ce qu'il veut et ce qu'il peut, sans barrière d'accès ni justificatif à fournir. Ce modèle permet d'accueillir aussi bien des habitués du quartier que des personnes qui découvrent la cantine, sans distinguer les publics. Le prix libre n'est donc pas seulement un mode de financement : il constitue un levier de mixité sociale, en réunissant autour d'une même table des personnes d'horizons divers, sans différence entre clients et bénéficiaires."
+    },
+    {
+      "title": "Ouvrir la participation à tous au quotidien",
+      "theme": "Gouvernance",
+      "dimensions": ["Social"],
+      "levers": ["Décider avec les personnes concernées"],
+      "text": "Chaque cantine s'appuie sur une équipe salariée pour l'encadrement, mais la vie du lieu repose entièrement sur un modèle participatif et collaboratif où tout le monde peut s'impliquer librement autant dans la construction du projet que dans son fonctionnement quotidien (ex : cuisiner, proposer des ateliers créatifs, s'investir dans le cercle de la gouvernance de la cantine...). Le projet appartient ainsi pleinement à ceux qui le font vivre, permettant à chaque convive de trouver facilement sa place."
+    },
+    {
+      "title": "Essaimer ses idées via un réseau accompagné",
+      "theme": "Modèle socio-économique",
+      "dimensions": ["Social"],
+      "levers": ["Essaimer, transmettre et partager"],
+      "text": "Chaque cantine est une association indépendante, mais aucune ne part de zéro ni n'avance seule. Le réseau repose sur un essaimage accompagné, avec une charte ADN qui fixe les principes communs et une équipe support qui favorise le partage. L'essentiel se joue dans la circulation des savoir-faire (recettes, outils, retours d'expérience...) à travers des échanges réguliers et de rencontres annuelles. Cette logique dépasse même le réseau à travers son accélérateur « À table ! » ouvert à d'autres projets de l'ESS grâce au soutien du Fonds Social Européen. Le réseau met également des ressources et méthodes à disposition depuis son site."
+    },
+    {
+      "title": "Servir une alimentation locale grâce à des partenaires engagés",
+      "theme": "Pratiques opérationnelles & technologiques",
+      "dimensions": ["Environnement"],
+      "levers": ["Tisser ensemble l'écologique et le social"],
+      "text": "Le fait maison, le bio, les produits locaux et de saison, et les invendus sont mis à l'honneur. Pour y parvenir, les équipes créent des liens directs avec des producteurs de la région, qui leur vendent une partie de la marchandise et donnent le reste. Cela permet de récupérer gratuitement ou à bas coût la totalité du pain et la majorité des fruits et légumes, ce qui allège considérablement les charges de la cantine. Cet engagement pour une alimentation durable est d'ailleurs l'un des piliers centraux inscrits dans la charte du réseau."
+    }
+  ]
+}

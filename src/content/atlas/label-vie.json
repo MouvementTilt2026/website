@@ -1,0 +1,49 @@
+{
+  "name": "Label Vie",
+  "tagline": "Accompagner les lieux de vie collectifs des plus vulnérables vers la transition sociale et écologique",
+  "sectors": ["Sensibilisation et mobilisation pour la transition écologique et solidaire"],
+  "city": "Paris",
+  "created": 2013,
+  "employees": 10,
+  "employeesLabel": "10 ETP répartis entre Paris et Marseille",
+  "budget": 1500000,
+  "budgetLabel": "1,5 million d'euros (2025)",
+  "volunteers": "~ 30 personnes (comité stratégique et comité de labellisation)",
+  "beneficiaries": "1 200 lieux de vie engagés, ~40 000 enfants et 11 500 professionnels",
+  "financing": "~ 40 % subventions publiques et 60 % subventions privées",
+  "territoryLabel": "Échelle nationale – présence dans 81 départements",
+  "description": "Label Vie accompagne les lieux de vie et les professionnels de la petite enfance vers des pratiques plus durables, saines et fertiles, sur le terrain et au niveau institutionnel. L'association a été fondée par Claire Grolleau, écotoxicologue, qui développe ses premières formations dans des crèches marseillaises dès 2005 avant de créer le référentiel national Écolo Crèche® en 2009, puis l'association en 2013.",
+  "order": 10,
+  "territories": ["National"],
+  "stakes": "L'association a construit un modèle reconnu dans la petite enfance et une expertise estimée par les politiques publiques. Elle souhaite aujourd'hui transposer ce savoir-faire à d'autres lieux de vie collectifs accueillant des publics vulnérables (adultes en situation de handicap, personnes âgées).",
+  "strength": "Label Vie a développé une connaissance fine des réalités du secteur. L'association comprend aussi bien les freins des équipes salariées que leurs leviers d'engagement, ce qui renforce la qualité de son accompagnement et sa crédibilité auprès des gestionnaires, professionnels et institutions.",
+  "obstacle": "La réussite repose avant tout sur l'adhésion des équipes accompagnées. Une direction engagée ne suffit pas : sans appropriation par les professionnels, les changements restent superficiels. Embarquer chaque salarié dans une dynamique collective constitue le principal défi.",
+  "website": "https://label-vie.org",
+  "latitude": 48.7691,
+  "longitude": 2.3257,
+  "logo": "/src/assets/atlas/logos/label-vie.png",
+  "logoAlt": "Label Vie",
+  "sheet": "/atlas/fiches/label-vie.pdf",
+  "practices": [
+    {
+      "title": "Accompagner avec une démarche sur mesure pour rendre autonome",
+      "theme": "Pratiques opérationnelles & technologiques",
+      "dimensions": ["Social"],
+      "levers": ["Tisser ensemble l'écologique et le social"],
+      "text": "Label Vie n'impose pas de programme générique aux structures accompagnées. Après un premier diagnostic sur plus de 500 critères (composition des objets, choix alimentaires, bien-être au travail…) réalisé avec l'équipe de la structure, celle-ci choisit les thématiques sur lesquelles elle souhaite progresser parmi 17 proposées, réparties entre enjeux écologiques (alimentation, produits d'entretien, lien à la nature, adaptation au changement climatique…) et sociaux (conditions de travail, relations avec les familles, activités proposées aux enfants…). La suite de l'accompagnement se poursuit avec des formations ciblées, un plan d'actions animé sur le terrain, puis une éventuelle labellisation pour trois ans, suite à quoi nouveau diagnostic permet de mesurer les progrès et de recommencer la procédure sur de nouvelles thématiques. Les structures engagées rejoignent par ailleurs un réseau national animé par Label Vie grâce à une plateforme en ligne de ressources et d'échanges, des webinaires thématiques et des rencontres régionales en présentiel. Ces ressources et temps d'échanges favorisent l'autonomie des équipes qui se mobilisent et se traduit dès la première année par des résultats tangibles : -28 % de consommation d'électricité et d'eau, -33 % de gaspillage alimentaire ou encore -48 % d'absentéisme du personnel."
+    },
+    {
+      "title": "Séparer les rôles pour une gouvernance crédible",
+      "theme": "Gouvernance",
+      "dimensions": ["Social"],
+      "text": "Le référentiel du label Écolo Crèche est développé par un comité stratégique de 30 personnes (gestionnaires de crèches, professionnels de terrain et représentants d'institutions comme la CNAF ou l'UNAF) qui se réunit 4 fois par an pour faire évoluer les critères au rythme du secteur. L'attribution des labels, elle, revient à un comité de labellisation entièrement indépendant du premier. Composé de professionnels de terrain, ce comité étudie les dossiers de manière anonymisée. Cette séparation des rôles permet d'embarquer les institutions et l'ensemble du secteur."
+    },
+    {
+      "title": "Peser sur les règles du secteur par le plaidoyer",
+      "theme": "Modèle socio-économique",
+      "dimensions": ["Environnement"],
+      "levers": ["S'attaquer aux causes, pas qu'aux symptômes"],
+      "text": "L'association consacre une part importante de son activité au plaidoyer, afin de faire évoluer les règles qui s'appliquent à l'ensemble du secteur de la petite enfance. Grâce à son engagement, l'association a notamment contribué au référentiel national sur la qualité d'accueil et au référentiel commun de compétences des professionnels. Elle a aussi été sollicitée par une commission d'enquête parlementaire sur les modèles économiques des crèches, et a travaillé avec l'ADEME sur l'impact comparé des différents types de couches. L'expertise développée par Label Vie a abouti en 2023 à un contrat à impact signé avec l'État."
+    }
+  ]
+}

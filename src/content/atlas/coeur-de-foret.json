@@ -1,0 +1,53 @@
+{
+  "name": "Cœur de Forêt",
+  "tagline": "Refonder l'équilibre entre forêts et humains",
+  "sectors": [
+    "Sensibilisation et mobilisation pour la transition écologique et solidaire",
+    "Développement international et humanitaire"
+  ],
+  "city": "Salviac",
+  "created": 2005,
+  "employees": 114,
+  "employeesLabel": "7 ETP au siège (Noisy-le-Grand), 7 ETP sur le projet Sud-Ouest et ~100 collaborateurs locaux à l'international",
+  "budget": 1700000,
+  "budgetLabel": "1,7 million d'euros (2026)",
+  "volunteers": "~ 20 personnes",
+  "beneficiaries": "500 propriétaires accompagnés en France",
+  "financing": "80 % mécénat d'entreprises et fondations (150 mécènes) et 20 % subventions publiques et collecte auprès des particuliers",
+  "territoryLabel": "Échelle locale (Occitanie et Bretagne) et internationale (Madagascar, Bolivie, Indonésie)",
+  "description": "Cœur de Forêt accompagne les propriétaires forestiers, les acteurs de la filière bois et les communautés locales vers une gestion régénérative qui préserve les écosystèmes tout en créant de la valeur économique et sociale. En France, elle aide les propriétaires à mieux connaître, entretenir et valoriser leurs bois. À l'international, elle travaille avec des communautés rurales pour développer des filières durables. Leur volonté : donner à chacun le pouvoir d'agir pour la préservation des forêts.",
+  "order": 5,
+  "territories": ["Local", "International"],
+  "stakes": "Un Français sur vingt est propriétaire forestier : un vivier immense de futurs acteurs de la préservation des forêts. Pour le mobiliser, l'association travaille à mieux vulgariser son approche pour s'adresser aussi aux propriétaires qui ne sont pas forestiers.",
+  "strength": "Leur expertise provient d'une équipe pluridisciplinaire (ingénieurs, forestiers, écologues) et de leurs années de terrain. C'est cette crédibilité qui convainc les acteurs de la filière et permet de construire des solutions concrètes et réalistes.",
+  "obstacle": "Alors que les financeurs raisonnent à court terme, la forêt se construit sur 15, 20, parfois 120 ans. Cette contradiction de temporalités contraint l'association à démontrer un impact à court terme pour des transformations qui, par nature, prennent du temps.",
+  "website": "https://www.coeurdeforet.com",
+  "latitude": 44.6358,
+  "longitude": 1.2238,
+  "logo": "/src/assets/atlas/logos/coeur-de-foret.png",
+  "logoAlt": "Cœur de Forêt",
+  "sheet": "/atlas/fiches/coeur-de-foret.pdf",
+  "practices": [
+    {
+      "title": "Offrir un diagnostic pour mobiliser les propriétaires forestiers",
+      "theme": "Pratiques opérationnelles & technologiques",
+      "dimensions": ["Environnement"],
+      "levers": ["Tisser ensemble l'écologique et le social"],
+      "text": "Tout commence par ce diagnostic : l'association offre à chaque propriétaire une première visite avec un bilan complet et gratuit de sa forêt. Un moment rarement neutre, où beaucoup découvrent vraiment leur terrain : ses espèces, son histoire, son potentiel. Pour cette étape, l'équipe s'appuie sur une approche simple et redoutablement efficace offrant une vision élargie de la forêt à travers trois types d'arbres : L'arbre « économique », l'arbre « environnement », à conserver pour les oiseaux et la faune, et l'arbre « social », celui qui raconte une histoire et appartient à la mémoire du lieu. Le diagnostic replace ainsi la forêt dans toutes ses dimensions, et ouvre le regard du propriétaire sur les milieux qui l'entourent : pelouses, mares, zones humides. Ce temps passé ensemble, à écouter, à observer et à apprendre donne de la valeur à la forêt dans les yeux des propriétaires. Financière mais aussi sentimentale, écologique et identitaire. Et une forêt qu'on connaît, on s'y attache. On y retourne, on la préserve, on la transmet."
+    },
+    {
+      "title": "S'allier au sein de collectifs et de coalitions",
+      "theme": "Modèle socio-économique",
+      "dimensions": ["Social", "Économique"],
+      "levers": ["S'allier plutôt que se faire concurrence"],
+      "text": "Le travail en réseau occupe une place importante pour Cœur de Forêt. Elle a notamment rejoint All4trees (collectif d'ONG pour les forêts tropicales), l'Union Internationale pour la Conservation de la Nature, 1 % pour la planète, et la toute nouvelle Coalition pour les forêts françaises rassemblant une vingtaine de fondations et une dizaine d'associations pour aligner les financeurs et les acteurs de terrain. Cette dernière permet de faire monter en compétences les mécènes et associations et de montrer la complémentarité des approches."
+    },
+    {
+      "title": "Travailler à sa propre disparition",
+      "theme": "Modèle socio-économique",
+      "dimensions": ["Social", "Économique"],
+      "levers": ["S'allier plutôt que se faire concurrence"],
+      "text": "L'association a l'objectif rare et assumé de disparaître des territoires où elle intervient. Son but n'est pas de s'installer durablement, mais de participer à la structuration d'un réseau local d'acteurs autonomes capables de continuer sans elle (techniciens forestiers, propriétaires, scieries...). Par exemple, le projet dans le Lot se déroule sur 15 ans, en cinq étapes, avec une sortie progressive du territoire."
+    }
+  ]
+}

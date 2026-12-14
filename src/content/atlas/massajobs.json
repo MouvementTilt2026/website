@@ -1,0 +1,56 @@
+{
+  "name": "Massajobs",
+  "tagline": "Répondre au manque d'espérance dans les quartiers",
+  "sectors": ["Éducation, formation et insertion professionnelle", "Inclusion sociale"],
+  "city": "Marseille",
+  "created": 2015,
+  "employees": 9,
+  "employeesLabel": "9 ETP",
+  "budget": 600000,
+  "budgetLabel": "~ 600 000 € (2026)",
+  "volunteers": "1 personne (équivalent à 0,3 ETP)",
+  "beneficiaries": "619 personnes accompagnées depuis 2015",
+  "financing": "~ 70 % fonds privés (fondations, donateurs), 15 % financements publics, 5-6 % formations vendues",
+  "territoryLabel": "Échelle locale – 3 antennes dans des quartiers prioritaires de Marseille (Belle-de-Mai, Malpassé, 15e)",
+  "description": "Massajobs accompagne les habitants des quartiers prioritaires de Marseille à devenir acteurs de leur vie et de la société, en utilisant le travail comme levier du développement du pouvoir d'agir. Fondée en 2015 autour d'une conviction : le principal défi n'est pas le chômage, mais le manque d'espérance dans les quartiers. Le travail n'est pas une fin en soi, mais un levier pour restaurer la dignité et recréer du lien. Trois axes : être présent au cœur des quartiers, accompagner chaque personne vers le travail, créer des rencontres avec le monde professionnel.",
+  "order": 9,
+  "territories": ["Local"],
+  "stakes": "Poursuivre son développement sans brûler les étapes. La priorité est de consolider son ancrage à Marseille, en renforçant ses antennes et en se déployant là où les besoins sont forts. L'enjeu : essaimer sans perdre son ancrage territorial — mieux vaut trois antennes solides dans une ville que trois fragiles dans trois villes.",
+  "strength": "Massajobs applique en interne les principes qui guident son action : développement du pouvoir d'agir, subsidiarité et attention aux autres. Cette cohérence nourrit l'engagement des équipes et leur permet de durer, malgré la difficulté des situations rencontrées.",
+  "obstacle": "La mission principale, le développement du pouvoir d'agir (reprendre confiance, retrouver prise sur sa vie), repose sur des transformations profondes, difficiles à mesurer. L'enjeu est de rendre compte de ces évolutions sans les réduire à des indicateurs qui en masqueraient la réalité.",
+  "website": "https://www.massajobs.org",
+  "latitude": 43.2724,
+  "longitude": 5.4725,
+  "logo": "/src/assets/atlas/logos/massajobs.png",
+  "logoAlt": "Massajobs",
+  "sheet": "/atlas/fiches/massajobs.pdf",
+  "practices": [
+    {
+      "title": "Protéger un poste clé : les « révélateur de talents »",
+      "theme": "Pratiques managériales",
+      "dimensions": ["Social"],
+      "levers": ["Aligner ses pratiques internes et ses valeurs"],
+      "text": "C'est un poste hybride, entre chef de projet, accompagnateur à l'emploi et médiateur, exercé dans des quartiers où les situations rencontrées sont souvent dures. Pour tenir dans la durée sans s'épuiser, Massajobs a construit autour de ce poste un vrai système de soin avec notamment une formation mensuelle (demi-journée de théorie, demi-journée d'analyse de pratique), une supervision individuelle mensuelle aussi et l'accès à une psychologue en cas de choc. Les révélateurs de talents restent en moyenne 3 ans dans la structure. Dans un secteur marqué par un fort turn-over et des difficultés de fidélisation des professionnels, cette stabilité constitue un véritable atout : elle favorise la continuité de l'accompagnement et permet de construire une relation de confiance durable avec les personnes suivies."
+    },
+    {
+      "title": "Mesurer ce qui compte vraiment",
+      "theme": "Pratiques opérationnelles & technologiques",
+      "dimensions": ["Social"],
+      "levers": ["Consolider son modèle économique et savoir montrer sa valeur"],
+      "text": "L'association a formalisé 5 impacts qu'elle espère produire sur chaque personne accompagnée : se sentir relié, être outillé, se connaître, connaître son environnement professionnel, progresser et agir (voir Rapport Annuel 2025). Ce cadre repose sur un constat : les personnes éloignées de l'emploi manquent souvent moins de compétences que de confiance et d'espérance. Le retour à l'emploi est une conséquence possible, mais pas l'unique mesure de réussite. Pour Massajobs, reprendre un bénévolat ou oser sortir de chez soi sont déjà des avancées. Le parcours « La Vie en Grand » incarne cette approche : deux jours en petit groupe pour relire son parcours, identifier ses forces et se projeter."
+    },
+    {
+      "title": "Créer la rencontre avec le monde professionnel",
+      "theme": "Pratiques opérationnelles & technologiques",
+      "dimensions": ["Social"],
+      "text": "Une fois par mois, dans chaque antenne, Massajobs invite 1 à 2 salariés d'entreprises pour déjeuner avec quelques personnes accompagnées. Le repas est animé par l'équipe, qui part de questions simples avant d'amener chacun à témoigner de son parcours. L'objectif n'est pas de mettre des candidats face à des recruteurs, mais de faire se rencontrer des personnes qui ne se croisent jamais. Ce schéma est reproduit une fois par an, réunissant une trentaine de salariés d'entreprises et autant de personnes accompagnées."
+    },
+    {
+      "title": "Partager sa méthode et ses savoir-faire",
+      "theme": "Pratiques opérationnelles & technologiques",
+      "dimensions": ["Social"],
+      "levers": ["Essaimer, transmettre et partager"],
+      "text": "Convaincue qu'une logique systémique prime sur la protection du savoir-faire, Massajobs a publié sa méthode d'accompagnement. L'association a également créé une communauté apprenante avec d'autres acteurs de l'accompagnement et facilite leurs échanges par divers moyens (petits-déjeuners thématiques, échanges entre pairs, journée annuelle). La dernière, consacrée à l'interculturalité, a réuni 100 personnes issues de cinquante structures. Ces deux démarches partent de la même conviction : Si les professionnels de l'accompagnement sont mieux formés et mieux connectés entre eux, ce sont les personnes qu'ils accompagnent qui en bénéficient, au sein de Massajobs ou ailleurs."
+    }
+  ]
+}

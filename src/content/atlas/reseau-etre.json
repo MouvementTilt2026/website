@@ -1,0 +1,55 @@
+{
+  "name": "Réseau ETRE",
+  "tagline": "Former des jeunes en questionnement",
+  "sectors": [
+    "Sensibilisation et mobilisation pour la transition écologique et solidaire",
+    "Éducation, formation et insertion professionnelle"
+  ],
+  "city": "Lahage",
+  "created": 2017,
+  "employees": 215,
+  "employeesLabel": "15 ETP au siège et ~200 salariés dans les 33 écoles",
+  "budget": 4200000,
+  "budgetLabel": "4,2 millions d'euros (2025)",
+  "volunteers": "Porteurs de projet locaux et équipes pédagogiques des écoles",
+  "beneficiaries": "5 000 jeunes formés depuis la création, dont 90 % de NEET, 16-25 ans",
+  "financing": "50 % financements publics, 48 % fonds privés et 2 % autofinancement",
+  "territoryLabel": "Échelle nationale – 33 écoles en métropole, une à La Réunion et une en Guadeloupe (objectif 60 écoles, déploiement en Belgique et Espagne)",
+  "description": "Les écoles ETRE accompagnent des jeunes de 16 à 25 ans sans emploi, formation ni stage (les NEET), souvent en décrochage depuis l'enfance. À travers les écoles, ils découvrent par la pratique des métiers manuels liés à la transition écologique (maraîchage, artisanat, écoconstruction…). La pédagogie est active : un outil en main dès l'arrivée. Frédérick Mathis expérimente ce modèle en 2004 ; la première école ouvre 13 ans plus tard, avant d'essaimer via un modèle de franchise sociale.",
+  "order": 11,
+  "territories": ["National"],
+  "stakes": "Depuis l'ouverture de la première école, le Réseau essaime son modèle afin que les jeunes les plus éloignés de l'emploi deviennent acteurs de la transition écologique. Les demandes d'implantation affluent : le défi est d'y répondre tout en garantissant un accompagnement de qualité, indispensable à l'autonomie et la pérennité des écoles.",
+  "strength": "Le modèle de franchise sociale structure le réseau. En confiant chaque école à des porteurs locaux, l'association se développe rapidement sans centraliser les risques ni les coûts RH. Chaque structure reste autonome, ancrée dans son territoire et responsable de son impact.",
+  "obstacle": "La crise du financement du secteur associatif est le frein le plus lourd. Les subventions publiques régionales, départementales et européennes reculent, menaçant les écoles locales qui en dépendent.",
+  "website": "https://www.reseau-etre.com",
+  "latitude": 43.3715,
+  "longitude": 1.0992,
+  "logo": "/src/assets/atlas/logos/reseau-etre.png",
+  "logoAlt": "Réseau ETRE",
+  "sheet": "/atlas/fiches/reseau-etre.pdf",
+  "practices": [
+    {
+      "title": "Construire un réseau de partage et de qualité",
+      "theme": "Gouvernance",
+      "dimensions": ["Social"],
+      "levers": ["Essaimer, transmettre et partager"],
+      "text": "Le Réseau ETRE possède la marque, le cahier des charges et la charte et forme des porteurs de projet qui créent leurs associations indépendantes. Une fois créées, il faut savoir entretenir le lien pour garantir la bonne évolution des écoles. Ainsi, le Réseau ETRE poursuit son accompagnement après l'ouverture de l'école à travers plusieurs moyens : l'animation d'un comité mensuel rassemblant les directeurs d'école pour partager leurs pratiques et difficultés et des formations inter-écoles pour encourager les équipes pédagogiques à partager leurs expériences. En parallèle, afin de garantir le modèle ETRE, les écoles transmettent chaque année, leurs données d'impact pour conserver leur label, les écarts aux critères pédagogiques entraînent leur exclusion."
+    },
+    {
+      "title": "Embarquer les financeurs dans la stratégie",
+      "theme": "Gouvernance",
+      "dimensions": ["Économique"],
+      "levers": [
+        "Décider avec les personnes concernées",
+        "Consolider son modèle économique et savoir montrer sa valeur"
+      ],
+      "text": "Le réseau réunit deux fois par an l'ensemble de ses partenaires financeurs autour de thématiques choisies (essaimage européen, mixité, résultats d'impact, etc.). Ces rencontres permettent de faire des bailleurs de véritables parties prenantes, associées aux enjeux du réseau et mobilisées pour contribuer à la recherche de solutions lorsque des difficultés émergent. Par exemple, lorsque la part de filles a chuté de 36 % en 2024, le réseau n'a ni minimisé ni dissimulé cette baisse. Il en a fait un sujet de travail avec ses partenaires, qui ont identifié sa cause — les Missions Locales orientent les jeunes filles vers ces formations avec près de 3 ans de retard en moyenne — et ont défini ensemble des actions correctrices (sensibilisation, formation des acteurs de l'orientation, etc.)."
+    },
+    {
+      "title": "Transformer les contraintes en compétences collectives",
+      "theme": "Pratiques opérationnelles & technologiques",
+      "dimensions": ["Social"],
+      "text": "Le réseau transforme chaque contrainte de terrain en compétence partagée. Les adaptations identifiées sont intégrées aux formations inter-écoles pour bénéficier à toutes. Par exemple, face à des jeunes aux fragilités croissantes (tentatives de suicide, sans-abrisme, troubles psychiques…), les formateurs se retrouvent souvent à porter plusieurs casquettes en plus de la pédagogie. Ce retour de terrain à permis d'uniformiser le besoin de former les formateurs aux premiers secours en santé mentale. De même, l'intensification des canicules a conduit à une décision collective d'adapter les formations en extérieur, avec des journées débutant à 5 h, interrompues en journée et reprises en soirée."
+    }
+  ]
+}

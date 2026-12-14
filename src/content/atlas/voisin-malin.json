@@ -1,0 +1,50 @@
+{
+  "name": "VoisinMalin",
+  "tagline": "Le porte-à-porte au service des quartiers",
+  "sectors": ["Inclusion sociale"],
+  "city": "Paris",
+  "created": 2011,
+  "employees": 183,
+  "employeesLabel": "47 salariés (dont 31 à temps plein) et 136 Voisins Malins en CDI (12 à 19 h/mois)",
+  "budget": 3000000,
+  "budgetLabel": "~ 3 millions d'euros",
+  "volunteers": "6 bénévoles membres du Conseil d'Administration",
+  "beneficiaries": "Habitants des quartiers populaires – implantation dans 19 villes",
+  "financing": "65–70 % de prestations (partenaires publics et privés) et 30–35 % de subventions (privées et publiques)",
+  "territoryLabel": "Échelle nationale – implantation dans 19 villes. Essaimage : 10 associations indépendantes formées (dont en Espagne et Belgique)",
+  "description": "VoisinMalin est née du constat qu'il existe un fossé entre les institutions et les habitants des quartiers populaires, que les services publics peinent parfois à atteindre. L'association emploie des habitants de ces quartiers en CDI pour aller frapper aux portes de leurs voisins afin de les informer ou de les interroger sur des sujets variés. Plutôt que des experts, ce sont les habitants eux-mêmes qui, avec leurs mots et leur légitimité de voisin, portent les messages. Les campagnes naissent autant des remontées de terrain des Voisins Malins que des partenaires (institutions, bailleurs, fondations). L'information circule ainsi dans les deux sens, entre habitants et institutions, à toutes les échelles.",
+  "order": 14,
+  "territories": ["National"],
+  "stakes": "Depuis sa création, VoisinMalin constate que le fossé entre les habitants des quartiers populaires et les institutions se creuse (méfiance d'un côté, manque d'information et épuisement des agents de terrain de l'autre). Informer les habitants ne suffit plus si les services publics et les représentations n'évoluent pas eux aussi. Son plan stratégique 2030 marque un tournant : tout en poursuivant son activité historique de porte-à-porte, l'association diversifie ses actions (essaimage, coopérations avec les acteurs publics et la recherche, diffusion de nouveaux récits sur les habitants).",
+  "strength": "De nombreux temps collectifs sont organisés pour les salariés, notamment un grand rassemblement annuel réunissant tous les Voisins Malins de France et les associations formées. Ces moments sont décrits comme ce qui « booste, motive et redonne du sens à leurs actions ».",
+  "obstacle": "Le développement de la recherche-action et des coopérations institutionnelles exige de toute l'équipe une montée en compétences et une nouvelle façon de travailler, sans que personne ne se sente submergé. C'est le principal défi interne du moment : faire évoluer les pratiques collectivement, au bon rythme.",
+  "website": "https://voisinmalin.fr",
+  "latitude": 48.7372,
+  "longitude": 3.0586,
+  "logo": "/src/assets/atlas/logos/voisin-malin.png",
+  "logoAlt": "VoisinMalin",
+  "sheet": "/atlas/fiches/voisin-malin.pdf",
+  "practices": [
+    {
+      "title": "Essaimer par le compagnonnage",
+      "theme": "Modèle socio-économique",
+      "dimensions": ["Social"],
+      "levers": ["Essaimer, transmettre et partager"],
+      "text": "Depuis 2021, VoisinMalin a fait le choix de ne plus grandir. Elle forme d'autres associations pour qu'elles déploient leur propre équipe sur leur territoire. Pendant un an, un binôme les accompagne dans toutes les étapes pour trouver des financements (y compris pour financer le temps passé sur le compagnonnage), recruter, réaliser une première campagne et en évaluer l'impact. Il n'y a pas de franchise, ni de label imposé, chaque structure garde son identité. Les associations formées sont très diverses : tiers-lieux, régies de quartier, associations d'insertion, Territoires Zéro Chômeur... Dix associations ont été accompagnées à ce jour, dont des structures en Espagne et en Belgique. Leur objectif d'ici 2030 est d'arriver à 40 implantations, dans toutes les régions (Dom-Tom compris) et en Europe. La dynamique de cohésion de l'association est maintenue par la communauté des essaimées à travers un canal d'échange et des évènements ponctuels."
+    },
+    {
+      "title": "Rendre les Voisins Malins acteurs de leurs campagnes",
+      "theme": "Pratiques managériales",
+      "dimensions": ["Social"],
+      "levers": ["Décider avec les personnes concernées"],
+      "text": "Avant chaque campagne de porte-à-porte, les Voisins Malins sont d'abord formés par un partenaire expert avant de démarrer un travail collectif pour se poser les bonnes questions : “sont-ils eux-mêmes convaincus par le sujet ? Sera-t-il bien reçu lors des porte-à-porte ? Comment souhaitent-ils l'aborder ? Quelles informations sont essentielles à transmettre ?” C'est à partir de ce travail collectif qu'ils s'approprient la thématique (ex : santé, emploi, parentalité, accès aux droits…) avant d'aller à la rencontre des habitants avec pour objectif d'ouvrir le dialogue. Ils restituent ensuite les informations collectées au partenaire, c'est le bilan renversé."
+    },
+    {
+      "title": "Influencer les politiques publiques et créer un espace de dialogue avec les institutions",
+      "theme": "Modèle socio-économique",
+      "dimensions": ["Social"],
+      "levers": ["S'attaquer aux causes, pas qu'aux symptômes"],
+      "text": "VoisinMalin développe deux nouvelles activités. Tout d'abord, à travers la recherche-action, les Voisins Malins co-construisent des questionnaires avec des chercheurs, participent à l'analyse et à l'écriture d'articles (ex. : santé/travail dans les QPV, dépistage des cancers, confort thermique et précarité énergétique avec le Campus de la Transition à Évry). L'association travaille aussi avec des agents publics et travailleurs sociaux volontaires pour repenser leurs services publics depuis l'intérieur. Quelques expérimentations ont été initiées notamment à Grigny, Vénissieux et avec les agences d'emploi-insertion en Seine-Saint-Denis. L'objectif est de faire peser davantage la parole des habitants sur les services et les politiques publiques."
+    }
+  ]
+}

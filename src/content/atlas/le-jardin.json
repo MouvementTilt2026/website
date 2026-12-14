@@ -1,0 +1,56 @@
+{
+  "name": "Le Jardin",
+  "tagline": "Centre de santé communautaire et planétaire",
+  "sectors": ["Santé", "Inclusion sociale"],
+  "city": "Bron",
+  "created": 2022,
+  "employees": 18,
+  "employeesLabel": "18 ETP (médecins, médiatrices en santé, accueillants, infirmières et coordination)",
+  "budget": 1000000,
+  "budgetLabel": "~ 1 million d'euros (2025)",
+  "volunteers": "~ 20 personnes",
+  "beneficiaries": "~ 3 000 personnes suivies régulièrement",
+  "financing": "1/3 consultations médicales, 1/3 dotations conventionnelles CPAM, 1/3 subventions publiques et privées",
+  "territoryLabel": "Échelle locale – Ville de Bron, métropole lyonnaise. Essaimage : 2 projets à Villeurbanne et Décines-Charpieu",
+  "description": "Le Jardin porte le premier centre de santé communautaire et planétaire de France. Convaincu que la santé ne peut être dissociée des enjeux sociaux, environnementaux et du lien collectif, le centre développe une approche globale autour de quatre axes : santé communautaire, santé planétaire, questions de genre et santé mentale. Il accompagne en priorité des personnes vulnérables et défend une vision plus préventive et accessible de la santé, avec des consultations, de la médiation en santé et des ateliers collectifs (jardinage, alimentation, activité physique, créativité).",
+  "email": "coordination@cscp-bron.fr",
+  "order": 1,
+  "territories": ["Local"],
+  "stakes": "Faire vivre un modèle de santé profondément humain dans un système qui valorise encore surtout le soin curatif et la rentabilité. Le travail de prévention, d'accompagnement global et de lien social peine encore à être reconnu à sa juste valeur.",
+  "strength": "Des appuis solides, en interne comme en externe : une équipe très soudée, des usagers acteurs du centre, un réseau de partenaires locaux (CCAS, ville de Bron, CADA, écosystème de l'ESS) et un réseau national d'une dizaine de centres de santé communautaires.",
+  "obstacle": "La pression financière est constante. Le modèle repose essentiellement sur de la coordination, difficile à financer dans les dispositifs classiques, dans un contexte de complexité et de précarité des financements publics.",
+  "website": "https://www.instagram.com/lejardinbron/",
+  "latitude": 45.6843,
+  "longitude": 4.9888,
+  "logo": "/src/assets/atlas/logos/le-jardin.png",
+  "logoAlt": "Le Jardin",
+  "sheet": "/atlas/fiches/le-jardin.pdf",
+  "practices": [
+    {
+      "title": "Partager la gouvernance avec les salariés et les usagers",
+      "theme": "Gouvernance",
+      "dimensions": ["Social"],
+      "levers": ["Décider avec les personnes concernées"],
+      "text": "Au Jardin, la décision se prend au plus près du terrain. L'association fonctionne sans bureau : l'équipe et le Conseil d'Administration (CA) ont défini ensemble leurs périmètres respectifs. Le CA lui-même accueille des salariés (moins de 30 % des sièges) et des usagers, pour garder la décision au contact du réel. Et chaque jeudi de 11h30 à 13h30, le centre ferme ses portes pour la réunion d'équipe, véritable instance de décision du lieu. Transparence et participation structurent ainsi le quotidien."
+    },
+    {
+      "title": "Faciliter les parcours des usagers par des médiateurs",
+      "theme": "Pratiques opérationnelles & technologiques",
+      "dimensions": ["Social"],
+      "text": "Des médiateurs.rices en santé accompagnent les personnes dans leurs démarches administratives, leurs rendez-vous médicaux, l'accès aux droits et la compréhension du système de santé. L'objectif est de réduire le non-recours aux soins et de faciliter les parcours de santé."
+    },
+    {
+      "title": "Aligner ses pratiques internes sur ses valeurs",
+      "theme": "Pratiques managériales",
+      "dimensions": ["Social"],
+      "levers": ["Aligner ses pratiques internes et ses valeurs"],
+      "text": "L'association applique ses valeurs jusque dans son fonctionnement interne. Tous les salariés sont rémunérés au-dessus du salaire médian national (entre 2 200 et 3 200 € net) dans une logique de justice sociale assumée. Le soin apporté à l'équipe se traduit aussi par des petites attentions concrètes, comme des paniers AMAP bio et locaux pris en charge à 50 % par l'employeur."
+    },
+    {
+      "title": "Mobiliser les usagers par un accueil inconditionnel",
+      "theme": "Pratiques opérationnelles & technologiques",
+      "dimensions": ["Social"],
+      "text": "Il y a un investissement fort sur l'accueil, qui est vu comme facilitateur du lien. De plus les ateliers sont ouverts à tous, même aux personnes qui ne sont pas prises en charge dans le centre. Enfin, les usagers participent pleinement à la vie du centre et ont véritablement investi les lieux. Chaque semaine, ils se retrouvent autour d'un café, s'entraident sur des questions numériques ou partagent des jeux de société, dans un temps d'échange entièrement auto-organisé par eux-mêmes."
+    }
+  ]
+}

@@ -677,6 +677,153 @@ collections:
             display_fields: ['name']
             search_fields: ['name']
             multiple: true
+
+  - name: 'atlas'
+    label: 'Atlas des pratiques'
+    label_singular: 'association de l’Atlas'
+    folder: 'src/content/atlas'
+    format: 'json'
+    create: true
+    slug: '{{name}}'
+    identifier_field: 'name'
+    media_folder: '/src/assets/atlas/logos'
+    public_folder: '/src/assets/atlas/logos'
+    fields:
+      - { name: 'name', label: 'Nom de l’association', widget: 'string' }
+      - { name: 'tagline', label: 'Phrase d’accroche', widget: 'string' }
+      - {
+          name: 'order',
+          label: 'Ordre d’affichage',
+          widget: 'number',
+          required: false,
+          value_type: 'int',
+          min: 0,
+          hint: '0 = en premier',
+        }
+      - {
+          name: 'sectors',
+          label: 'Secteurs',
+          widget: 'list',
+          hint: 'Un secteur par ligne ; reprendre exactement les intitulés déjà utilisés',
+        }
+      - {
+          name: 'territories',
+          label: 'Territoire',
+          widget: 'select',
+          multiple: true,
+          options: ['Local', 'National', 'International'],
+        }
+      - { name: 'territoryLabel', label: 'Territoire : précision', widget: 'text' }
+      - { name: 'city', label: 'Ville du siège', widget: 'string' }
+      - {
+          name: 'latitude',
+          label: 'Latitude du siège',
+          widget: 'number',
+          value_type: 'float',
+          min: 41,
+          max: 52,
+          hint: 'Clic droit sur la ville dans une carte en ligne : premier nombre',
+        }
+      - {
+          name: 'longitude',
+          label: 'Longitude du siège',
+          widget: 'number',
+          value_type: 'float',
+          min: -6,
+          max: 10,
+          hint: 'Second nombre affiché par la carte en ligne',
+        }
+      - { name: 'created', label: 'Année de création', widget: 'number', value_type: 'int' }
+      - {
+          name: 'employees',
+          label: 'Salariés (nombre)',
+          widget: 'number',
+          value_type: 'int',
+          min: 0,
+          hint: 'Sert au filtre « Salariés »',
+        }
+      - { name: 'employeesLabel', label: 'Salariés (texte affiché)', widget: 'string' }
+      - {
+          name: 'budget',
+          label: 'Budget en euros',
+          widget: 'number',
+          value_type: 'int',
+          min: 0,
+          hint: 'Sert au filtre « Budget » ; sans espace ni symbole',
+        }
+      - { name: 'budgetLabel', label: 'Budget (texte affiché)', widget: 'string' }
+      - { name: 'volunteers', label: 'Bénévoles', widget: 'text' }
+      - { name: 'beneficiaries', label: 'Bénéficiaires', widget: 'text' }
+      - { name: 'financing', label: 'Financements', widget: 'text' }
+      - { name: 'description', label: 'Présentation', widget: 'text' }
+      - { name: 'stakes', label: 'Leurs enjeux pour demain', widget: 'text' }
+      - { name: 'strength', label: 'Leur + grande force', widget: 'text' }
+      - { name: 'obstacle', label: 'Leur + gros frein', widget: 'text' }
+      - {
+          name: 'website',
+          label: 'Site internet',
+          widget: 'string',
+          required: false,
+          hint: 'Adresse complète, commençant par https://',
+        }
+      - { name: 'email', label: 'Adresse de courriel publique', widget: 'string', required: false }
+      - { name: 'logo', label: 'Logo', widget: 'image' }
+      - {
+          name: 'logoAlt',
+          label: 'Logo : texte alternatif',
+          widget: 'string',
+          required: false,
+          hint: 'Le nom de l’association suffit',
+        }
+      - {
+          name: 'sheet',
+          label: 'Fiche PDF',
+          widget: 'file',
+          required: false,
+          accept: '.pdf',
+          media_folder: '/public/atlas/fiches',
+          public_folder: '/atlas/fiches',
+        }
+      - name: 'practices'
+        label: 'Pratiques inspirantes'
+        label_singular: 'pratique'
+        widget: 'list'
+        summary: '{{title}}'
+        fields:
+          - { name: 'title', label: 'Titre', widget: 'string' }
+          - name: 'theme'
+            label: 'Thématique'
+            widget: 'select'
+            options:
+              [
+                'Modèle socio-économique',
+                'Gouvernance',
+                'Pratiques managériales',
+                'Pratiques opérationnelles & technologiques',
+              ]
+          - name: 'dimensions'
+            label: 'Dimensions du développement durable'
+            widget: 'select'
+            multiple: true
+            options: ['Social', 'Environnement', 'Économique']
+          - name: 'levers'
+            label: 'Leviers'
+            widget: 'select'
+            multiple: true
+            required: false
+            options:
+              [
+                'Décider avec les personnes concernées',
+                'Densifier avant de croître',
+                "S'attaquer aux causes, pas qu'aux symptômes",
+                "S'allier plutôt que se faire concurrence",
+                'Essaimer, transmettre et partager',
+                'Consolider son modèle économique et savoir montrer sa valeur',
+                'Aligner ses pratiques internes et ses valeurs',
+                "Tisser ensemble l'écologique et le social",
+              ]
+          - { name: 'text', label: 'Description', widget: 'text' }
+
 singletons:
   - name: 'site'
     label: 'Réglages du site'

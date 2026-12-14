@@ -1,0 +1,51 @@
+{
+  "name": "ULAMIR-CPIE Pays de Morlaix-Trégor",
+  "tagline": "Animer et accompagner le territoire rural",
+  "sectors": ["Loisir, sport, vie sociale", "Développement économique et local"],
+  "city": "Lanmeur",
+  "created": 1974,
+  "employees": 25,
+  "employeesLabel": "~ 70 personnes mobilisées à l'année (25 ETP permanents et jusqu'à 16 salariés en insertion, animateurs saisonniers, volontaires en service civique)",
+  "budget": 1200000,
+  "budgetLabel": "~ 1,2 M€ (2025)",
+  "volunteers": "~ 60 bénévoles actifs (théâtre, jardin partagé, groupe famille, patrimoine…)",
+  "beneficiaries": "~ 450 adhérents (ils sont à la fois usagers et bénévoles)",
+  "financing": "~ 50 % subventions & 50 % prestations de service",
+  "territoryLabel": "Échelle locale – Finistère",
+  "description": "L'Ulamir-CPIE Pays de Morlaix-Trégor, qui signifie Union Locale d'Animation en Milieu Rural et Centre Permanent d'Initiatives pour l'Environnement, est née il y a plus de cinquante ans à l'initiative d'élus du Trégor Finistérien. L'association souhaitait créer du lien social et des activités socio-culturelles dans leurs communes rurales alors très isolées. Depuis, la structure n'a cessé de greffer de nouvelles missions sur sa base historique, jusqu'à cumuler des étiquettes que peu d'associations portent simultanément : Centre Social intercommunal (agrément CAF depuis 1996), CPIE depuis 2004, structure d'insertion par l'activité économique avec deux chantiers, et point France Services itinérant. Elle agit sur 8 communes du département du Finistère de façon ciblée mais plus globalement à l'échelle de Morlaix Communauté et du Pays de Morlaix. Concrètement, l'association mutualise de nombreux services et activités pour les communes : accueils de loisirs pour les enfants, foyer des jeunes, accompagnement des familles, animations socio-culturelles, démarches administratives via France Services, médiation numérique, sensibilisation à l'environnement et accompagnement des transitions écologiques.",
+  "email": "ulamir@ulamir.com",
+  "order": 16,
+  "territories": ["Local"],
+  "stakes": "Sécuriser un modèle économique fragilisé, notamment suite à une baisse de financement, et montrer que l'association est un véritable pilier de développement local, en rendant visible l'impact de ses nombreuses missions interconnectées.",
+  "strength": "Leur ancrage territorial, acquis en plus de cinquante ans, leur confère une légitimité et une connaissance du territoire que peu de structures peuvent revendiquer. Cette position d'acteur clé se traduit également sur le plan économique : l'association est aujourd'hui le deuxième employeur du territoire, après l'hôpital de Lanmeur.",
+  "obstacle": "Les adhérents et les usagers découvrent le plus souvent l'association par une activité (théâtre, jardin partagé, centre de loisirs, etc.), sans percevoir l'ensemble de ses actions. Cette vision fragmentée du projet associatif limite la reconnaissance de son impact global et complique sa valorisation auprès des élus et des financeurs.",
+  "website": "https://ulamir-cpie.bzh",
+  "latitude": 48.5134,
+  "longitude": -3.6357,
+  "logo": "/src/assets/atlas/logos/ulamir-cpie.png",
+  "logoAlt": "ULAMIR-CPIE Pays de Morlaix-Trégor",
+  "sheet": "/atlas/fiches/ulamir-cpie.pdf",
+  "practices": [
+    {
+      "title": "Devenir un partenaire de confiance par la délégation de service public",
+      "theme": "Modèle socio-économique",
+      "dimensions": ["Social"],
+      "levers": ["S'allier plutôt que se faire concurrence"],
+      "text": "Née pour créer du lien social dans des communes rurales isolées, l'Ulamir-CPIE a su greffer, au fil des décennies, de nouvelles missions sur sa base historique sans jamais repartir de zéro. Chaque nouveau rôle répond à un besoin que les communes du territoire n'ont pas pu couvrir seules : trop petites, elles délèguent à l'Ulamir-CPIE des compétences entières telles que la politique enfance-jeunesse, l'accès aux services administratifs via France Services, l'accompagnement numérique. Cette forme de délégation de service public assumée collectivement fait de l'Ulamir-CPIE un acteur central du territoire, dont les missions s'articulent les unes aux autres plutôt que de se concurrencer."
+    },
+    {
+      "title": "Cultiver une culture de l'expérimentation",
+      "theme": "Pratiques opérationnelles & technologiques",
+      "dimensions": ["Environnement", "Social"],
+      "levers": ["S'attaquer aux causes, pas qu'aux symptômes"],
+      "text": "L'Ulamir-CPIE expérimente des réponses locales à des enjeux encore peu reconnus par les institutions. Les idées émergent de trois sources : une lecture fine des besoins du territoire, des salariés aux profils transversaux qui font circuler les sujets en interne, et une participation active à de nombreux réseaux nationaux qui permettent de s'inspirer d'expérimentations menées ailleurs. C'est ainsi que la Sécurité Sociale de l'Alimentation s'est construite avec une trentaine de bénévoles et des chercheurs universitaires, que la prescription de nature avec le milieu médical a été initiée avec l'ARS bien avant que le sujet ne devienne national, que l'école dehors est pratiquée sur le territoire depuis longtemps, et que leurs travaux sur la gestion du trait de côte, menés il y a plus de dix ans, n'ont été pris au sérieux par les élus qu'après les premières tempêtes."
+    },
+    {
+      "title": "Militer par le « faire ensemble »",
+      "theme": "Pratiques managériales",
+      "dimensions": ["Social"],
+      "levers": ["S'allier plutôt que se faire concurrence"],
+      "text": "L'association se définit elle-même comme pratiquant le \"militantisme du faire ensemble\". Ce n'est pas une méthode formalisée mais une posture collective assumée par toute l'équipe. Un équilibre qu'ils ont construit au fil des années de travail avec des acteurs aux sensibilités très diverses. Ils arrivent sans jugement, observent comment les gens travaillent, et proposent une action concrète qui a du sens pour tout le monde. C'est ce qui leur permet d'aller faire des inventaires de biodiversité chez des agriculteurs de tous bords et de toutes tailles, de monter la Sécurité Sociale de l'Alimentation avec des producteurs aux sensibilités très diverses, ou encore de s'associer au Tribunal de Brest pour proposer à des personnes ayant commis une infraction au code de l'environnement une journée de sensibilisation à la nature plutôt qu'une mention sur leur casier."
+    }
+  ]
+}

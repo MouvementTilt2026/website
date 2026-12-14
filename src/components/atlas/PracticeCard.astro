@@ -1,0 +1,72 @@
+---
+import type { AtlasAssociation, Practice } from '../../domain/atlas/association';
+import { toFilterablePractice } from '../../domain/atlas/filtering';
+import { associationHref } from '../../domain/atlas/route';
+import Picture from '../ui/Picture.astro';
+import AtlasIcon from './AtlasIcon.astro';
+import { panel } from './pill';
+import { dimensionBackground, themeBackground, themeBorder } from './theme-colors';
+
+interface Props {
+  association: AtlasAssociation;
+  practice: Practice;
+  position: number;
+}
+
+const { association, practice, position } = Astro.props;
+---
+
+<li
+  class:list={[
+    panel,
+    themeBorder[practice.theme],
+    'hover:shadow-card relative flex h-[380px] flex-col gap-2.5 overflow-hidden border-l-5 p-4 transition duration-200 hover:-translate-y-[3px]',
+  ]}
+  data-item={association.slug}
+  data-filterable={JSON.stringify(toFilterablePractice(practice, association.name))}
+>
+  <ul class="flex flex-wrap items-center gap-1.5 text-[10.5px] font-bold">
+    <li class:list={['text-foret rounded-full px-2.5 py-[3px]', themeBackground[practice.theme]]}>
+      {practice.theme}
+    </li>
+    {practice.dimensions.map((dimension) => (
+      <li class="border-line text-muted inline-flex items-center gap-[5px] rounded-full border px-2.5 py-[3px]">
+        <span class:list={['size-2 rounded-full', dimensionBackground[dimension]]} />
+        {dimension}
+      </li>
+    ))}
+    {practice.levers.map((lever) => (
+      <li class="border-line bg-surface-2 text-muted rounded-full border border-dashed px-[9px] py-[3px] text-[10px]">
+        {lever}
+      </li>
+    ))}
+  </ul>
+  <h2 class="text-heading line-clamp-2 shrink-0 text-base">
+    <a
+      href={associationHref(association.slug)}
+      data-practice={position}
+      class="after:absolute after:inset-0"
+    >
+      {practice.title}
+    </a>
+  </h2>
+  <p class="text-muted line-clamp-6 text-[13px]" data-clamped>
+    {practice.text}
+  </p>
+  <span class="text-kaki -mt-0.5 text-xs font-bold" aria-hidden="true" data-more hidden>
+    voir plus →
+  </span>
+  <div class="border-line mt-auto flex items-center gap-[9px] border-t pt-2.5">
+    <div class="flex h-[30px] w-10 shrink-0 items-center justify-center rounded-[7px] bg-white p-[3px]">
+      <Picture
+        image={association.logo}
+        sizes="40px"
+        class="max-h-6 w-auto max-w-full object-contain"
+      />
+    </div>
+    <span class="text-[12.5px] font-semibold">{association.name}</span>
+    <span class="text-kaki ml-auto inline-flex items-center gap-[3px] text-[11.5px] font-semibold">
+      Voir l'association <AtlasIcon name="arrow" class="size-[13px]" />
+    </span>
+  </div>
+</li>

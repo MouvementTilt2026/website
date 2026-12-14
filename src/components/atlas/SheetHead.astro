@@ -1,0 +1,73 @@
+---
+import type { AtlasAssociation } from '../../domain/atlas/association';
+import { withBase } from '../../domain/url/with-base';
+import Picture from '../ui/Picture.astro';
+import AtlasIcon from './AtlasIcon.astro';
+import { primaryPill, sectorChip } from './pill';
+
+interface Props {
+  association: AtlasAssociation;
+  titleId: string;
+}
+
+const { association, titleId } = Astro.props;
+const round =
+  'light:bg-black/8 light:text-foret flex size-[38px] shrink-0 items-center justify-center rounded-full bg-black/25 text-xl text-white';
+---
+
+<div class="bg-foret-clair light:bg-surface-2 rounded-t-card relative flex items-start gap-5 px-[26px] py-6 max-[721px]:flex-col">
+  <div class="absolute top-4 right-4 z-10 flex items-center gap-2.5">
+    {association.sheet && (
+      <a
+        href={withBase(import.meta.env.BASE_URL, association.sheet)}
+        download={`Fiche-${association.slug}-Tilt.pdf`}
+        title="Télécharger la fiche (PDF)"
+        class:list={[primaryPill, 'px-3.5! py-[9px]! text-[12.5px]! max-[721px]:p-[9px]!']}
+      >
+        <AtlasIcon name="download" />
+        <span class="max-[721px]:sr-only">Télécharger la fiche (PDF)</span>
+      </a>
+    )}
+    <button
+      type="button"
+      class={round}
+      title="Copier le lien de cette fiche"
+      aria-label="Copier le lien de cette fiche"
+      data-copy={association.slug}
+    >
+      <AtlasIcon name="link" class="size-[15px]" />
+      <span aria-hidden="true" data-copied hidden>
+        ✓
+      </span>
+    </button>
+    <form method="dialog">
+      <button type="submit" class={round} aria-label="Fermer">
+        ×
+      </button>
+    </form>
+  </div>
+  <div class="rounded-field flex h-24 min-w-[130px] shrink-0 items-center justify-center bg-white p-3">
+    <Picture
+      image={association.logo}
+      alt={association.logoAlt}
+      sizes="200px"
+      class="max-h-[72px] w-auto max-w-[180px] object-contain"
+    />
+  </div>
+  <div class="pr-[270px] max-[721px]:pr-0">
+    <p class="text-kaki-clair light:text-[#5a736b] text-[10px] font-bold tracking-[1.5px] uppercase">
+      Fiche d'inspiration · Enquête par le Mouvement Tilt
+    </p>
+    <h2 id={titleId} class="light:text-foret mt-1 mb-0.5 text-[27px] text-white">
+      {association.name}
+    </h2>
+    <p class="text-jaune-clair light:text-[#5a736b] mb-2.5 text-sm opacity-85">
+      {association.tagline}
+    </p>
+    <ul class="flex flex-wrap gap-[5px]" aria-label="Secteurs">
+      {association.sectors.map((sector) => (
+        <li class={sectorChip}>{sector}</li>
+      ))}
+    </ul>
+  </div>
+</div>

@@ -1,5 +1,6 @@
 import { reference, type SchemaContext } from 'astro:content';
 import { z } from 'astro/zod';
+import { dimensions, levers, territories, themes } from '../../../domain/atlas/association';
 import { callToAction, pageBlocks } from './blocks';
 import { href, optionalPicture, optionalText, picture, text } from './fields';
 
@@ -58,6 +59,46 @@ export const association = ({ image }: SchemaContext) =>
     summary: optionalText,
     website: href.optional(),
     ...optionalPicture(image, 'image'),
+  });
+
+const count = z.number().int().nonnegative();
+
+export const atlasAssociation = ({ image }: SchemaContext) =>
+  z.strictObject({
+    name: text,
+    tagline: text,
+    order: order.optional(),
+    sectors: z.array(text).min(1),
+    territories: z.array(z.enum(territories)).min(1),
+    territoryLabel: text,
+    city: text,
+    latitude: z.number().min(41).max(52),
+    longitude: z.number().min(-6).max(10),
+    created: count,
+    employees: count,
+    employeesLabel: text,
+    budget: count,
+    budgetLabel: text,
+    volunteers: text,
+    beneficiaries: text,
+    financing: text,
+    description: text,
+    stakes: text,
+    strength: text,
+    obstacle: text,
+    website: href.optional(),
+    email: z.email().optional(),
+    ...picture(image, 'logo'),
+    sheet: href.optional(),
+    practices: z.array(
+      z.strictObject({
+        title: text,
+        theme: z.enum(themes),
+        dimensions: z.array(z.enum(dimensions)).min(1),
+        levers: z.array(z.enum(levers)).default([]),
+        text,
+      }),
+    ),
   });
 
 export const memberTag = ({ image }: SchemaContext) =>

@@ -1,0 +1,57 @@
+{
+  "name": "Point d'eau",
+  "tagline": "La dignité humaine ne se négocie pas",
+  "sectors": [
+    "Accès aux biens et services essentiels",
+    "Alimentation saine et durable",
+    "Éducation, formation et insertion professionnelle",
+    "Inclusion sociale"
+  ],
+  "city": "Grenoble",
+  "created": 1991,
+  "employees": 25,
+  "employeesLabel": "35 salariés soit ~25 ETP (éducateurs spécialisés, équipe cuisine, coordination, insertion, administratif et mécénat)",
+  "budget": 1500000,
+  "budgetLabel": "1 500 000 € (2025)",
+  "volunteers": "~ 250 personnes, dont 2/3 issus du public accueilli – équivalent à 10 ETP",
+  "beneficiaries": "200 à 250 personnes accueillies chaque matin",
+  "financing": "Subventions publiques (43 %), aides aux postes (11 %), CA traiteur (10 %), mécénat (24 %), bénévolat (12 %)",
+  "territoryLabel": "Échelle locale – ville de Grenoble",
+  "description": "Point d'eau est une association grenobloise qui anime un accueil de jour pour les personnes en situation de précarité. Chaque matin, les personnes accueillies peuvent prendre une douche, faire leur lessive, prendre un petit déjeuner, accéder à leurs droits et à des soins, ou participer à des activités culturelles et sportives. L'association porte aussi un traiteur d'insertion (« Les Mets connus ») et un pôle de solidarité alimentaire. La structure est passée d'un fonctionnement centré sur l'hygiène à un fonctionnement plus orienté sur l'écoute et la convivialité.",
+  "order": 6,
+  "territories": ["Local"],
+  "stakes": "À long terme, Point d'eau espère que le recours à ses services devienne de plus en plus ponctuel, signe que la grande précarité recule. L'association aimerait consacrer davantage de ressources à la convivialité et à l'émancipation des personnes, par l'emploi, la culture et le sport.",
+  "strength": "Les personnes accueillies ne sont pas seulement bénéficiaires, elles sont actrices de la vie de l'association : leur expérience est considérée comme une compétence à part entière. Elles peuvent devenir bénévoles, participer à la gouvernance ou intégrer l'équipe salariée en tant que travailleurs pairs.",
+  "obstacle": "Les personnes accueillies sont toujours plus nombreuses et vulnérables, dans un contexte de forte pression financière et d'une précarité qui tend à s'installer. L'association fait face à des situations de plus en plus complexes, tout en veillant à préserver un lieu apaisé et convivial.",
+  "website": "https://www.pointdeau.org",
+  "latitude": 45.1409,
+  "longitude": 5.8341,
+  "logo": "/src/assets/atlas/logos/point-deau.png",
+  "logoAlt": "Point d'eau",
+  "sheet": "/atlas/fiches/point-deau.pdf",
+  "practices": [
+    {
+      "title": "Tisser un réseau de partenaires pour l'inclusion",
+      "theme": "Modèle socio-économique",
+      "dimensions": ["Social"],
+      "levers": ["S'allier plutôt que se faire concurrence"],
+      "text": "Les partenariats occupent une place essentielle car ils permettent à l'association de proposer un accompagnement qui va au-delà de l'aide de première nécessité. En plus des 5 partenaires qui interviennent chaque matin pour faciliter l'accès aux soins, à la santé ou aux droits (droits des étrangers, droit au logement, numérique...), d'autres contribuent ponctuellement à ouvrir l'accès à la culture (ex : avec la Belle Électrique et la MC2, les personnes accueillies visitent les coulisses des salles, découvrent les métiers du spectacle et montent sur scène pour présenter leurs projets (concerts, expositions…) et au sport (ex : avec un éducateur sportif des animations hebdomadaires sont proposées). En parallèle, Point d'eau noue aussi des relations de confiance avec des acteurs nationaux pour se renforcer à une échelle plus macro. Côté fondations, la Fondation pour le Logement ou la Fondation de France lui ont notamment ouvert le programme « Acteurs clés de changement », qui lui permet de rayonner au niveau national. Côté entreprises, IKEA ou Castorama contribuent à améliorer les locaux et à organiser des chantiers participatifs réunissant leurs salariés et le public accueilli. Ces collaborations dépassent le soutien financier ou matériel : elles créent des échanges entre salariés et personnes accueillies, sensibilisent à la précarité et font naître de nouvelles formes d'engagement. Un réseau qui permet à l'association de multiplier les opportunités et de favoriser l'inclusion."
+    },
+    {
+      "title": "Prendre soin des équipes et de leur pouvoir d'agir",
+      "theme": "Pratiques managériales",
+      "dimensions": ["Social"],
+      "levers": [
+        "Décider avec les personnes concernées",
+        "Aligner ses pratiques internes et ses valeurs"
+      ],
+      "text": "Point d'eau a construit au fil du temps une vraie culture du prendre soin de ses équipes. Une psychologue salariée depuis plus de 20 ans anime toutes les deux semaines des séances d'analyse de la pratique avec les éducateurs, et reste disponible pour des entretiens individuels. Prendre soin des équipes, c'est aussi leur laisser de la marge : l'association cultive une culture du droit à l'erreur. Quand quelqu'un a un projet, la réponse est d'abord oui… On tente, puis on ajuste."
+    },
+    {
+      "title": "Relier les personnes par la cuisine",
+      "theme": "Pratiques opérationnelles & technologiques",
+      "dimensions": ["Social"],
+      "text": "Chaque semaine, des invendus alimentaires (producteurs locaux, boulangeries bio, Banque alimentaire de l'Isère - BAI) sont transformés en repas préparés collectivement, puis distribués gratuitement. Au-delà de l'aide alimentaire, la cuisine est un support de rencontre et de partage, avec une exigence : que chacun ait accès à une alimentation saine et de qualité. Les bénévoles se forment à l'hygiène, à la sécurité et à la nutrition, accompagnés par une diététicienne de la BAI. Des sorties chez les producteurs (récolte de fruits, apiculture, vie d'une ferme bio) prolongent l'expérience."
+    }
+  ]
+}

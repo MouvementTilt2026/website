@@ -1,0 +1,50 @@
+{
+  "name": "Réseau Môm'artre",
+  "tagline": "L'activité artistique au service de l'égalité des chances",
+  "sectors": ["Loisir, sport, vie sociale", "Culture et patrimoine", "Inclusion sociale"],
+  "city": "Paris",
+  "created": 2001,
+  "employees": 68,
+  "employeesLabel": "68 ETP",
+  "budget": 4000000,
+  "budgetLabel": "4 millions d'euros (2025)",
+  "volunteers": "72 bénévoles",
+  "beneficiaries": "14 508 enfants et 2 280 professionnels formés (2025)",
+  "financing": "~ 62 % financements publics, 18 % mécénat privé, 9 % contributions des familles, 7 % formation, 4 % prestations artistiques",
+  "territoryLabel": "Échelle nationale – Île-de-France, PACA, Pays-de-la-Loire, Hauts-de-France",
+  "description": "Le réseau Môm'artre est né de l'expérience d'une mère confrontée aux difficultés de concilier emploi à temps plein et garde d'enfants. Elle crée un premier lieu d'accueil artistique à Paris. 25 ans plus tard, l'ambition reste la même : rendre l'art accessible à tous les enfants et réduire les inégalités. Môm'artre propose des activités artistiques animées par des artistes professionnels pour développer des compétences psychosociales. Son action se déploie de trois façons : accueil après l'école, interventions hors les murs, et formation des professionnels.",
+  "email": "partenariats@momartre.com",
+  "order": 12,
+  "territories": ["National"],
+  "stakes": "Afin de pérenniser ses activités et de convaincre durablement l'opinion publique que l'accès à l'art et à la culture pour tous les enfants est nécessaire, Môm'artre se lance dans le plaidoyer en s'alliant à d'autres associations pour peser davantage dans le débat public.",
+  "strength": "L'accompagnement est inscrit dans la durée (160 h par enfant et par an en moyenne, souvent sur plusieurs années) et co-construit entre animateurs et artistes selon les enjeux actuels. Ces deux leviers favorisent l'engagement des équipes comme celui des enfants.",
+  "obstacle": "La dépendance aux financements publics, souvent attribués avec des délais longs et imprévisibles, met la trésorerie sous tension. La situation est accentuée en période électorale, lorsque les budgets sont gelés : il faut alors parfois engager des projets sans garantie de financement, voire y renoncer.",
+  "website": "https://momartre.net",
+  "latitude": 48.6253,
+  "longitude": 2.6922,
+  "logo": "/src/assets/atlas/logos/reseau-momartre.png",
+  "logoAlt": "Réseau Môm'artre",
+  "sheet": "/atlas/fiches/reseau-momartre.pdf",
+  "practices": [
+    {
+      "title": "Réduire les inégalités par la rencontre",
+      "theme": "Pratiques opérationnelles & technologiques",
+      "dimensions": ["Social"],
+      "text": "Pour l'association, les activités artistiques ne sont pas le seul levier d'inclusion, la mixité sociale est également un pilier de leur pédagogie. Les familles bénéficiaires contribuent selon leur quotient familial, et des partenariats avec l'ASE (Aide Sociale à l'Enfance) ou le Samu Social permettent d'offrir des places gratuites aux familles les plus vulnérables, favorisant ainsi la mixité sociale. Cette diversité est recherchée, car elle permet aux enfants de grandir ensemble, de découvrir d'autres réalités et d'élargir leur champ des possibles."
+    },
+    {
+      "title": "Diversifier ses financements pour gagner en résilience",
+      "theme": "Modèle socio-économique",
+      "dimensions": ["Économique"],
+      "levers": ["Consolider son modèle économique et savoir montrer sa valeur"],
+      "text": "Pour limiter ses risques, Môm'artre a progressivement diversifié ses ressources. En plus des subventions publiques, l'association s'appuie sur le mécénat, les contributions des familles, son organisme de formation certifié Qualiopi et des prestations artistiques auprès de structures privées, comme des crèches. Cette diversification est le fruit des difficultés financières traversées après la crise sanitaire, qui ont mis en évidence la forte dépendance de l'association aux financements publics. En développant de nouvelles sources de revenus, Môm'artre renforce la résilience de son modèle économique tout en préservant l'accessibilité de ses activités. Si cette stratégie permet de limiter les risques, elle ne fait pas disparaître les incertitudes et demande un travail constant pour développer de nouvelles sources de financement."
+    },
+    {
+      "title": "Structurer la transition écologique avec des ambassadeurs",
+      "theme": "Gouvernance",
+      "dimensions": ["Environnement"],
+      "levers": ["Tisser ensemble l'écologique et le social"],
+      "text": "L'association a désigné une quinzaine d'ambassadeurs répartis entre ses lieux d'accueil et le siège pour faire vivre sa démarche écologique au quotidien. Leur mission est de partager les bonnes pratiques, faciliter leur diffusion dans l'ensemble du réseau et de faire avancer les projets. L'objectif est désormais de formaliser ces engagements dans une charte écologique intégrée au projet pédagogique, afin d'ancrer ces pratiques durablement et de les rendre facilement reproductibles dans chaque lieu. En parallèle, le réseau d'ambassadeurs a réalisé un état des lieux des pratiques ce qui a permis d'identifier deux priorités communes : Améliorer la gestion des déchets et proposer un goûter bio à tous les enfants. Pour parvenir au dernier, Môm'artre a noué un partenariat avec La Fourche, qui offre l'adhésion à chacun de ses lieux d'accueil afin qu'ils puissent s'approvisionner en produits bio à moindre coût. Les familles bénéficient également d'un tarif préférentiel afin de diffuser cette pratique au-delà des murs de Môm'artre."
+    }
+  ]
+}

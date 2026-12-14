@@ -1,9 +1,11 @@
-# Suivi d'accessibilité (RGAA 4.1)
+# Accessibilité : écarts liés au design
 
-Objectif : le meilleur niveau possible sans changer le design. Les contrôles automatiques ne couvrent qu'une partie des critères : un audit manuel est prévu (T14).
+Le design est repris à l'identique. Les points ci-dessous demandent de le modifier : **rien n'est changé sans votre accord**. Les corrections sans effet visuel sont faites directement.
 
-## Écarts qui demandent un changement visible
-
-| Page | Critère | Constat | Proposition | Décision |
+| N° | Où | Constat (contraste mesuré, minimum demandé : 4,5) | Proposition | Décision |
 |---|---|---|---|---|
-| _à remplir pendant la reprise_ | | | | |
+| 1 | Atlas, thème clair, vue « Pratiques » : « voir plus » et « Voir l'association » | vert kaki `#9db280` sur blanc : 2,3 | texte en `#5a736b` (déjà utilisé sur ce thème) | à prendre |
+| 2 | Atlas, « Ressources » : ligne « Communiqué de presse — Bientôt disponible » | ligne estompée : 3,96 en thème sombre, 2,84 en thème clair | ne plus estomper la ligne, garder la mention « Bientôt disponible » | à prendre |
+| 3 | Atlas, thème clair, en-tête d'une fiche : phrase d'accroche | gris vert estompé : 3,49 | retirer l'estompage sur ce thème | à prendre |
+
+Les tests automatiques de l'Atlas ignorent la règle de contraste tant que ces décisions ne sont pas prises.

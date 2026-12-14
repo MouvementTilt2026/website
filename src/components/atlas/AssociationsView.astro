@@ -1,0 +1,58 @@
+---
+import { territories, type AtlasAssociation } from '../../domain/atlas/association';
+import {
+  budgetBucketLabels,
+  budgetBuckets,
+  employeeBucketLabels,
+  employeeBuckets,
+} from '../../domain/atlas/facets';
+import { listSectors } from '../../domain/atlas/filtering';
+import AtlasCard from './AtlasCard.astro';
+import EmptyResult from './EmptyResult.astro';
+import FranceMap from './FranceMap.astro';
+import Toolbar from './Toolbar.astro';
+
+interface Props {
+  associations: AtlasAssociation[];
+}
+
+const { associations } = Astro.props;
+const total = associations.length;
+const same = (value: string) => ({ value, label: value });
+const present = territories.filter((territory) =>
+  associations.some((association) => association.territories.includes(territory)),
+);
+const filters = [
+  { name: 'territory' as const, label: 'Territoire', options: present.map(same) },
+  { name: 'sector' as const, label: 'Secteur', options: listSectors(associations).map(same) },
+  {
+    name: 'employees' as const,
+    label: 'Salariés',
+    options: employeeBuckets.map((value) => ({ value, label: employeeBucketLabels[value].long })),
+  },
+  {
+    name: 'budget' as const,
+    label: 'Budget',
+    options: budgetBuckets.map((value) => ({ value, label: budgetBucketLabels[value].long })),
+  },
+];
+---
+
+<section data-view="associations" data-count-template={`{shown} / ${total} associations`}>
+  <Toolbar
+    placeholder="Rechercher une association, une ville, un secteur…"
+    filters={filters}
+    count={`${total} / ${total} associations`}
+  />
+  <div class="grid grid-cols-[1fr_380px] items-start gap-[22px] max-[961px]:grid-cols-1">
+    <div>
+      <ul class="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4">
+        {associations.map((association) => (
+          <AtlasCard association={association} />
+        ))}
+      </ul>
+      <EmptyResult message="Aucune association ne correspond à ces filtres." />
+    </div>
+    <FranceMap associations={associations} />
+  </div>
+</section>

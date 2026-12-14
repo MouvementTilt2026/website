@@ -1,0 +1,38 @@
+---
+import type { FilterName } from '../../domain/atlas/filtering';
+import AtlasIcon from './AtlasIcon.astro';
+import FilterMenu from './FilterMenu.astro';
+
+interface Props {
+  placeholder: string;
+  filters: { name: FilterName; label: string; options: { value: string; label: string }[] }[];
+  count: string;
+}
+
+const { placeholder, filters, count } = Astro.props;
+---
+
+<div class="mb-[18px] flex flex-wrap items-center gap-3" role="search" data-toolbar>
+  <div class="relative min-w-[220px] flex-[1_1_260px]">
+    <AtlasIcon
+      name="search"
+      class="text-muted absolute top-1/2 left-3.5 size-[17px] -translate-y-1/2"
+    />
+    <input
+      type="search"
+      data-search
+      aria-label={placeholder}
+      placeholder={placeholder}
+      class="border-line bg-field text-ink placeholder:text-muted focus:outline-vert w-full rounded-full border py-3 pr-3.5 pl-10 text-sm focus:outline-2 focus:outline-offset-1"
+    />
+  </div>
+  {filters.map((filter) => (
+    <FilterMenu {...filter} />
+  ))}
+  <button type="button" data-reset class="text-muted p-2 text-[13px] font-semibold underline">
+    Réinitialiser
+  </button>
+  <p class="text-muted ml-auto text-[13px] font-medium" role="status" data-count>
+    {count}
+  </p>
+</div>

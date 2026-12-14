@@ -81,4 +81,6 @@ Jusqu’à la bascule, le contenu peut être régénéré depuis la référence 
 docker compose run --rm -v "$PWD/../reference:/reference:ro" dev sh -c "node scripts/migrate-strapi.mjs /reference/2026-12-14 && npx prettier --write src/content"
 ```
 
-Le script (`scripts/migrate-strapi.mjs`, `scripts/migration/`) sera supprimé après la bascule.
+L’Atlas se réimporte à part, avec `node scripts/migrate-atlas.mjs /reference/2026-12-14` à la place du script ci-dessus. Il écrase `src/content/atlas/` et `public/atlas/`.
+
+Les scripts (`scripts/migrate-strapi.mjs`, `scripts/migrate-atlas.mjs`, `scripts/migration/`) seront supprimés après la bascule.

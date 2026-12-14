@@ -1,0 +1,49 @@
+---
+import SeoHead from '../components/seo/SeoHead.astro';
+import SkipLink from '../components/ui/SkipLink.astro';
+import { withBase } from '../domain/url/with-base';
+import { isIndexingDisabled } from '../infrastructure/config/environment';
+import '../styles/atlas.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const mainId = 'contenu';
+const favicon = withBase(import.meta.env.BASE_URL, '/atlas/favicon.png');
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#1A2F2F" />
+    <link rel="icon" type="image/png" href={favicon} />
+    <link rel="apple-touch-icon" href={favicon} />
+    <SeoHead
+      title={title}
+      description={description}
+      canonical={new URL(Astro.url.pathname, Astro.site)}
+      noindex={isIndexingDisabled()}
+    />
+  </head>
+  <body data-theme="dark" class="has-[dialog[open]]:overflow-hidden">
+    <SkipLink targetId={mainId} />
+    <slot name="header" />
+    <div class="mx-auto max-w-[1280px] px-5">
+      <main id={mainId}>
+        <slot />
+      </main>
+      <footer class="text-muted mt-10 mb-6 text-center text-xs">
+        <span class="text-kaki text-base" aria-hidden="true">
+          ✳
+        </span>{' '}
+        Le Mouvement Tilt, 2026 · www.mouvement-tilt.com · info@mouvement-tilt.com
+      </footer>
+    </div>
+  </body>
+</html>

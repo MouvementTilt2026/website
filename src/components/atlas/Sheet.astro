@@ -1,0 +1,77 @@
+---
+import type { AtlasAssociation } from '../../domain/atlas/association';
+import Link from '../ui/Link.astro';
+import AtlasIcon from './AtlasIcon.astro';
+import MiniMap from './MiniMap.astro';
+import SheetFacts from './SheetFacts.astro';
+import SheetHead from './SheetHead.astro';
+import SheetPractices from './SheetPractices.astro';
+
+interface Props {
+  association: AtlasAssociation;
+}
+
+const { association } = Astro.props;
+const { website, email } = association;
+const titleId = `fiche-${association.slug}`;
+const heading = 'text-heading mt-[22px] mb-2.5 flex items-center gap-[9px] text-base first:mt-0';
+const contact =
+  'text-heading inline-flex items-center gap-1.5 text-[13px] font-semibold hover:underline';
+---
+
+<dialog
+  class="text-ink m-0 h-full max-h-none w-full max-w-none items-start justify-center overflow-auto bg-transparent px-4 py-[30px] backdrop:bg-[rgb(10_20_20/62%)] backdrop:backdrop-blur-[3px] open:flex"
+  aria-labelledby={titleId}
+  data-sheet={association.slug}
+>
+  <div class="motion-safe:animate-pop bg-bg border-line rounded-card w-full max-w-[920px] border shadow-[0_30px_80px_rgb(0_0_0/50%)]">
+    <SheetHead association={association} titleId={titleId} />
+    <div class="px-[26px] pt-6 pb-7">
+      <div class="grid grid-cols-[1fr_300px] gap-[22px] max-[721px]:grid-cols-1">
+        <div>
+          <p class="mb-2.5 text-sm">{association.description}</p>
+          <h3 class={heading}>🎯 Leurs enjeux pour demain</h3>
+          <p class="border-kaki rounded-field border-[1.5px] border-dashed px-4 py-3.5 text-[13.2px]">
+            {association.stakes}
+          </p>
+          <div class="mt-1.5 grid grid-cols-2 gap-3.5 pt-3.5 max-[561px]:grid-cols-1">
+            <div class="bg-[color-mix(in_srgb,var(--color-vert)_22%,var(--atlas-surface))] rounded-field px-4 py-3.5">
+              <h4 class="bg-vert text-foret mb-1.5 inline-block rounded-full px-3 py-[3px] text-[13px]">
+                Leur + grande force
+              </h4>
+              <p class="text-[12.8px]">{association.strength}</p>
+            </div>
+            <div class="bg-surface border-line rounded-field border px-4 py-3.5">
+              <h4 class="bg-foret-clair text-jaune-clair light:bg-kaki light:text-white mb-1.5 inline-block rounded-full px-3 py-[3px] text-[13px]">
+                Leur + gros frein
+              </h4>
+              <p class="text-[12.8px]">{association.obstacle}</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <SheetFacts association={association} />
+          <MiniMap {...association} />
+        </div>
+      </div>
+      <h3 class={heading} data-practices-anchor>
+        ✳ Pourquoi ça fait Tilt ? Les {association.practices.length} pratiques qui inspirent
+      </h3>
+      <SheetPractices practices={association.practices} />
+      <div class="border-line mt-[18px] flex flex-wrap items-center gap-3 border-t pt-4">
+        {website && (
+          <Link href={website} class={contact}>
+            <AtlasIcon name="globe" class="size-[15px]" />
+            {website.replace(/^https?:\/\//, '')}
+          </Link>
+        )}
+        {email && (
+          <a href={`mailto:${email}`} class={contact}>
+            <AtlasIcon name="mail" class="size-[15px]" />
+            {email}
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</dialog>

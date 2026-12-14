@@ -1,0 +1,62 @@
+---
+import outline from '../../assets/atlas/france.json';
+import type { AtlasAssociation } from '../../domain/atlas/association';
+import { projectOnMap } from '../../domain/atlas/map-projection';
+import { associationHref } from '../../domain/atlas/route';
+import { panel } from './pill';
+
+interface Props {
+  associations: AtlasAssociation[];
+}
+
+const { associations } = Astro.props;
+---
+
+<aside class:list={[panel, 'sticky top-[86px] p-4']} aria-labelledby="atlas-map-title">
+  <h2 id="atlas-map-title" class="text-heading mb-1 text-[15px]">
+    Carte des associations
+  </h2>
+  <p class="text-muted mb-2 text-xs">
+    Chaque point indique le <strong>siège ou le site principal</strong> de l'association. Cliquez
+    pour ouvrir la fiche.
+  </p>
+  <div class="relative" data-map>
+    <svg class="block h-auto w-full" viewBox={`0 0 ${outline.width} ${outline.height}`}>
+      {outline.paths.map((path) => (
+        <path
+          d={path}
+          class="fill-land stroke-kaki"
+          stroke-width="1.2"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        />
+      ))}
+      {associations.map((association) => {
+        const { x, y } = projectOnMap(association.latitude, association.longitude);
+        return (
+          <a
+            href={associationHref(association.slug)}
+            aria-label={`${association.name}, ${association.city}`}
+            data-marker={association.slug}
+            data-name={association.name}
+            class="group aria-disabled:pointer-events-none aria-disabled:opacity-15"
+          >
+            <circle
+              cx={x}
+              cy={y}
+              r="7"
+              stroke-width="2"
+              class="fill-vert stroke-foret group-hover:fill-jaune group-focus-visible:fill-jaune transition-all duration-150 group-hover:[r:9px] group-focus-visible:[r:9px]"
+            />
+          </a>
+        );
+      })}
+    </svg>
+    <p
+      class="bg-foret text-jaune-clair shadow-card pointer-events-none absolute -translate-x-1/2 -translate-y-[140%] rounded-lg px-[9px] py-[5px] text-xs font-semibold whitespace-nowrap"
+      aria-hidden="true"
+      data-map-tip
+      hidden
+    ></p>
+  </div>
+</aside>
