@@ -1,6 +1,15 @@
 import { inLiveOrder } from './page-order.mjs';
 import { compact, pathOf } from './values.mjs';
 
+const missingDescriptions = {
+  'nous-decouvrir':
+    'L’histoire du Mouvement Tilt, sa vision, son équipe et ses partenaires pour la transformation écologique et solidaire.',
+  'se-mettre-en-mouvement':
+    'Fondations et acteurs de la philanthropie : comment rejoindre le Mouvement Tilt et agir pour la transformation écologique.',
+  'accompagnement-tilt':
+    'Des accompagnements collectifs et gratuits pour aider les associations à bâtir leur transformation écologique et solidaire.',
+};
+
 export const mapPages = (pages, { picture }, mapBlock) =>
   pages.map((page) => [
     page.slug,
@@ -12,7 +21,9 @@ export const mapPages = (pages, { picture }, mapBlock) =>
             description: page.seo.metaDescription,
             ...picture('image', page.seo.metaImage),
           })
-        : undefined,
+        : missingDescriptions[page.slug] && {
+            description: missingDescriptions[page.slug],
+          },
       blocks: inLiveOrder(page.slug, page.content).map(mapBlock),
     }),
   ]);

@@ -15,8 +15,8 @@ const tags = await getPostTags();
 ---
 
 <BaseLayout
-  title={page.seo?.title ?? 'Blog'}
-  description={page.seo?.description ?? 'Découvrez les articles et actualités du Mouvement Tilt.'}
+  fullTitle={page.seo?.title ?? 'Blog'}
+  description={page.seo?.description ?? 'Découvrez nos articles et actualités'}
 >
   <div class="bg-lightGreen relative min-h-[500px]" data-blog>
     <div class="text-deepGreen absolute top-0 left-0 z-0 h-full w-full" aria-hidden="true">

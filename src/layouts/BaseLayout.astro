@@ -1,23 +1,39 @@
 ---
 import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
 import SeoHead from '../components/seo/SeoHead.astro';
 import SkipLink from '../components/ui/SkipLink.astro';
+import type { ImageAsset } from '../domain/blocks/page-block';
 import { buildPageTitle } from '../domain/seo/page-title';
 import { withBase } from '../domain/url/with-base';
 import { isIndexingDisabled } from '../infrastructure/config/environment';
 import { getFooter, getMenu, getSiteSettings } from '../infrastructure/content/settings-repository';
+import { getShareImageUrl } from '../infrastructure/seo/share-image';
 import '../styles/global.css';
 
 interface Props {
   title?: string | undefined;
   description?: string | undefined;
   noindex?: boolean;
+  fullTitle?: string | undefined;
+  image?: ImageAsset | undefined;
+  type?: 'website' | 'article';
+  structuredData?: object[];
 }
 
 const site = getSiteSettings();
 const footer = getFooter();
-const { title, description = site.description, noindex = false } = Astro.props;
+const {
+  title,
+  fullTitle = buildPageTitle(site.name, title),
+  description = site.description,
+  noindex = false,
+  image,
+  type = 'website',
+  structuredData = [],
+} = Astro.props;
+const shareImage = await getShareImageUrl(Astro.site!, image);
 const mainId = 'contenu';
 const asset = (path: string) => withBase(import.meta.env.BASE_URL, path);
 ---
@@ -32,11 +48,16 @@ const asset = (path: string) => withBase(import.meta.env.BASE_URL, path);
     <link rel="icon" href={asset('/favicon.ico')} sizes="48x48" />
     <link rel="icon" href={asset('/icon.svg')} type="image/svg+xml" />
     <SeoHead
-      title={buildPageTitle(site.name, title)}
+      title={fullTitle}
       description={description}
+      image={shareImage}
+      type={type}
       canonical={new URL(Astro.url.pathname, Astro.site)}
       noindex={noindex || isIndexingDisabled()}
     />
+    {structuredData.map((data) => (
+      <JsonLd data={data} />
+    ))}
   </head>
   <body>
     <SkipLink targetId={mainId} />

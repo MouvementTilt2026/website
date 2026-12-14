@@ -3,18 +3,22 @@ interface Props {
   title: string;
   description: string;
   canonical: URL;
+  image: string;
+  type?: 'website' | 'article';
   noindex: boolean;
 }
 
-const { title, description, canonical, noindex } = Astro.props;
+const { title, description, canonical, image, type = 'website', noindex } = Astro.props;
 ---
 
 <title>{title}</title>
 <meta name="description" content={description} />
 {noindex && <meta name="robots" content="noindex, nofollow" />}
 <link rel="canonical" href={canonical} />
-<meta property="og:type" content="website" />
+<meta property="og:type" content={type} />
 <meta property="og:locale" content="fr_FR" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
+<meta property="og:image" content={image} />
+<meta name="twitter:card" content="summary_large_image" />

@@ -1,5 +1,8 @@
 {
   "title": "L’accompagnement Tilt",
+  "seo": {
+    "description": "Des accompagnements collectifs et gratuits pour aider les associations à bâtir leur transformation écologique et solidaire."
+  },
   "blocks": [
     {
       "type": "hero2",

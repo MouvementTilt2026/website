@@ -1,0 +1,11 @@
+---
+import { serializeStructuredData } from '../../domain/seo/structured-data';
+
+interface Props {
+  data: object;
+}
+
+const json = serializeStructuredData(Astro.props.data);
+---
+
+<script is:inline type="application/ld+json" set:html={json} />

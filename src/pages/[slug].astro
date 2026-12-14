@@ -13,6 +13,10 @@ export async function getStaticPaths() {
 const { page } = Astro.props;
 ---
 
-<BaseLayout title={page.seo?.title ?? page.title} description={page.seo?.description}>
+<BaseLayout
+  title={page.seo?.title ?? page.title}
+  description={page.seo?.description}
+  image={page.seo?.image}
+>
   <PageBlocks blocks={page.blocks} />
 </BaseLayout>

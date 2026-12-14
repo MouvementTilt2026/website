@@ -1,12 +1,27 @@
 ---
 import PageBlocks from '../components/blocks/PageBlocks.astro';
 import { getPages } from '../infrastructure/content/page-repository';
+import { organizationData } from '../domain/seo/structured-data';
+import { absoluteUrl } from '../infrastructure/seo/absolute-url';
+import { getFooter, getSiteSettings } from '../infrastructure/content/settings-repository';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const home = (await getPages()).find((page) => page.slug === 'home');
 if (!home) throw new Error('Missing content file: src/content/pages/home.json');
+
+const organization = organizationData({
+  name: getSiteSettings().name,
+  url: absoluteUrl(Astro.site!, '/'),
+  logo: absoluteUrl(Astro.site!, '/icon.svg'),
+  sameAs: getFooter().socials.map((social) => social.url),
+});
 ---
 
-<BaseLayout description={home.seo?.description}>
+<BaseLayout
+  fullTitle={home.seo?.title}
+  description={home.seo?.description}
+  image={home.seo?.image}
+  structuredData={[organization]}
+>
   <PageBlocks blocks={home.blocks} />
 </BaseLayout>

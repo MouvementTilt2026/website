@@ -6,8 +6,14 @@ import Button from '../../components/ui/Button.astro';
 import Picture from '../../components/ui/Picture.astro';
 import Wrapper from '../../components/ui/Wrapper.astro';
 import { formatPublicationDate } from '../../domain/blog/post';
+import { articleData, breadcrumbData } from '../../domain/seo/structured-data';
+import { absoluteUrl } from '../../infrastructure/seo/absolute-url';
 import { getPublishedPosts } from '../../infrastructure/content/post-repository';
-import { getPostCallToAction } from '../../infrastructure/content/settings-repository';
+import {
+  getPostCallToAction,
+  getSiteSettings,
+} from '../../infrastructure/content/settings-repository';
+import { getShareImageUrl } from '../../infrastructure/seo/share-image';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
@@ -17,11 +23,32 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const callToAction = getPostCallToAction();
+const title = post.seo?.title ?? post.title;
+const description = post.seo?.description ?? post.summary ?? post.title;
+const image = post.seo?.image ?? post.thumbnail;
+const structuredData = [
+  articleData({
+    title,
+    description,
+    url: absoluteUrl(Astro.site!, `/blog/${post.slug}/`),
+    image: await getShareImageUrl(Astro.site!, image),
+    publishedAt: post.publishedAt,
+    publisher: getSiteSettings().name,
+  }),
+  breadcrumbData([
+    { name: 'Accueil', url: absoluteUrl(Astro.site!, '/') },
+    { name: 'Blog', url: absoluteUrl(Astro.site!, '/blog/') },
+    { name: post.title, url: absoluteUrl(Astro.site!, `/blog/${post.slug}/`) },
+  ]),
+];
 ---
 
 <BaseLayout
-  title={post.seo?.title ?? post.title}
-  description={post.seo?.description ?? post.summary ?? post.title}
+  fullTitle={title}
+  description={description}
+  image={image}
+  type="article"
+  structuredData={structuredData}
 >
   <div class="min-h-[500px] bg-white">
     <Wrapper class="md:py-vw-32 py-6 2xl:py-8">

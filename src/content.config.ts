@@ -7,7 +7,15 @@ const folder = (name: string) => glob({ pattern: '*.json', base: `./src/content/
 export const collections = {
   pages: defineCollection({ loader: folder('pages'), schema: collection.page }),
   posts: defineCollection({ loader: folder('posts'), schema: collection.post }),
-  members: defineCollection({ loader: folder('members'), schema: collection.member }),
+  members: defineCollection({
+    // Keeps the capital letters of the addresses of the previous site.
+    loader: glob({
+      pattern: '*.json',
+      base: './src/content/members',
+      generateId: ({ entry }) => entry.replace(/\.json$/, ''),
+    }),
+    schema: collection.member,
+  }),
   associations: defineCollection({
     loader: folder('associations'),
     schema: collection.association,

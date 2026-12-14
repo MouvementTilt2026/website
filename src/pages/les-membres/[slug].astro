@@ -10,6 +10,8 @@ import Markdown from '../../components/ui/Markdown.astro';
 import Wrapper from '../../components/ui/Wrapper.astro';
 import ArrowRight from '../../assets/icons/arrow-right.svg';
 import { tagsOfKind } from '../../domain/members/member';
+import { breadcrumbData } from '../../domain/seo/structured-data';
+import { absoluteUrl } from '../../infrastructure/seo/absolute-url';
 import { getMembers } from '../../infrastructure/content/member-repository';
 import { getBanner, getMembersPage } from '../../infrastructure/content/settings-repository';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -23,9 +25,18 @@ const { member } = Astro.props;
 const page = getMembersPage();
 const { button, ...banner } = getBanner();
 const groups = tagsOfKind(member, 'group');
+const crumbs = breadcrumbData([
+  { name: 'Accueil', url: absoluteUrl(Astro.site!, '/') },
+  { name: page.title, url: absoluteUrl(Astro.site!, '/les-membres/') },
+  { name: member.name, url: absoluteUrl(Astro.site!, `/les-membres/${member.slug}/`) },
+]);
 ---
 
-<BaseLayout title={member.name} description={member.summary}>
+<BaseLayout
+  fullTitle={`${member.name} - Le mouvement tilt`}
+  description={member.summary}
+  structuredData={[crumbs]}
+>
   <Wrapper class="py-12">
     <div class="md:py-vw-32 py-4 2xl:py-8">
       <Button

@@ -1,5 +1,8 @@
 {
   "title": "Nous découvrir",
+  "seo": {
+    "description": "L’histoire du Mouvement Tilt, sa vision, son équipe et ses partenaires pour la transformation écologique et solidaire."
+  },
   "blocks": [
     {
       "type": "heroDiscover",

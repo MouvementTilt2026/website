@@ -29,6 +29,13 @@ describe.each(pages)('%s', (page) => {
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
   });
 
+  it('has sharing tags and valid structured data', () => {
+    const [image] = capture(html, /<meta property="og:image" content="([^"]+)"/g);
+    expect(isFile(`dist${new URL(image!).pathname.slice(base.length)}`)).toBe(true);
+    const data = capture(html, /<script type="application\/ld\+json">(.*?)<\/script>/gs);
+    expect(() => data.map((block) => JSON.parse(block))).not.toThrow();
+  });
+
   it('has no broken internal link or asset', () => {
     const urls = capture(html, /(?:href|src)="(\/(?!\/)[^"]*)"/g);
     expect(urls.filter((url) => !resolves(url))).toEqual([]);
