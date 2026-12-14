@@ -1,7 +1,7 @@
 # T09 — Atlas des pratiques
 
 ## Contenu
-- `/atlas/` : carte, filtres, recherche, fiches, export CSV, téléchargements (PDF, zip), liens directs `#/asso/<slug>`.
+- `/atlas/` : thèmes clair et sombre, carte, filtres, recherche, fiches, export CSV, téléchargements (PDF, zip), liens directs `#/asso/<slug>`.
 - Découpage du fichier unique : données, règles (`domain/atlas`) et composants ; polices auto-hébergées.
 - Aucune valeur saisie insérée en HTML sans échappement.
 

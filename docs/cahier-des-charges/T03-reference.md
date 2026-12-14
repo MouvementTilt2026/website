@@ -11,16 +11,30 @@
 ## Décisions (14/12/2026)
 Les modifications de contenu sont gelées jusqu'à la bascule.
 
-## Contenu
-- Nouvel export du contenu Strapi et des images.
-- Copie de l'Atlas en ligne : page, logos, 17 fiches PDF, 5 documents.
-- Captures de toutes les pages (mobile, tablette, ordinateur), états ouverts compris (menu, fiches, onglets).
-- Relevé des adresses, titres et descriptions.
-- Demander à l'équipe de suspendre les modifications, ou de les lister, jusqu'à la bascule.
+## Réalisé
+Dossier `reference/2026-12-14/`, **à côté du dépôt** (non versionné, 74 Mo : à sauvegarder).
+
+| Sous-dossier | Contenu |
+|---|---|
+| `content/`, `media/` | Export Strapi du contenu publié, 176 médias |
+| `atlas/` | Page, logos, 17 fiches PDF, 5 documents |
+| `robustasso/` | Application construite telle qu'en ligne |
+| `screenshots/` | 31 pages en 390, 768 et 1440 px |
+| `site/` | Sitemap, robots.txt, et par page : titre, description, texte, liens, images |
+
+Volumes : 4 pages, 6 articles, 17 membres, 31 associations, 13 ressources.
+
+Le contenu des pages est complet (identique aux profondeurs 10 et 12). Dans le menu, seules les pages liées, recopiées en boucle par Strapi, sont tronquées : la migration ne garde que leur adresse.
+
+## Constats pour les tickets suivants
+- Sans description : `/les-membres`, `/nous-decouvrir`, `/se-mettre-en-mouvement`, `/accompagnement-tilt`, Atlas (T15).
+- `/nous-decouvrir` n'a pas de `h1` ; l'Atlas en a deux, Robust'Asso trois (T14).
+- Images sans texte alternatif sur presque toutes les pages, à trier entre décoratives et informatives (T14).
+- L'Atlas a un thème clair et un thème sombre (T09).
+
+## Reste à faire
+Captures des états ouverts (menu mobile, accordéons, fiches Atlas, onglets Robust'Asso), au début de T04, T09 et T10.
 
 ## Critères d'acceptation
 - [ ] Liste des pages et des écarts validée
-- [ ] Captures archivées hors du site publié
-
-## À valider
-Accès à fournir : un **jeton d'API Strapi en lecture seule** (hors du dépôt), ou le compte administrateur.
+- [x] Captures archivées hors du site publié
