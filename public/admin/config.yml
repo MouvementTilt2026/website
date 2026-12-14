@@ -3,6 +3,8 @@ backend: { name: github, repo: OWNER-TO-BE-SET/website, branch: main }
 media_folder: src/assets/uploads
 public_folder: /src/assets/uploads
 locale: fr
+app_title: Administration Tilt
+logo: { src: ../icon.svg, show_in_header: true }
 slug: { encoding: ascii, clean_accents: true }
 output: { omit_empty_optional_fields: true }
 editor: { preview: false }

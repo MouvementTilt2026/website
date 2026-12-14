@@ -1,0 +1,67 @@
+/* Colours of src/styles/global.css applied to the CMS through its own variables. */
+html:root {
+  --sui-base-hue: 150;
+  --sui-control-small-border-radius: 6px;
+  --sui-control-medium-border-radius: 8px;
+  --sui-control-large-border-radius: 10px;
+}
+
+html:root,
+html:root[data-theme='light'] {
+  --sui-primary-accent-color-text: #244040;
+  --sui-primary-accent-color-light: #2e5252;
+  --sui-primary-accent-color: #244040;
+  --sui-primary-accent-color-dark: #1a2f2f;
+  --sui-primary-accent-color-inverted: #d8ffba;
+  --sui-primary-accent-color-translucent: rgb(36 64 64 / 60%);
+  --sui-primary-accent-color-translucent-light: rgb(36 64 64 / 40%);
+  --sui-hover-background-color: rgb(178 223 182 / 25%);
+  --sui-selected-background-color: rgb(178 223 182 / 50%);
+  --sui-active-background-color: rgb(178 223 182 / 70%);
+}
+
+html:root[data-theme='dark'] {
+  --sui-background-color-1-hsl: 180 29% 9%;
+  --sui-background-color-2-hsl: 180 29% 11%;
+  --sui-background-color-3-hsl: 180 29% 14%;
+  --sui-background-color-4-hsl: 180 28% 18%;
+  --sui-background-color-5-hsl: 180 28% 24%;
+  --sui-primary-accent-color-text: #bbff88;
+  --sui-primary-accent-color-light: #d8ffba;
+  --sui-primary-accent-color: #bbff88;
+  --sui-primary-accent-color-dark: #a3e872;
+  --sui-primary-accent-color-inverted: #0a1618;
+  --sui-primary-accent-color-translucent: rgb(187 255 136 / 60%);
+  --sui-primary-accent-color-translucent-light: rgb(187 255 136 / 40%);
+}
+
+/* The top bar and the sign-in screen are dark in both themes. */
+html:root .toolbar-wrapper .sui.toolbar.primary,
+html:root .app-shell .main:has(> .container) {
+  --sui-control-foreground-color: #fcffec;
+  --sui-primary-foreground-color: #fcffec;
+  --sui-secondary-foreground-color: #fcffec;
+  --sui-tertiary-foreground-color: #b2dfb6;
+  --sui-highlight-foreground-color: #fcffec;
+  --sui-primary-background-color: #1a2f2f;
+  --sui-secondary-background-color: #244040;
+  --sui-tertiary-background-color: #244040;
+  --sui-hover-background-color: rgb(216 255 186 / 14%);
+  --sui-selected-background-color: rgb(216 255 186 / 22%);
+  --sui-active-background-color: rgb(216 255 186 / 30%);
+  --sui-primary-accent-color-text: #bbff88;
+  background-color: #1a2f2f;
+  color: #fcffec;
+}
+
+html:root .app-shell .main:has(> .container) .sui.button.primary {
+  background-color: #bbff88;
+  border-color: #bbff88;
+  color: #0a1618;
+}
+
+html:root .app-shell .main:has(> .container) .sui.button.secondary {
+  background-color: transparent;
+  border: 1px solid #b2dfb6;
+  color: #fcffec;
+}

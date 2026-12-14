@@ -25,3 +25,14 @@ for (const { name, status, conclusion, text } of states) {
     });
   });
 }
+
+test('l’administration porte les couleurs de Tilt', async ({ page }) => {
+  await page.goto('admin/index.html');
+
+  await expect(page.getByRole('heading', { name: 'Administration Tilt' })).toBeVisible();
+  await expect(page.locator('link[rel="stylesheet"][href="theme.css"]')).toBeAttached();
+  await expect(page.getByRole('button', { name: /GitHub/ })).toHaveCSS(
+    'color',
+    'rgb(252, 255, 236)',
+  );
+});
