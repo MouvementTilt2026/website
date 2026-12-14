@@ -1335,7 +1335,7 @@ collections:
   - name: sections
     label: Textes de rubriques
     format: json
-    description: Titres et textes du blog, du bas des articles et de la page des membres.
+    description: Titres et textes du blog, du bas des articles, des membres et de l’accessibilité.
     files:
       - name: blogPage
         label: Page des actualités
@@ -1359,6 +1359,37 @@ collections:
                 widget: text
                 required: false
                 hint: Résumé affiché par les moteurs de recherche ; 160 caractères au plus
+      - name: accessibility
+        label: Page « Accessibilité »
+        file: src/content/settings/accessibility.json
+        fields:
+          - { name: title, label: Titre, widget: string, hint: Titre affiché }
+          - {
+              name: text,
+              label: Texte,
+              widget: markdown,
+              hint: Ne déclarer que ce qui a réellement été vérifié,
+            }
+          - name: seo
+            label: Référencement
+            widget: object
+            required: false
+            hint: 'Facultatif : ce que les moteurs de recherche et les réseaux sociaux affichent'
+            fields:
+              - {
+                  name: title,
+                  label: Titre,
+                  widget: string,
+                  required: false,
+                  hint: Titre de l’onglet et des résultats de recherche,
+                }
+              - {
+                  name: description,
+                  label: Description,
+                  widget: text,
+                  required: false,
+                  hint: Résumé affiché par les moteurs de recherche,
+                }
       - name: postPage
         label: Bas des articles
         file: src/content/settings/post-page.json

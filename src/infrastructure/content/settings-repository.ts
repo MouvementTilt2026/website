@@ -1,3 +1,4 @@
+import accessibilityFile from '../../content/settings/accessibility.json';
 import bannerFile from '../../content/settings/banner.json';
 import blogPageFile from '../../content/settings/blog-page.json';
 import footerFile from '../../content/settings/footer.json';
@@ -9,7 +10,12 @@ import siteFile from '../../content/settings/site.json';
 import type { CallToActionContent } from '../../domain/blocks/call-to-action';
 import type { Banner } from '../../domain/navigation/button';
 import type { FooterContent, MenuEntry } from '../../domain/navigation/navigation';
-import type { BlogPage, MembersPage, ResourcesPage } from '../../domain/settings/listing-pages';
+import type {
+  BlogPage,
+  MembersPage,
+  ResourcesPage,
+  TextPage,
+} from '../../domain/settings/listing-pages';
 import type { SiteSettings } from '../../domain/settings/site-settings';
 import * as schema from './schemas/settings';
 
@@ -19,6 +25,7 @@ const footer: FooterContent = schema.footer.parse(footerFile);
 const banner: Banner = schema.banner.parse(bannerFile);
 const membersPage: MembersPage = schema.membersPage.parse(membersPageFile);
 const blogPage: BlogPage = schema.blogPage.parse(blogPageFile);
+const accessibility: TextPage = schema.accessibility.parse(accessibilityFile);
 const postPage = schema.postPage.parse(postPageFile);
 const resourcesPage: ResourcesPage = schema.resourcesPage.parse(resourcesPageFile);
 
@@ -37,3 +44,5 @@ export const getBlogPage = () => blogPage;
 export const getPostCallToAction = (): CallToActionContent => postPage.callToAction;
 
 export const getResourcesPage = () => resourcesPage;
+
+export const getAccessibilityStatement = () => accessibility;

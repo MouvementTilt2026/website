@@ -115,6 +115,7 @@ export const Sidebar = ({ logo, current, onSelect }: SidebarProps) => {
       )}
 
       <aside
+        onKeyDown={(event) => event.key === 'Escape' && setIsOpen(false)}
         className={`no-print fixed inset-y-0 left-0 z-70 flex w-64 transform flex-col bg-[#1A2F2F] text-white transition-[translate,visibility] duration-300 md:hidden ${
           isOpen ? 'translate-x-0' : 'invisible -translate-x-full'
         }`}

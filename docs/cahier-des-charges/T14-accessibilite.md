@@ -11,3 +11,8 @@ Un taux de conformité opposable demande un audit par un auditeur indépendant.
 ## Décision (14/12/2026)
 - Tout conflit entre design identique et RGAA est soumis au cas par cas avant modification.
 - Ajouter une page « Accessibilité » liée en pied de page, avec le niveau réellement atteint.
+
+## Réalisé
+- Contrôle interne par gabarit, corrections invisibles appliquées, écarts visibles et diagnostic PDF dans `docs/accessibilite.md`.
+- Page `/accessibilite` liée en pied de page, modifiable dans l’administration (« Textes de rubriques ») : niveau annoncé « non conforme », faute d’audit complet.
+- Reste à faire : décisions sur les écarts visibles ; audit manuel complet avec lecteur d’écran (auditeur).

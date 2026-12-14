@@ -11,6 +11,7 @@ const onePagePerTemplate = [
   '/blog',
   '/blog/coalitions-philanthropiques',
   '/404',
+  '/accessibilite',
 ];
 
 for (const url of onePagePerTemplate) {

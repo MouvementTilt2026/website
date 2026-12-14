@@ -41,6 +41,8 @@ export const RobustAsso = ({ images, source, load, save, exportWorkbook }: Robus
   const goTo = (target: Step) => {
     setStep(target);
     window.scrollTo(0, 0);
+    // The button that was used may disappear with its step, which would lose the keyboard position.
+    document.getElementById('contenu')?.focus({ preventScroll: true });
   };
 
   const screens: Record<Step, () => React.JSX.Element> = {
@@ -90,7 +92,8 @@ export const RobustAsso = ({ images, source, load, save, exportWorkbook }: Robus
       <Sidebar logo={images.icon} current={step} onSelect={goTo} />
       <main
         id="contenu"
-        className="relative min-h-screen min-w-0 flex-1 p-4 pt-16 pb-8 md:ml-64 md:p-8"
+        tabIndex={-1}
+        className="relative min-h-screen min-w-0 flex-1 p-4 pt-16 pb-8 focus:outline-none md:ml-64 md:p-8"
       >
         {step !== 'intro' && <h1 className="sr-only">Robust'Asso : {stepTitles[step]}</h1>}
         <div className="mx-auto max-w-6xl">{screens[step]()}</div>

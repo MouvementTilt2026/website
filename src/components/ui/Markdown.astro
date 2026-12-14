@@ -4,10 +4,11 @@ import { renderMarkdown } from './render-markdown';
 interface Props {
   content: string;
   class?: string;
+  topHeadingLevel?: number;
 }
 
-const { content, class: className } = Astro.props;
-const html = renderMarkdown(content, import.meta.env.BASE_URL);
+const { content, class: className, topHeadingLevel } = Astro.props;
+const html = renderMarkdown(content, import.meta.env.BASE_URL, topHeadingLevel);
 ---
 
 <div class={className} set:html={html} />

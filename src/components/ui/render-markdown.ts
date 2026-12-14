@@ -7,12 +7,22 @@ const ALLOWED_TAG = /^<\/?(br|u)\s*\/?>$/i;
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"]/g, (character) => `&#${character.charCodeAt(0)};`);
 
-export const renderMarkdown = (markdown: string, base: string): string => {
+// Announces levels without gaps to screen readers while keeping the look of the written level.
+const levelShift = (marked: Marked, markdown: string, topLevel: number) => {
+  const depths = marked
+    .lexer(markdown)
+    .flatMap((token) => (token.type === 'heading' ? [token.depth] : []));
+  return depths.length ? Math.max(0, Math.min(...depths) - topLevel) : 0;
+};
+
+export const renderMarkdown = (markdown: string, base: string, topLevel?: number): string => {
+  let shift = 0;
   const marked = new Marked({
     renderer: {
       heading({ tokens, depth }: Tokens.Heading) {
         const content = this.parser.parseInline(tokens);
-        return content.trim() ? `<h${depth}>${content}</h${depth}>` : '<p></p>';
+        const level = shift ? ` aria-level="${depth - shift}"` : '';
+        return content.trim() ? `<h${depth}${level}>${content}</h${depth}>` : '<p></p>';
       },
       html({ text }: Tokens.HTML | Tokens.Tag) {
         return ALLOWED_TAG.test(text.trim()) ? text : escapeHtml(text);
@@ -24,5 +34,6 @@ export const renderMarkdown = (markdown: string, base: string): string => {
       },
     },
   });
+  if (topLevel) shift = levelShift(marked, markdown, topLevel);
   return marked.parse(markdown, { async: false });
 };

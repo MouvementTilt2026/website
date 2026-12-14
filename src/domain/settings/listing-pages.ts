@@ -1,5 +1,11 @@
 import type { TextSeo } from '../seo/seo';
 
+export interface TextPage {
+  title: string;
+  text: string;
+  seo?: TextSeo | undefined;
+}
+
 export interface BlogPage {
   title: string;
   text: string;

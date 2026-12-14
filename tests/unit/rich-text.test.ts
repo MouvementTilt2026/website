@@ -13,6 +13,11 @@ describe('renderMarkdown', () => {
   it('prefixes internal links with the base', () => {
     expect(renderMarkdown('[Blog](/blog)', '/website/')).toContain('href="/website/blog"');
   });
+
+  it('closes heading level gaps for screen readers without changing the tags', () => {
+    expect(renderMarkdown('### A\n#### B', '/', 2)).toContain('<h4 aria-level="3">B</h4>');
+    expect(renderMarkdown('## A', '/', 2)).toContain('<h2>A</h2>');
+  });
 });
 
 describe('youtubeEmbedUrl', () => {

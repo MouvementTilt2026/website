@@ -52,6 +52,8 @@ export const mapPosts = (posts, { picture, richText }, draft) =>
     }),
   ]);
 
+const accessibilityLink = { label: 'Accessibilité', href: '/accessibilite' };
+
 export const mapSettings = (source, { richText, link }, { memberTagSlug }) => {
   const { config, membersPage, blogPage, postPage } = source;
   const { mainNav, footer, philanthropicBan, memberPage } = config;
@@ -66,7 +68,9 @@ export const mapSettings = (source, { richText, link }, { memberTagSlug }) => {
       headline: footer.haedline,
       legal: richText(footer.text),
       socials: footer.socials.map(({ type, url }) => ({ network: type, url })),
-      columns: [links(footer.nav.buttonNav), links(footer.nav2)].map((items) => ({ links: items })),
+      columns: [links(footer.nav.buttonNav), [...links(footer.nav2), accessibilityLink]].map(
+        (items) => ({ links: items }),
+      ),
     }),
     banner: {
       title: philanthropicBan.title?.trim(),
