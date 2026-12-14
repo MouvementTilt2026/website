@@ -10,18 +10,15 @@
 | Gandi | Domaine et DNS | À confirmer | 18/08/2027 |
 
 ## Mise en ligne
-- Tout commit sur `develop` publie la préproduction ; tout commit sur `main` publie la production (workflow « Deploy », onglet *Actions*). Compter quelques minutes.
-- Mettre en production : pull request `develop` → `main`, « Create a merge commit ».
+- Tout commit sur `main` lance « Deploy » (onglet *Actions*). Compter quelques minutes.
 - En cas d'échec, **le site reste dans sa version précédente**. GitHub envoie un e-mail à l'auteur.
-- Version en ligne : `/version.json` sur `staging.mouvement-tilt.com` et `mouvement-tilt.com`.
+- Version en ligne : `https://<site>/version.json`.
 
 ## Revenir en arrière
 ```bash
-git switch develop
-git revert <commit>
+git revert <commit>   # annule sans réécrire l'historique
 git push
 ```
-Puis mettre en production.
 Depuis le site GitHub : ouvrir la pull request fusionnée, bouton *Revert*.
 
 ## Surveillance hebdomadaire

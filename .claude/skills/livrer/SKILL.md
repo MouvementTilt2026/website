@@ -13,10 +13,9 @@ description: Terminer un développement ou une modification - vérifications, do
    - ticket concerné → statut dans `docs/cahier-des-charges/README.md`
    Ne rien écrire si rien n'a changé pour le lecteur.
 3. Commit en français, à l'impératif, co-signé `Co-Authored-By: Claude` sans adresse e-mail.
-4. Demander l'accord avant de pousser.
-   - Contenu seul : sur `develop`.
-   - Code ou configuration : branche depuis `develop`, pull request vers `develop`, fusion quand la CI est verte.
-5. Vérifier https://staging.mouvement-tilt.com (`/version.json` et la page modifiée).
-6. Mise en production, seulement si la personne le demande : pull request `develop` → `main` (merge commit), puis vérifier https://mouvement-tilt.com.
+4. Demander l'accord avant de pousser : **`main` est la production**.
+   - Contenu seul : sur `main` après accord.
+   - Code ou configuration : branche puis pull request ; fusionner quand la CI est verte.
+5. Après mise en ligne, vérifier `https://<site>/version.json` et la page modifiée.
 
 Si un contrôle échoue : corriger la cause, ne pas désactiver le contrôle.

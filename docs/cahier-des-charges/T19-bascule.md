@@ -7,7 +7,7 @@
   - `www` CNAME : `<org>.github.io.`
 - **Ne pas toucher** : MX, SPF, DKIM, DMARC, `ressources`, `tilters`, `webmail`.
 - `atlas.` et `robustasso.` : rediriger vers `/atlas/` et `/robustasso/` en conservant la fin de l'adresse (`#/asso/…`). GitHub Pages n'accepte qu'un domaine par dépôt : garder sur Netlify une simple redirection 301 (recommandé), ou deux petits dépôts de redirection.
-- La préproduction `staging.` est déjà en place (T02).
+- Variables GitHub : `SITE_URL` sur le domaine, suppression de `BASE_PATH` et `NOINDEX`.
 - Retour arrière : remettre les anciens enregistrements (anciens services maintenus 4 semaines).
 
 ## Critères d'acceptation
