@@ -5,6 +5,7 @@ public_folder: /src/assets/uploads
 locale: fr
 slug: { encoding: ascii, clean_accents: true }
 output: { omit_empty_optional_fields: true }
+editor: { preview: false }
 media_libraries:
   stock_assets: { providers: [] }
   default:
@@ -14,13 +15,17 @@ media_libraries:
         svg: { optimize: true }
 collections:
   - name: posts
-    label: 'Actualités : articles'
+    label: 'Actualités'
+    icon: newspaper
     label_singular: actualité
     folder: src/content/posts
     format: json
     create: true
     slug: '{{title}}'
     identifier_field: title
+    sortable_fields:
+      fields: [createdAt, title]
+      default: { field: createdAt, direction: descending }
     fields:
       - { name: title, label: Titre, widget: string, hint: Titre affiché }
       - { name: summary, label: Résumé, widget: text, required: false, hint: Deux ou trois phrases }
@@ -131,21 +136,17 @@ collections:
         hint: La page est composée de blocs, affichés dans cet ordre
     description: Les articles du blog. Un brouillon n’est pas visible sur le site.
   - name: postTags
-    label: 'Actualités : thématiques'
+    label: 'Thèmes d’actualité'
+    icon: sell
     label_singular: thématique
     folder: src/content/post-tags
     format: json
     create: true
     slug: '{{name}}'
     identifier_field: name
+    reorder: true
     fields:
       - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
-      - name: order
-        label: Ordre d’affichage
-        widget: number
-        value_type: int
-        min: 0
-        hint: 0 = en premier
       - name: icon
         label: Icône
         widget: image
@@ -158,7 +159,8 @@ collections:
         hint: 'Laisser vide : le pictogramme est décoratif'
   - { divider: true }
   - name: pages
-    label: Pages
+    label: 'Pages'
+    icon: web
     label_singular: page
     folder: src/content/pages
     format: json
@@ -1061,370 +1063,9 @@ collections:
                 hint: Dessin ajouté en arrière-plan
         hint: La page est composée de blocs, affichés dans cet ordre
     description: Les pages du site et leurs blocs.
-  - { divider: true }
-  - name: members
-    label: Membres
-    label_singular: membre
-    folder: src/content/members
-    format: json
-    create: true
-    slug: '{{name}}'
-    identifier_field: name
-    fields:
-      - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
-      - name: summary
-        label: Présentation
-        widget: text
-        required: false
-        hint: Deux ou trois phrases
-      - name: website
-        label: Site web
-        widget: string
-        required: false
-        hint: Adresse complète, commençant par https://
-      - name: tiltText
-        label: Pourquoi Tilt
-        widget: markdown
-        required: false
-        hint: Texte « Pourquoi Tilt » de la page du membre
-      - name: joinedYear
-        label: Année d’arrivée
-        widget: string
-        hint: 'Année sur quatre chiffres, exemple : 2024'
-      - name: order
-        label: Ordre d’affichage
-        widget: number
-        value_type: int
-        min: 0
-        required: false
-        hint: 0 = en premier ; vide = à la fin
-      - name: logo
-        label: Logo
-        widget: image
-        hint: De préférence au format SVG ou PNG à fond transparent
-      - name: logoAlt
-        label: 'Logo : texte alternatif'
-        widget: string
-        required: false
-        hint: 'Facultatif : sans texte, le nom est lu'
-      - name: tags
-        label: Catégories
-        widget: relation
-        required: false
-        collection: memberTags
-        value_field: '{{slug}}'
-        display_fields:
-          - name
-        search_fields:
-          - name
-        multiple: true
-        hint: Une ou plusieurs thématiques
-      - name: associations
-        label: Associations en cordée
-        widget: relation
-        required: false
-        collection: associations
-        value_field: '{{slug}}'
-        display_fields:
-          - name
-        search_fields:
-          - name
-        multiple: true
-        hint: Associations accompagnées par ce membre
-  - name: associations
-    label: Associations soutenues
-    label_singular: association
-    folder: src/content/associations
-    format: json
-    create: true
-    slug: '{{name}}'
-    identifier_field: name
-    fields:
-      - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
-      - name: summary
-        label: Présentation
-        widget: text
-        required: false
-        hint: Deux ou trois phrases
-      - name: website
-        label: Site web
-        widget: string
-        required: false
-        hint: Adresse complète, commençant par https://
-      - name: image
-        label: Logo
-        widget: image
-        required: false
-        hint: Photo ou dessin ; converti automatiquement au format web
-      - name: imageAlt
-        label: 'Logo : texte alternatif'
-        widget: string
-        required: false
-        hint: Décrire l’image ; laisser vide si elle est purement décorative
-  - name: memberTags
-    label: Catégories de membres
-    label_singular: catégorie
-    folder: src/content/member-tags
-    format: json
-    create: true
-    slug: '{{name}}'
-    identifier_field: name
-    fields:
-      - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
-      - name: kind
-        label: Type
-        widget: select
-        options:
-          - { label: Niveau, value: rank }
-          - { label: Groupe, value: group }
-          - { label: Autre, value: other }
-        hint: '« Niveau » : niveau d’adhésion ; « Groupe » : famille de membres'
-      - name: description
-        label: Description
-        widget: text
-        required: false
-        hint: Texte de présentation
-      - name: order
-        label: Ordre d’affichage
-        widget: number
-        value_type: int
-        min: 0
-        hint: 0 = en premier
-      - name: icon
-        label: Icône
-        widget: image
-        required: false
-        hint: Petit pictogramme, de préférence au format SVG
-      - name: iconAlt
-        label: 'Icône : texte alternatif'
-        widget: string
-        required: false
-        hint: 'Laisser vide : le pictogramme est décoratif'
-  - { divider: true }
-  - name: atlas
-    label: Atlas des pratiques
-    label_singular: association de l’Atlas
-    folder: src/content/atlas
-    format: json
-    create: true
-    slug: '{{name}}'
-    identifier_field: name
-    media_folder: /src/assets/atlas/logos
-    public_folder: /src/assets/atlas/logos
-    fields:
-      - { name: name, label: Nom de l’association, widget: string, hint: Nom affiché sur le site }
-      - name: tagline
-        label: Phrase d’accroche
-        widget: string
-        hint: Une phrase courte sous le nom
-      - name: order
-        label: Ordre d’affichage
-        widget: number
-        required: false
-        value_type: int
-        min: 0
-        hint: 0 = en premier
-      - name: sectors
-        label: Secteurs
-        widget: list
-        hint: Un secteur par ligne ; reprendre exactement les intitulés déjà utilisés
-      - name: territories
-        label: Territoire
-        widget: select
-        multiple: true
-        options:
-          - Local
-          - National
-          - International
-        hint: Plusieurs choix possibles
-      - name: territoryLabel
-        label: 'Territoire : précision'
-        widget: text
-        hint: Zone d’action, en quelques mots
-      - name: city
-        label: Ville du siège
-        widget: string
-        hint: Ville où le point est placé sur la carte
-      - name: latitude
-        label: Latitude du siège
-        widget: number
-        value_type: float
-        min: 41
-        max: 52
-        hint: 'Clic droit sur la ville dans une carte en ligne : premier nombre'
-      - name: longitude
-        label: Longitude du siège
-        widget: number
-        value_type: float
-        min: -6
-        max: 10
-        hint: Second nombre affiché par la carte en ligne
-      - name: created
-        label: Année de création
-        widget: number
-        value_type: int
-        hint: Année sur quatre chiffres
-      - name: employees
-        label: Salariés (nombre)
-        widget: number
-        value_type: int
-        min: 0
-        hint: Sert au filtre « Salariés »
-      - name: employeesLabel
-        label: Salariés (texte affiché)
-        widget: string
-        hint: 'Exemple : 3 à 5 salariés'
-      - name: budget
-        label: Budget en euros
-        widget: number
-        value_type: int
-        min: 0
-        hint: Sert au filtre « Budget » ; sans espace ni symbole
-      - name: budgetLabel
-        label: Budget (texte affiché)
-        widget: string
-        hint: 'Exemple : 250 000 €'
-      - { name: volunteers, label: Bénévoles, widget: text, hint: Nombre et rôle des bénévoles }
-      - { name: beneficiaries, label: Bénéficiaires, widget: text, hint: Publics accompagnés }
-      - { name: financing, label: Financements, widget: text, hint: Origine des ressources }
-      - { name: description, label: Présentation, widget: text, hint: Texte de présentation }
-      - { name: stakes, label: Leurs enjeux pour demain, widget: text, hint: Deux ou trois phrases }
-      - { name: strength, label: Leur + grande force, widget: text, hint: Une ou deux phrases }
-      - { name: obstacle, label: Leur + gros frein, widget: text, hint: Une ou deux phrases }
-      - name: website
-        label: Site internet
-        widget: string
-        required: false
-        hint: Adresse complète, commençant par https://
-      - name: email
-        label: Adresse de courriel publique
-        widget: string
-        required: false
-        hint: Adresse affichée publiquement sur l’Atlas
-      - name: logo
-        label: Logo
-        widget: image
-        hint: De préférence au format SVG ou PNG à fond transparent
-      - name: logoAlt
-        label: 'Logo : texte alternatif'
-        widget: string
-        required: false
-        hint: Le nom de l’association suffit
-      - name: sheet
-        label: Fiche PDF
-        widget: file
-        required: false
-        accept: .pdf
-        media_folder: /public/atlas/fiches
-        public_folder: /atlas/fiches
-        hint: Fichier PDF proposé au téléchargement
-      - name: practices
-        label: Pratiques inspirantes
-        label_singular: pratique
-        widget: list
-        summary: '{{title}}'
-        fields:
-          - { name: title, label: Titre, widget: string, hint: Titre affiché }
-          - name: theme
-            label: Thématique
-            widget: select
-            options:
-              - Modèle socio-économique
-              - Gouvernance
-              - Pratiques managériales
-              - Pratiques opérationnelles & technologiques
-            hint: Sert au filtre par thématique
-          - name: dimensions
-            label: Dimensions du développement durable
-            widget: select
-            multiple: true
-            options:
-              - Social
-              - Environnement
-              - Économique
-            hint: Une ou plusieurs
-          - name: levers
-            label: Leviers
-            widget: select
-            multiple: true
-            required: false
-            options:
-              - Décider avec les personnes concernées
-              - Densifier avant de croître
-              - S'attaquer aux causes, pas qu'aux symptômes
-              - S'allier plutôt que se faire concurrence
-              - Essaimer, transmettre et partager
-              - Consolider son modèle économique et savoir montrer sa valeur
-              - Aligner ses pratiques internes et ses valeurs
-              - Tisser ensemble l'écologique et le social
-            hint: Facultatif
-          - { name: text, label: Description, widget: text, hint: Texte affiché dans ce bloc }
-        hint: Les pratiques présentées sur la fiche
-    description: Les associations présentées dans l’Atlas.
-  - name: atlasContributors
-    label: 'Atlas : auteurs de la démarche'
-    label_singular: personne
-    folder: src/content/atlas-contributors
-    format: json
-    create: true
-    slug: '{{name}}'
-    identifier_field: name
-    fields:
-      - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
-      - { name: role, label: Rôle, widget: string, hint: Affiché après le nom }
-      - { name: bio, label: Présentation, widget: markdown, hint: Quelques phrases }
-      - {
-          name: order,
-          label: Ordre d’affichage,
-          widget: number,
-          value_type: int,
-          min: 0,
-          hint: 0 = en premier,
-        }
-  - name: toolTeam
-    label: 'Robust’Asso : équipe'
-    label_singular: personne
-    folder: src/content/tool-team
-    format: json
-    create: true
-    slug: '{{name}}'
-    identifier_field: name
-    media_folder: /src/assets/robustasso
-    public_folder: /src/assets/robustasso
-    fields:
-      - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
-      - { name: role, label: Rôle, widget: string, hint: Fonction de la personne }
-      - {
-          name: linkedin,
-          label: Profil LinkedIn,
-          widget: string,
-          hint: 'Adresse complète, commençant par https://',
-        }
-      - {
-          name: contactReason,
-          label: Pourquoi la contacter,
-          widget: text,
-          hint: Une ou deux phrases,
-        }
-      - { name: photo, label: Photo, widget: image, hint: Portrait carré }
-      - {
-          name: photoCredit,
-          label: Crédit photo,
-          widget: string,
-          required: false,
-          hint: Affiché sous le rôle,
-        }
-      - {
-          name: order,
-          label: Ordre d’affichage,
-          widget: number,
-          value_type: int,
-          min: 0,
-          hint: 0 = en premier,
-        }
-  - { divider: true }
   - name: sections
-    label: Textes de rubriques
+    label: 'Textes de rubriques'
+    icon: text_fields
     format: json
     description: Titres et textes du blog, du bas des articles, des membres et de l’accessibilité.
     files:
@@ -1602,9 +1243,9 @@ collections:
                 widget: text
                 required: false
                 hint: Résumé affiché par les moteurs de recherche ; 160 caractères au plus
-  - { divider: true }
   - name: navigation
-    label: Navigation
+    label: 'Menus et bandeau'
+    icon: menu
     format: json
     description: Menu, pied de page et bandeau.
     files:
@@ -1713,14 +1354,353 @@ collections:
                 hint: Couleur du bouton
             hint: Bouton affiché sous le texte
   - { divider: true }
+  - name: members
+    label: 'Membres'
+    icon: groups
+    label_singular: membre
+    folder: src/content/members
+    format: json
+    create: true
+    slug: '{{name}}'
+    identifier_field: name
+    reorder: true
+    fields:
+      - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
+      - name: summary
+        label: Présentation
+        widget: text
+        required: false
+        hint: Deux ou trois phrases
+      - name: website
+        label: Site web
+        widget: string
+        required: false
+        hint: Adresse complète, commençant par https://
+      - name: tiltText
+        label: Pourquoi Tilt
+        widget: markdown
+        required: false
+        hint: Texte « Pourquoi Tilt » de la page du membre
+      - name: joinedYear
+        label: Année d’arrivée
+        widget: string
+        hint: 'Année sur quatre chiffres, exemple : 2024'
+      - name: logo
+        label: Logo
+        widget: image
+        hint: De préférence au format SVG ou PNG à fond transparent
+      - name: logoAlt
+        label: 'Logo : texte alternatif'
+        widget: string
+        required: false
+        hint: 'Facultatif : sans texte, le nom est lu'
+      - name: tags
+        label: Catégories
+        widget: relation
+        required: false
+        collection: memberTags
+        value_field: '{{slug}}'
+        display_fields:
+          - name
+        search_fields:
+          - name
+        multiple: true
+        hint: Une ou plusieurs thématiques
+      - name: associations
+        label: Associations en cordée
+        widget: relation
+        required: false
+        collection: associations
+        value_field: '{{slug}}'
+        display_fields:
+          - name
+        search_fields:
+          - name
+        multiple: true
+        hint: Associations accompagnées par ce membre
+  - name: associations
+    label: 'Associations'
+    icon: volunteer_activism
+    label_singular: association
+    folder: src/content/associations
+    format: json
+    create: true
+    slug: '{{name}}'
+    identifier_field: name
+    fields:
+      - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
+      - name: summary
+        label: Présentation
+        widget: text
+        required: false
+        hint: Deux ou trois phrases
+      - name: website
+        label: Site web
+        widget: string
+        required: false
+        hint: Adresse complète, commençant par https://
+      - name: image
+        label: Logo
+        widget: image
+        required: false
+        hint: Photo ou dessin ; converti automatiquement au format web
+      - name: imageAlt
+        label: 'Logo : texte alternatif'
+        widget: string
+        required: false
+        hint: Décrire l’image ; laisser vide si elle est purement décorative
+  - name: memberTags
+    label: 'Types de membres'
+    icon: workspace_premium
+    label_singular: catégorie
+    folder: src/content/member-tags
+    format: json
+    create: true
+    slug: '{{name}}'
+    identifier_field: name
+    reorder: true
+    fields:
+      - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
+      - name: kind
+        label: Type
+        widget: select
+        options:
+          - { label: Niveau, value: rank }
+          - { label: Groupe, value: group }
+          - { label: Autre, value: other }
+        hint: '« Niveau » : niveau d’adhésion ; « Groupe » : famille de membres'
+      - name: description
+        label: Description
+        widget: text
+        required: false
+        hint: Texte de présentation
+      - name: icon
+        label: Icône
+        widget: image
+        required: false
+        hint: Petit pictogramme, de préférence au format SVG
+      - name: iconAlt
+        label: 'Icône : texte alternatif'
+        widget: string
+        required: false
+        hint: 'Laisser vide : le pictogramme est décoratif'
+  - { divider: true }
+  - name: atlas
+    label: 'Atlas : fiches'
+    icon: map
+    label_singular: association de l’Atlas
+    folder: src/content/atlas
+    format: json
+    create: true
+    slug: '{{name}}'
+    identifier_field: name
+    media_folder: /src/assets/atlas/logos
+    public_folder: /src/assets/atlas/logos
+    reorder: true
+    fields:
+      - { name: name, label: Nom de l’association, widget: string, hint: Nom affiché sur le site }
+      - name: tagline
+        label: Phrase d’accroche
+        widget: string
+        hint: Une phrase courte sous le nom
+      - name: sectors
+        label: Secteurs
+        widget: list
+        hint: Un secteur par ligne ; reprendre exactement les intitulés déjà utilisés
+      - name: territories
+        label: Territoire
+        widget: select
+        multiple: true
+        options:
+          - Local
+          - National
+          - International
+        hint: Plusieurs choix possibles
+      - name: territoryLabel
+        label: 'Territoire : précision'
+        widget: text
+        hint: Zone d’action, en quelques mots
+      - name: city
+        label: Ville du siège
+        widget: string
+        hint: Ville où le point est placé sur la carte
+      - name: latitude
+        label: Latitude du siège
+        widget: number
+        value_type: float
+        min: 41
+        max: 52
+        hint: 'Clic droit sur la ville dans une carte en ligne : premier nombre'
+      - name: longitude
+        label: Longitude du siège
+        widget: number
+        value_type: float
+        min: -6
+        max: 10
+        hint: Second nombre affiché par la carte en ligne
+      - name: created
+        label: Année de création
+        widget: number
+        value_type: int
+        hint: Année sur quatre chiffres
+      - name: employees
+        label: Salariés (nombre)
+        widget: number
+        value_type: int
+        min: 0
+        hint: Sert au filtre « Salariés »
+      - name: employeesLabel
+        label: Salariés (texte affiché)
+        widget: string
+        hint: 'Exemple : 3 à 5 salariés'
+      - name: budget
+        label: Budget en euros
+        widget: number
+        value_type: int
+        min: 0
+        hint: Sert au filtre « Budget » ; sans espace ni symbole
+      - name: budgetLabel
+        label: Budget (texte affiché)
+        widget: string
+        hint: 'Exemple : 250 000 €'
+      - { name: volunteers, label: Bénévoles, widget: text, hint: Nombre et rôle des bénévoles }
+      - { name: beneficiaries, label: Bénéficiaires, widget: text, hint: Publics accompagnés }
+      - { name: financing, label: Financements, widget: text, hint: Origine des ressources }
+      - { name: description, label: Présentation, widget: text, hint: Texte de présentation }
+      - { name: stakes, label: Leurs enjeux pour demain, widget: text, hint: Deux ou trois phrases }
+      - { name: strength, label: Leur + grande force, widget: text, hint: Une ou deux phrases }
+      - { name: obstacle, label: Leur + gros frein, widget: text, hint: Une ou deux phrases }
+      - name: website
+        label: Site internet
+        widget: string
+        required: false
+        hint: Adresse complète, commençant par https://
+      - name: email
+        label: Adresse de courriel publique
+        widget: string
+        required: false
+        hint: Adresse affichée publiquement sur l’Atlas
+      - name: logo
+        label: Logo
+        widget: image
+        hint: De préférence au format SVG ou PNG à fond transparent
+      - name: logoAlt
+        label: 'Logo : texte alternatif'
+        widget: string
+        required: false
+        hint: Le nom de l’association suffit
+      - name: sheet
+        label: Fiche PDF
+        widget: file
+        required: false
+        accept: .pdf
+        media_folder: /public/atlas/fiches
+        public_folder: /atlas/fiches
+        hint: Fichier PDF proposé au téléchargement
+      - name: practices
+        label: Pratiques inspirantes
+        label_singular: pratique
+        widget: list
+        summary: '{{title}}'
+        fields:
+          - { name: title, label: Titre, widget: string, hint: Titre affiché }
+          - name: theme
+            label: Thématique
+            widget: select
+            options:
+              - Modèle socio-économique
+              - Gouvernance
+              - Pratiques managériales
+              - Pratiques opérationnelles & technologiques
+            hint: Sert au filtre par thématique
+          - name: dimensions
+            label: Dimensions du développement durable
+            widget: select
+            multiple: true
+            options:
+              - Social
+              - Environnement
+              - Économique
+            hint: Une ou plusieurs
+          - name: levers
+            label: Leviers
+            widget: select
+            multiple: true
+            required: false
+            options:
+              - Décider avec les personnes concernées
+              - Densifier avant de croître
+              - S'attaquer aux causes, pas qu'aux symptômes
+              - S'allier plutôt que se faire concurrence
+              - Essaimer, transmettre et partager
+              - Consolider son modèle économique et savoir montrer sa valeur
+              - Aligner ses pratiques internes et ses valeurs
+              - Tisser ensemble l'écologique et le social
+            hint: Facultatif
+          - { name: text, label: Description, widget: text, hint: Texte affiché dans ce bloc }
+        hint: Les pratiques présentées sur la fiche
+    description: Les associations présentées dans l’Atlas.
+  - name: atlasContributors
+    label: 'Atlas : auteurs'
+    icon: draw
+    label_singular: personne
+    folder: src/content/atlas-contributors
+    format: json
+    create: true
+    slug: '{{name}}'
+    identifier_field: name
+    reorder: true
+    fields:
+      - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
+      - { name: role, label: Rôle, widget: string, hint: Affiché après le nom }
+      - { name: bio, label: Présentation, widget: markdown, hint: Quelques phrases }
+  - { divider: true }
+  - name: toolTeam
+    label: 'Robust’Asso : équipe'
+    icon: badge
+    label_singular: personne
+    folder: src/content/tool-team
+    format: json
+    create: true
+    slug: '{{name}}'
+    identifier_field: name
+    media_folder: /src/assets/robustasso
+    public_folder: /src/assets/robustasso
+    reorder: true
+    fields:
+      - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
+      - { name: role, label: Rôle, widget: string, hint: Fonction de la personne }
+      - {
+          name: linkedin,
+          label: Profil LinkedIn,
+          widget: string,
+          hint: 'Adresse complète, commençant par https://',
+        }
+      - {
+          name: contactReason,
+          label: Pourquoi la contacter,
+          widget: text,
+          hint: Une ou deux phrases,
+        }
+      - { name: photo, label: Photo, widget: image, hint: Portrait carré }
+      - {
+          name: photoCredit,
+          label: Crédit photo,
+          widget: string,
+          required: false,
+          hint: Affiché sous le rôle,
+        }
+  - { divider: true }
   - name: resources
-    label: 'Ressources (non publiées) : rubriques'
+    label: 'Ressources cachées'
+    icon: folder_off
     label_singular: rubrique
     folder: src/content/resources
     format: json
     create: true
     slug: '{{name}}'
     identifier_field: name
+    reorder: true
     fields:
       - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
       - name: pageTitle
@@ -1739,12 +1719,6 @@ collections:
         widget: boolean
         default: false
         hint: 'Activé : rubrique de premier niveau'
-      - name: order
-        label: Ordre d’affichage
-        widget: number
-        value_type: int
-        min: 0
-        hint: 0 = en premier
       - name: children
         label: Sous-rubriques
         widget: relation
@@ -1793,21 +1767,17 @@ collections:
         hint: Ajouter, déplacer ou supprimer des liens
     description: Ces contenus sont conservés mais n’apparaissent sur aucune page.
   - name: resourceTags
-    label: 'Ressources : thématiques'
+    label: 'Thèmes ressources'
+    icon: label
     label_singular: thématique
     folder: src/content/resource-tags
     format: json
     create: true
     slug: '{{name}}'
     identifier_field: name
+    reorder: true
     fields:
       - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
-      - name: order
-        label: Ordre d’affichage
-        widget: number
-        value_type: int
-        min: 0
-        hint: 0 = en premier
       - name: icon
         label: Icône
         widget: image
@@ -1819,7 +1789,8 @@ collections:
         required: false
         hint: 'Laisser vide : le pictogramme est décoratif'
   - name: resourcesSection
-    label: 'Ressources : page'
+    label: 'Page Ressources'
+    icon: description
     format: json
     description: Texte de la page des ressources, non publiée.
     files:
@@ -1853,7 +1824,8 @@ collections:
                 hint: Résumé affiché par les moteurs de recherche ; 160 caractères au plus
   - { divider: true }
   - name: settings
-    label: Réglages
+    label: 'Réglages'
+    icon: settings
     format: json
     description: Référencement et partage.
     files:

@@ -16,6 +16,8 @@
 
 Dans `/admin`, un bandeau en bas à droite suit la mise en ligne : « en cours », « En ligne » avec l’heure, ou « a échoué » avec un lien vers le détail. Il se rafraîchit toutes les 30 à 60 secondes.
 
+L’administration n’affiche pas d’aperçu : le rendu se vérifie sur le site une fois en ligne. Pour préparer un article sans le montrer, laisser « Brouillon » activé.
+
 ## Se connecter à l’administration
 
 Il faut un compte GitHub, avec la double authentification, et un droit d’écriture sur le dépôt `website` (accordé par un responsable de l’organisation).
@@ -40,6 +42,11 @@ Si GitHub indique que le jeton attend une validation, un responsable de l’orga
 - Ordinateur perdu ou jeton divulgué : le supprimer dans https://github.com/settings/personal-access-tokens.
 - Ne jamais envoyer un jeton par e-mail ou messagerie ; un gestionnaire de mots de passe convient pour le conserver.
 - Départ d’une personne : retirer son accès au dépôt.
+
+## Ranger les contenus
+- Membres, types de membres, fiches et auteurs de l’Atlas, équipe Robust’Asso, thèmes et ressources : ouvrir la rubrique, cliquer « Réorganiser », glisser les lignes (ou utiliser les flèches), puis « Terminé ». L’ordre affiché est celui du site.
+- Une nouvelle fiche se place en fin de liste.
+- Les actualités se classent par leur « date de création », la plus récente en premier : changer la date pour déplacer un article.
 
 ## Revenir en arrière
 ```bash
