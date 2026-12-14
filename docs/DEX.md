@@ -14,6 +14,33 @@
 - En cas d'échec, **le site reste dans sa version précédente**. GitHub envoie un e-mail à l'auteur.
 - Version en ligne : `https://<site>/version.json`.
 
+Dans `/admin`, un bandeau en bas à droite suit la mise en ligne : « en cours », « En ligne » avec l’heure, ou « a échoué » avec un lien vers le détail. Il se rafraîchit toutes les 30 à 60 secondes.
+
+## Se connecter à l’administration
+
+Il faut un compte GitHub, avec la double authentification, et un droit d’écriture sur le dépôt `website` (accordé par un responsable de l’organisation).
+
+### Créer son jeton (une fois par an)
+1. Se connecter à GitHub, puis ouvrir https://github.com/settings/personal-access-tokens/new.
+2. **Token name** : `Administration du site`.
+3. **Resource owner** : l’organisation du mouvement, pas son compte personnel.
+4. **Expiration** : un an (*Custom*, puis la date).
+5. **Repository access** : *Only select repositories*, puis `website` uniquement.
+6. **Permissions** → *Repository permissions* → **Contents** : *Read and write*. Ne rien ajouter d’autre.
+7. *Generate token*, puis **copier le jeton** : il ne sera plus affiché.
+
+Si GitHub indique que le jeton attend une validation, un responsable de l’organisation doit l’approuver.
+
+### Coller le jeton
+1. Ouvrir `https://<site>/admin/index.html`.
+2. *Se connecter avec un jeton d’accès*, coller, valider. Le navigateur garde la connexion.
+
+### Renouveler ou retirer
+- GitHub envoie un e-mail avant l’expiration : créer un nouveau jeton, se déconnecter de l’administration, coller le nouveau.
+- Ordinateur perdu ou jeton divulgué : le supprimer dans https://github.com/settings/personal-access-tokens.
+- Ne jamais envoyer un jeton par e-mail ou messagerie ; un gestionnaire de mots de passe convient pour le conserver.
+- Départ d’une personne : retirer son accès au dépôt.
+
 ## Revenir en arrière
 ```bash
 git revert <commit>   # annule sans réécrire l'historique

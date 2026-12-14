@@ -16,7 +16,15 @@ const boundary = (files, forbidden, message) => ({
 });
 
 export default defineConfig(
-  { ignores: ['dist/', '.astro/', 'public/', 'playwright-report/', 'test-results/'] },
+  {
+    ignores: [
+      'dist/',
+      '.astro/',
+      'public/admin/sveltia-cms.js',
+      'playwright-report/',
+      'test-results/',
+    ],
+  },
   js.configs.recommended,
   ...ts.configs.strict,
   ...astro.configs.recommended,

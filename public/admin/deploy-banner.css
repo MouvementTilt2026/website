@@ -1,0 +1,46 @@
+.deploy-banner {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #1a2f2f;
+  color: #fff;
+  font:
+    14px/1.4 system-ui,
+    sans-serif;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 30%);
+}
+
+.deploy-banner[hidden],
+.deploy-banner [hidden] {
+  display: none;
+}
+
+.deploy-banner[data-state='failed'] {
+  background: #8a1c1c;
+}
+
+.deploy-banner p {
+  margin: 0;
+}
+
+.deploy-banner a,
+.deploy-banner button {
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+}
+
+.deploy-banner button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}

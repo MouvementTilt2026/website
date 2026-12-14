@@ -84,6 +84,8 @@ Hors périmètre, restent des liens externes : `ressources.`, `tilters.`, LearnW
 - CSP posée en `<meta>` par Astro (`astro.config.mjs`), sauf sur `/admin` (ticket T16).
 - **Limite de GitHub Pages** : pas d'en-têtes HTTP personnalisés. `frame-ancestors`, `X-Frame-Options`, `Permissions-Policy` ne peuvent pas être posés. Les obtenir demanderait un intermédiaire (ex. Cloudflare).
 - Écriture du contenu : droits GitHub. La double authentification est à exiger sur l'organisation.
+- Connexion à `/admin` par jeton personnel limité au dépôt (guide dans le DEX).
+- Bandeau de mise en ligne (`public/admin/deploy-banner.js`) : lit `version.json` et, sans authentification, l’API GitHub (`api.github.com`, 60 appels par heure et par adresse).
 - CI : actions épinglées par SHA, permissions minimales, `npm audit`, recherche de secrets, CodeQL, Dependabot.
 
 ## 7. Qualité

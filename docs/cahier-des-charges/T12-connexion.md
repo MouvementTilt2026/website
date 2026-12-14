@@ -14,3 +14,7 @@ Connexion par **jeton d'accès personnel**, pour commencer : aucun service à ma
 
 ## En attente
 Liste des éditeurs.
+
+## Réalisé
+- Guide de création, saisie et renouvellement du jeton dans `docs/DEX.md`.
+- Reste à faire : captures d’écran du guide, liste des éditeurs, et connexion réelle par la personne concernée (après T02).
