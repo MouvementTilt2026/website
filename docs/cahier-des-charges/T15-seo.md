@@ -10,5 +10,5 @@
 - [ ] Toutes les adresses du sitemap actuel répondent
 - [ ] Lighthouse SEO ≥ 95
 
-## À valider
-Faut-il une mesure d'audience ? Aucune n'est prévue (si oui : outil sans cookies).
+## Décision (14/12/2026)
+Aucune mesure d’audience pour l’instant.

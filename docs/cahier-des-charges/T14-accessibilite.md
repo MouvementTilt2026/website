@@ -8,6 +8,6 @@
 ## Limite
 Un taux de conformité opposable demande un audit par un auditeur indépendant.
 
-## À valider
-1. En cas de conflit entre « design identique » et RGAA (ex. contraste) : décision au cas par cas (recommandé) ?
-2. Ajouter une page « Accessibilité » (déclaration) liée en pied de page ?
+## Décision (14/12/2026)
+- Tout conflit entre design identique et RGAA est soumis au cas par cas avant modification.
+- Ajouter une page « Accessibilité » liée en pied de page, avec le niveau réellement atteint.

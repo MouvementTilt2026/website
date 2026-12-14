@@ -25,13 +25,13 @@ Statuts : ✅ validé · 🟡 à valider · 🔨 en cours · ✔️ livré
 | [T11](T11-sveltia.md) | Administration : contenus et menu | Administration | T05 | ✅ validé |
 | [T12](T12-connexion.md) | Connexion à l'administration | Administration | T02 | ✅ validé |
 | [T13](T13-notification.md) | Notification de mise en ligne | Administration | T02, T11 | ✅ validé |
-| [T14](T14-accessibilite.md) | Accessibilité RGAA | Qualité | T06–T10 | 🟡 |
-| [T15](T15-seo.md) | Référencement | Qualité | T06–T10 | 🟡 |
-| [T16](T16-securite.md) | Sécurité | Qualité | T06–T11 | 🟡 |
-| [T17](T17-tests.md) | Tests et performance | Qualité | T06–T10 | 🟡 |
-| [T18](T18-conformite.md) | Recette de conformité | Production | T06–T17 | 🟡 |
-| [T19](T19-bascule.md) | Bascule en production | Production | T18 | 🟡 |
-| [T20](T20-passation.md) | Passation et fermeture des anciens services | Production | T19 | 🟡 |
+| [T14](T14-accessibilite.md) | Accessibilité RGAA | Qualité | T06–T10 | ✅ validé |
+| [T15](T15-seo.md) | Référencement | Qualité | T06–T10 | ✅ validé |
+| [T16](T16-securite.md) | Sécurité | Qualité | T06–T11 | ✅ validé |
+| [T17](T17-tests.md) | Tests et performance | Qualité | T06–T10 | ✅ validé |
+| [T18](T18-conformite.md) | Recette de conformité | Production | T06–T17 | ✅ validé |
+| [T19](T19-bascule.md) | Bascule en production | Production | T18 | ✅ validé |
+| [T20](T20-passation.md) | Passation et fermeture des anciens services | Production | T19 | ✅ validé |
 
 Accessibilité, SEO, sécurité et tests s'appliquent **dès** les tickets de reprise ; T14 à T17 sont les passes de vérification d'ensemble.
 

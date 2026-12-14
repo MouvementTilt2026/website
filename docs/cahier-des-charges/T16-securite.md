@@ -9,5 +9,5 @@
 ## Limite
 GitHub Pages n'autorise pas les en-têtes HTTP (voir DAT §6).
 
-## À valider
-Accepter cette limite (recommandé) ou ajouter Cloudflare devant le site ?
+## Décision (14/12/2026)
+La limite de GitHub Pages sur les en-têtes HTTP est acceptée, sans Cloudflare.

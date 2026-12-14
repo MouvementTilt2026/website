@@ -13,5 +13,5 @@
 ## Critères d'acceptation
 - [ ] Site, redirections et messagerie vérifiés après propagation
 
-## À valider
-Qui détient les accès Gandi, Netlify et Vercel ? Date de bascule.
+## Décision (14/12/2026)
+Les accès Gandi et Netlify sont détenus par le pilote du projet. Date de bascule non fixée.

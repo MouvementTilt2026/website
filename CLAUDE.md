@@ -35,6 +35,10 @@ Après un changement de `package.json`, relancer `dev` (il refait `npm ci`).
 | Administration | `public/admin/config.yml` |
 | Cahier des charges | `docs/cahier-des-charges/` (lire seulement le ticket en cours) |
 
+Pendant la reprise, hors du dépôt et en lecture seule :
+- `../reference/2026-12-14/` : contenu, médias, captures et textes du site à reproduire (voir T03).
+- `../CODES SOURCE/` : code des anciennes applications (`Site vitrine/1-code-source/`, `robust-asso/`, `Code Atlas/` ; l'Atlas à jour est dans la référence).
+
 Tout champ ajouté au schéma doit l'être aussi dans `public/admin/config.yml`, et inversement.
 
 ## Économie
