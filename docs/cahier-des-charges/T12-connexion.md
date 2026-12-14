@@ -2,12 +2,15 @@
 
 Sveltia écrit dans GitHub : chaque éditeur a besoin d'un compte GitHub avec droit d'écriture.
 
-| Option | Pour l'éditeur | À maintenir |
-|---|---|---|
-| A. Jeton d'accès personnel | Créer un jeton, le coller, le renouveler à expiration | Rien |
-| B. Bouton « Se connecter avec GitHub » | Un clic | Petit service d'authentification (`sveltia-cms-auth` sur Cloudflare, offre gratuite) |
+## Décision (14/12/2026)
+Connexion par **jeton d'accès personnel**, pour commencer : aucun service à maintenir. Un bouton « Se connecter avec GitHub » (`sveltia-cms-auth` sur Cloudflare) pourra être ajouté plus tard.
 
-**Recommandation : B** pour une personne non technique. A reste disponible en secours.
+## Contenu
+- Jeton « fine-grained » limité au dépôt `website`, droit « Contents » en lecture et écriture, expiration d'un an.
+- Guide illustré : créer, coller et renouveler le jeton (dans le DEX).
 
-## À valider
-Option A ou B, et liste des éditeurs.
+## Critères d'acceptation
+- [ ] La personne non développeuse se connecte en suivant le guide
+
+## En attente
+Liste des éditeurs.

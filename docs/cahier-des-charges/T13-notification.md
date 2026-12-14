@@ -12,4 +12,4 @@ Complété par l'e-mail de GitHub en cas d'échec.
 - [ ] Les trois états sont vérifiés, et annoncés aux lecteurs d'écran
 
 ## À valider
-Bandeau et e-mail d'échec suffisent-ils, ou faut-il un message (e-mail, Slack…) à chaque succès ?
+Le message affiché dans l'administration suffit-il, ou faut-il aussi un e-mail quand la mise en ligne réussit ?

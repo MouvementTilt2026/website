@@ -8,11 +8,11 @@
 - React, Tailwind, graphiques : versions à jour.
 
 ## Point d'attention
-Les évaluations sont enregistrées dans le navigateur, **par nom de domaine**. Au changement d'adresse, les saisies faites sur `robustasso.mouvement-tilt.com` ne suivent pas. Options : prévenir les utilisateurs d'exporter avant (recommandé), ou développer un transfert automatique.
+Les évaluations sont enregistrées dans le navigateur, **par nom de domaine**. Au changement d'adresse, les saisies faites sur `robustasso.mouvement-tilt.com` ne suivent pas. L'application exporte en Excel mais ne sait pas réimporter.
 
 ## Critères d'acceptation
 - [ ] Mêmes scores et mêmes classements (tests unitaires)
 - [ ] Impression A4 et export Excel équivalents
 
-## À valider
-Traitement des évaluations déjà saisies ?
+## Décision (14/12/2026)
+Transfert automatique : la page de l’ancienne adresse lit les évaluations et les transmet à la nouvelle dans le fragment `#` de l’adresse, jamais envoyé à un serveur. La nouvelle application les valide et ne les importe que si elle n’a encore aucune saisie (ticket T19 pour la page de redirection).

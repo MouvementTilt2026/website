@@ -20,10 +20,10 @@ Statuts : ✅ validé · 🟡 à valider · 🔨 en cours · ✔️ livré
 | [T06](T06-pages.md) | Pages et blocs | Vitrine | T04, T05 | ✅ validé |
 | [T07](T07-blog.md) | Actualités | Vitrine | T06 | ✅ validé |
 | [T08](T08-membres.md) | Membres et ressources | Vitrine | T06 | ✅ validé |
-| [T09](T09-atlas.md) | Atlas des pratiques | Applications | T04 | 🟡 |
-| [T10](T10-robustasso.md) | Robust'Asso | Applications | T04 | 🟡 |
-| [T11](T11-sveltia.md) | Administration : contenus et menu | Administration | T05 | 🟡 |
-| [T12](T12-connexion.md) | Connexion à l'administration | Administration | T02 | 🟡 |
+| [T09](T09-atlas.md) | Atlas des pratiques | Applications | T04 | ✅ validé |
+| [T10](T10-robustasso.md) | Robust'Asso | Applications | T04 | ✅ validé |
+| [T11](T11-sveltia.md) | Administration : contenus et menu | Administration | T05 | ✅ validé |
+| [T12](T12-connexion.md) | Connexion à l'administration | Administration | T02 | ✅ validé |
 | [T13](T13-notification.md) | Notification de mise en ligne | Administration | T02, T11 | 🟡 |
 | [T14](T14-accessibilite.md) | Accessibilité RGAA | Qualité | T06–T10 | 🟡 |
 | [T15](T15-seo.md) | Référencement | Qualité | T06–T10 | 🟡 |

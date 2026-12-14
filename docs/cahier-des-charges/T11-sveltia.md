@@ -18,5 +18,5 @@ Images converties en webp à l'envoi ; texte alternatif obligatoire. Brouillon p
 - [ ] Parcours « publier un article » réalisé par la personne non développeuse sans aide
 - [ ] Aucun champ Strapi manquant
 
-## À valider
-L'ordre du menu.
+## Décision (14/12/2026)
+Ordre du menu validé.

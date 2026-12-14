@@ -9,5 +9,5 @@
 - [ ] Mêmes filtres, mêmes résultats, même CSV
 - [ ] Carte et fiches utilisables au clavier et au lecteur d'écran (alternative en liste)
 
-## À valider
-Rendre les 17 associations et 56 pratiques éditables dans l'administration (recommandé) ? Les PDF resteraient des fichiers à remplacer à la main.
+## Décision (14/12/2026)
+Les 17 associations et 56 pratiques sont éditables dans l’administration. Les fiches PDF restent des fichiers remplacés à la main.
