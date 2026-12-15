@@ -1,17 +1,33 @@
 ---
-import type { Contributor } from '../../domain/atlas/approach';
 import Link from '../ui/Link.astro';
-import Markdown from '../ui/Markdown.astro';
 import { viewHref } from '../../domain/atlas/route';
 import AtlasIcon from './AtlasIcon.astro';
 import { panel, primaryPill } from './pill';
 
 interface Props {
   story: string[];
-  contributors: Contributor[];
 }
 
-const { story, contributors } = Astro.props;
+const { story } = Astro.props;
+
+const people = [
+  {
+    name: 'Manon Dumaitre',
+    role: 'Autrice du rapport',
+    text: [
+      "Formée à la communication puis aux enjeux de la transition écologique, elle aborde les transitions de manière systémique et humaine, en mêlant analyse, créativité et réflexion sur la résilience. Au sein du Mouvement Tilt, elle prend la route pour comprendre le cheminement des associations et partager leurs récits afin d'inspirer le passage à l'action.",
+    ],
+  },
+  {
+    name: 'Sarah Dubreil',
+    role: 'Contributrice',
+    text: [
+      'Fondatrice du cabinet ',
+      'circl.earth',
+      " et spécialiste de l'économie régénérative, autrice de nombreux rapports sur cette thématique.",
+    ],
+  },
+];
 
 const goals = [
   {
@@ -147,12 +163,14 @@ const tag =
     </Link>
   </div>
   <ul class="mt-4 grid grid-cols-2 gap-4 max-[761px]:grid-cols-1">
-    {contributors.map(({ name, role, bio }) => (
+    {people.map(({ name, role, text }) => (
       <li class="bg-surface border-line border-l-kaki rounded-card border border-l-5 px-[22px] py-5">
         <h4 class="text-heading mb-2 text-lg">
           {name} <span class="text-muted font-poppins text-xs font-medium">· {role}</span>
         </h4>
-        <Markdown content={bio} class="text-muted text-[13.5px]" />
+        <p class="text-muted text-[13.5px]">
+          {text.map((part, index) => (index % 2 ? <strong>{part}</strong> : part))}
+        </p>
       </li>
     ))}
   </ul>

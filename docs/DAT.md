@@ -62,7 +62,7 @@ Les collections sont validées par `content.config.ts`, les réglages par `infra
 
 **Police ES Rebond Grotesque** : commerciale, elle n’est pas dans le dépôt. `scripts/install-font.mjs` la recrée au build depuis le secret GitHub `ES_REBOND_FONT_BASE64`. Le site publié sert ce fichier aux visiteurs : la licence doit couvrir l’usage web.
 
-**Personnes affichées** : l’équipe de Robust’Asso (`src/content/tool-team/`), les auteurs et la démarche de l’Atlas (`src/content/atlas-contributors/`, `settings/atlas-approach.json`) sont du contenu, modifiable dans `/admin`. Aucune personne n’est nommée dans le code.
+**Personnes affichées** : l’équipe de Robust’Asso (`src/content/tool-team/`) et la démarche de l’Atlas (`settings/atlas-approach.json`) sont du contenu, modifiable dans `/admin`. Aucune personne n’est nommée dans les commentaires ni dans la documentation.
 
 ## 5. Adresses cibles
 

@@ -156,5 +156,3 @@ export const toolTeamMember = ({ image }: SchemaContext) =>
     photoCredit: optionalText,
     order,
   });
-
-export const atlasContributor = z.strictObject({ name: text, role: text, bio: text, order });

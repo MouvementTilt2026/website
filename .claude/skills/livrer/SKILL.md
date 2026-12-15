@@ -12,7 +12,7 @@ description: Terminer un développement ou une modification - vérifications, do
    - exploitation, déploiement, incident → `docs/DEX.md`
    - ticket concerné → statut dans `docs/cahier-des-charges/README.md`
    Ne rien écrire si rien n'a changé pour le lecteur.
-   **Ne jamais nommer une personne** dans la documentation, les tickets ou les messages de commit : écrire son rôle.
+   **Ne jamais nommer une personne** dans la documentation, les tickets, les commentaires du code ou les messages de commit : écrire son rôle.
 3. Commit en français, à l'impératif, co-signé `Co-Authored-By: Claude` sans adresse e-mail.
 4. Demander l'accord avant de pousser : **`main` est la production**.
    - Contenu seul : sur `main` après accord.

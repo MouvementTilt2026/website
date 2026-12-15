@@ -7,10 +7,7 @@ import PracticesView from '../../components/atlas/PracticesView.astro';
 import ResourcesView from '../../components/atlas/ResourcesView.astro';
 import Sheet from '../../components/atlas/Sheet.astro';
 import { withBase } from '../../domain/url/with-base';
-import {
-  getAtlasAssociations,
-  getAtlasContributors,
-} from '../../infrastructure/content/atlas-repository';
+import { getAtlasAssociations } from '../../infrastructure/content/atlas-repository';
 import { getAtlasStory } from '../../infrastructure/content/settings-repository';
 import AtlasLayout from '../../layouts/AtlasLayout.astro';
 
@@ -31,7 +28,7 @@ const csvHref = asset('/atlas/Pratiques-Tilt.csv');
   <AssociationsView associations={associations} />
   <PracticesView associations={associations} />
   <ResourcesView sheetCount={associations.length} csvHref={csvHref} />
-  <AboutView story={getAtlasStory()} contributors={await getAtlasContributors()} />
+  <AboutView story={getAtlasStory()} />
   {associations.map((association) => (
     <Sheet association={association} />
   ))}
