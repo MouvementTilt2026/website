@@ -31,11 +31,22 @@ jobs:
         env:
           ES_REBOND_FONT_BASE64: ${{ secrets.ES_REBOND_FONT_BASE64 }}
           REQUIRE_FONT: ${{ github.ref == 'refs/heads/main' }}
+      - name: Keep the built site
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: dist/
+          retention-days: 3
       # Publishing from the administration must stay quick, and journeys name real content.
       - name: Journeys and accessibility
         if: github.event_name == 'pull_request'
+        env:
+          SITE_URL: https://mouvement-tilt.com
+          BASE_PATH: /
+          NOINDEX: 'false'
         run: |
           npx playwright install --with-deps chromium
+          npm run build
           npm run test:e2e
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
@@ -43,12 +54,6 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
-      - name: Keep the built site
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: site
-          path: dist/
-          retention-days: 3
 
   documentation:
     name: Documentation reminder
