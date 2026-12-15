@@ -1681,20 +1681,6 @@ collections:
         hint: Les pratiques présentées sur la fiche
         collapsed: true
     description: Les associations présentées dans l’Atlas.
-  - name: atlasContributors
-    label: 'Atlas : auteurs'
-    icon: draw
-    label_singular: personne
-    folder: src/content/atlas-contributors
-    format: json
-    create: true
-    slug: '{{name}}'
-    identifier_field: name
-    reorder: true
-    fields:
-      - { name: name, label: Nom, widget: string, hint: Nom affiché sur le site }
-      - { name: role, label: Rôle, widget: string, hint: Affiché après le nom }
-      - { name: bio, label: Présentation, widget: markdown, hint: Quelques phrases }
   - { divider: true }
   - name: toolTeam
     label: 'Robust’Asso : équipe'

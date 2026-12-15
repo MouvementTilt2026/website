@@ -7,12 +7,13 @@ const states = [
 ];
 
 for (const { name, status, conclusion, text } of states) {
-  test(`l’administration annonce une mise en ligne ${name}`, async ({ page }) => {
+  test(`l’administration annonce une mise en ligne ${name}`, async ({ page, request }) => {
+    const { commit } = await (await request.get('version.json')).json();
     await page.route(/api\.github\.com/, (route) =>
       route.fulfill({
         json: {
           workflow_runs: [
-            { head_sha: 'local', status, conclusion, html_url: 'https://github.com/run' },
+            { head_sha: commit, status, conclusion, html_url: 'https://github.com/run' },
           ],
         },
       }),

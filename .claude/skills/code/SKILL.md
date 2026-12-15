@@ -13,8 +13,8 @@ description: Conventions de code du projet (clean code, clean architecture, angl
 Aucun. Renommer ou découper jusqu'à ce que le code se lise seul.
 Seule exception : une raison qu'on ne peut pas déduire du code (contrainte externe, contournement), en anglais, en une ligne.
 
-## Aucune personne nommée
-Jamais de nom de personne (ni prénom, ni adresse e-mail ou profil personnel) dans le code : identifiants, noms de fichiers, commentaires, tests, données en dur. Désigner un rôle (« la personne qui édite le site »). Un nom affiché sur le site vient de `src/content/` ou de l'administration.
+## Aucune personne nommée dans les commentaires
+Jamais de nom de personne (ni prénom, ni adresse e-mail ou profil personnel) dans les commentaires du code. Désigner un rôle (« la personne qui édite le site »). Un nom affiché sur le site peut figurer dans le code ou dans `src/content/`.
 
 ## Couches (`src/`)
 | Dossier | Contenu | Peut importer |
