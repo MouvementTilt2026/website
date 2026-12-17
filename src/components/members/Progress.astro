@@ -41,7 +41,10 @@ const { percent } = Astro.props;
       class="progress-line motion-safe:transition-[stroke-dashoffset] motion-safe:duration-[2000ms]"
       data-progress-line
     ></path>
-    <text class="progress-label fill-paleGreen text-[35px] font-bold md:text-[20px]" data-progress-label>
+    <text
+      class="progress-label fill-paleGreen text-[35px] font-bold md:text-[20px]"
+      data-progress-label
+    >
       {percent}%
     </text>
   </svg>
