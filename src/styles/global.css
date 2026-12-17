@@ -85,6 +85,31 @@
   }
 }
 
+@utility progress-line {
+  @media (prefers-reduced-motion: no-preference) {
+    @media (scripting: enabled) {
+      stroke-dashoffset: 100;
+    }
+  }
+
+  [data-drawn] & {
+    stroke-dashoffset: var(--end);
+  }
+}
+
+@utility progress-label {
+  @media (prefers-reduced-motion: no-preference) {
+    @media (scripting: enabled) {
+      opacity: 0;
+      transition: opacity 500ms ease-in 1800ms;
+    }
+  }
+
+  [data-drawn] & {
+    opacity: 1;
+  }
+}
+
 @utility title-h1 {
   @apply font-esRebond text-[24px] leading-none font-bold md:text-[4.444vw] 2xl:text-[64px];
 }
