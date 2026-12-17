@@ -8,7 +8,7 @@ interface Props {
 const { percent } = Astro.props;
 ---
 
-<div data-progress={percent}>
+<div data-progress={percent} style={`--end:${100 - percent}`}>
   <p class="sr-only">{percent} % du budget consolidé</p>
   <svg
     class="w-[150vw] overflow-visible stroke-[20px] md:w-[110vw] md:stroke-[18px] 2xl:w-[1681px]"
@@ -38,10 +38,10 @@ const { percent } = Astro.props;
       pathLength="100"
       stroke-dasharray="100"
       stroke-dashoffset={100 - percent}
-      class="motion-safe:transition-[stroke-dashoffset] motion-safe:duration-[2000ms]"
+      class="progress-line motion-safe:transition-[stroke-dashoffset] motion-safe:duration-[2000ms]"
       data-progress-line
     ></path>
-    <text class="fill-paleGreen text-[35px] font-bold md:text-[20px]" data-progress-label>
+    <text class="progress-label fill-paleGreen text-[35px] font-bold md:text-[20px]" data-progress-label>
       {percent}%
     </text>
   </svg>
