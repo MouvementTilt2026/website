@@ -17,7 +17,7 @@ Les tests automatiques de l'Atlas et de Robust’Asso ignorent la règle de cont
 
 ## Audit interne (décembre 2026)
 
-Sur chaque type de page : axe (toutes règles), parcours au clavier, largeur de 320 pixels, niveaux de titres, animations avec « réduire les animations ». **Non fait** : audit des 106 critères du RGAA, essais avec un lecteur d’écran, zoom à 200 % et espacement du texte vérifiés à la main. La page `/accessibilite` annonce donc « non conforme ».
+Sur chaque type de page : axe (toutes règles), parcours au clavier, largeur de 320 pixels, niveaux de titres, animations avec « réduire les animations ». **Non fait** : audit des 106 critères du RGAA, essais avec un lecteur d’écran, zoom à 200 % et espacement du texte vérifiés à la main. La page `/accessibilite` se limite à une note : site partiellement accessible, engagement d’amélioration et contact (aucune déclaration RGAA, l’association n’y étant pas soumise).
 
 Corrigé sans effet visuel : niveaux de titres des articles, position du clavier entre les étapes de Robust’Asso, touche Échap sur son menu mobile.
 
