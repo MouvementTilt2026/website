@@ -53,7 +53,7 @@ pages / layouts ──► infrastructure ──► application ──► domain
 | Dossier de `src/content/` | Contenu |
 |---|---|
 | `pages/` | Une page par fichier, composée de blocs (`type`) |
-| `posts/` | Actualités, blocs de texte et d’image ; `draft` masque l’article |
+| `posts/` | Actualités, blocs de texte et d’image ; `draft` (obligatoire, activé par défaut dans l’administration) masque l’article |
 | `members/`, `associations/`, `resources/` | Une fiche par fichier |
 | `member-tags/`, `post-tags/`, `resource-tags/` | Catégories |
 | `settings/` | Réglages, menu, pied de page, bandeau, textes de rubriques |

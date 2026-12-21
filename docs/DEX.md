@@ -16,7 +16,7 @@
 
 Dans `/admin`, un bandeau en bas à droite suit la mise en ligne : « en cours », « En ligne » avec l’heure, ou « a échoué » avec un lien vers le détail. Il se rafraîchit toutes les 30 à 60 secondes.
 
-L’administration n’affiche pas d’aperçu : le rendu se vérifie sur le site une fois en ligne. Pour préparer un article sans le montrer, laisser « Brouillon » activé.
+L’administration n’affiche pas d’aperçu : le rendu se vérifie sur le site une fois en ligne. Pour préparer un article sans le montrer, laisser « Brouillon » activé ; pour le publier, le désactiver puis enregistrer. La liste des actualités indique le statut de chaque article (colonne « Statut »). Le bloc « Aperçu dans Google et les réseaux sociaux » est facultatif : sans saisie, le site reprend le titre, le résumé et la vignette de l’article.
 
 ## Se connecter à l’administration
 
