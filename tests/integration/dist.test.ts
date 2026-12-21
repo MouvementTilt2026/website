@@ -31,7 +31,7 @@ describe.each(pages)('%s', (page) => {
 
   it('has sharing tags and valid structured data', () => {
     const [image] = capture(html, /<meta property="og:image" content="([^"]+)"/g);
-    expect(isFile(`dist${new URL(image!).pathname.slice(base.length)}`)).toBe(true);
+    expect(isFile(`dist${decodeURI(new URL(image!).pathname).slice(base.length)}`)).toBe(true);
     const data = capture(html, /<script type="application\/ld\+json">(.*?)<\/script>/gs);
     expect(() => data.map((block) => JSON.parse(block))).not.toThrow();
   });

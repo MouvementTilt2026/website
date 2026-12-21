@@ -27,7 +27,7 @@ export const post = ({ image }: SchemaContext) =>
     summary: optionalText,
     createdAt: z.coerce.date(),
     publishedAt: z.coerce.date(),
-    draft: z.boolean().default(false),
+    draft: z.boolean(),
     ...describedPicture(image, 'thumbnail'),
     seo: seo(image),
     tags: z.array(reference('postTags')).default([]),

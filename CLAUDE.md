@@ -11,7 +11,9 @@ Souvent une personne **non développeuse** : répondre en français simple, prop
 - Code en anglais, **sans commentaire** sauf raison non déductible du code. Textes affichés et documentation en français.
 - Composants réutilisables dans `src/components/`, styles en Tailwind uniquement.
 - `main` = production. Pousser seulement avec accord ; le code passe par une pull request.
+- Avant de pousser, vérifier la CI : le dernier run de `main` doit être vert (sinon comprendre l'échec d'abord), et `npm run check` doit passer en local. Après le push, vérifier que la CI de la branche passe.
 - Dépôt public : aucun secret.
+- Ne pas déduire : pour toute question sur un outil ou une librairie (Sveltia, Astro…), chercher l'information fiable (documentation officielle, types, code source) avant d'affirmer, et citer la source.
 - Documentation mise à jour avec chaque développement (skill `livrer`).
 - Nouvelle librairie : dernière version stable (`npm view`), exceptions notées dans `docs/DAT.md`.
 - Commits co-signés `Co-Authored-By: Claude`, sans adresse e-mail.

@@ -25,10 +25,23 @@ collections:
     create: true
     slug: '{{title}}'
     identifier_field: title
+    summary: "{{draft | ternary('BROUILLON', 'Publié')}} · {{title}}"
+    table_columns:
+      - { field: "{{draft | ternary('🟠 Brouillon', '🟢 Publié')}}", label: Statut }
+      - title
+      - { field: publishedAt, label: Date affichée }
+    view_filters:
+      - { label: Brouillons, field: draft, pattern: true }
+      - { label: Publiés, field: draft, pattern: false }
     sortable_fields:
-      fields: [createdAt, title]
+      fields: [createdAt, title, draft]
       default: { field: createdAt, direction: descending }
     fields:
+      - name: draft
+        label: 'Brouillon : activé = article NON visible sur le site'
+        widget: boolean
+        default: true
+        hint: 'Désactiver ce bouton pour publier l’article, puis enregistrer.'
       - { name: title, label: Titre, widget: string, hint: Titre affiché }
       - { name: summary, label: Résumé, widget: text, required: false, hint: Deux ou trois phrases }
       - name: createdAt
@@ -39,11 +52,6 @@ collections:
         label: Date affichée
         widget: datetime
         hint: Date écrite sur l’article
-      - name: draft
-        label: Brouillon (non publié)
-        widget: boolean
-        default: true
-        hint: 'Activé : l’article n’est pas visible sur le site'
       - name: thumbnail
         label: Vignette
         widget: image
@@ -64,54 +72,38 @@ collections:
         multiple: true
         hint: Une ou plusieurs thématiques
       - name: seo
-        label: Référencement
-        widget: object
-        required: false
-        hint: 'Facultatif : ce que les moteurs de recherche et les réseaux sociaux affichent'
+        label: Référencement (Google et réseaux sociaux)
+        widget: seo
+        site_name: Mouvement Tilt
+        hint: 'Rien à faire : le titre, le résumé et l’image de l’article sont utilisés automatiquement. À remplir seulement pour changer ce qu’affichent Google et les réseaux sociaux.'
+        collapsed: false
         fields:
-          - name: title
-            label: Titre
-            widget: string
-            required: false
-            hint: Titre de l’onglet et des résultats de recherche ; 60 caractères au plus
-          - name: description
-            label: Description
-            widget: text
-            required: false
-            hint: Résumé affiché par les moteurs de recherche ; 160 caractères au plus
-          - name: video
-            label: Vidéo YouTube
-            fields:
-              - {
-                  name: title,
-                  label: Titre de la vidéo,
-                  widget: string,
-                  hint: Lu par les lecteurs d’écran,
-                }
-              - {
-                  name: url,
-                  label: Adresse de la vidéo,
-                  widget: string,
-                  hint: 'Adresse YouTube, commençant par https://',
-                }
-              - {
-                  name: poster,
-                  label: Image d’aperçu,
-                  widget: image,
-                  required: false,
-                  hint: Image affichée avant de lancer la vidéo,
-                }
-          - name: image
-            label: Image de partage
-            widget: image
-            required: false
-            hint: Image affichée quand l’adresse est partagée
-          - name: imageAlt
-            label: 'Image de partage : texte alternatif'
-            widget: string
-            required: false
-            hint: Décrire l’image ; laisser vide si elle est purement décorative
-        collapsed: true
+          - {
+              name: title,
+              label: Titre pour Google,
+              hint: 'Titre de l’onglet et des résultats de recherche',
+              fallback: title,
+            }
+          - {
+              name: description,
+              label: Description pour Google,
+              hint: Résumé affiché sous le titre dans les résultats de recherche,
+              fallback: summary,
+            }
+          - {
+              name: image,
+              label: Image de partage,
+              widget: image,
+              required: false,
+              hint: 'Image affichée quand l’adresse est partagée. Si vide : la vignette de l’article est utilisée.',
+            }
+          - {
+              name: imageAlt,
+              label: 'Image de partage : texte alternatif',
+              widget: string,
+              required: false,
+              hint: Décrire l’image ; laisser vide si elle est purement décorative,
+            }
       - name: blocks
         label: Contenu
         widget: list
@@ -174,32 +166,38 @@ collections:
     fields:
       - { name: title, label: Titre, widget: string, hint: Titre affiché }
       - name: seo
-        label: Référencement
-        widget: object
-        required: false
-        hint: 'Facultatif : ce que les moteurs de recherche et les réseaux sociaux affichent'
+        label: Référencement (Google et réseaux sociaux)
+        widget: seo
+        site_name: Mouvement Tilt
+        hint: 'Par défaut : le titre de la page, la description générale du site et aucune image de partage. À remplir pour les préciser.'
+        collapsed: false
         fields:
-          - name: title
-            label: Titre
-            widget: string
-            required: false
-            hint: Titre de l’onglet et des résultats de recherche ; 60 caractères au plus
-          - name: description
-            label: Description
-            widget: text
-            required: false
-            hint: Résumé affiché par les moteurs de recherche ; 160 caractères au plus
-          - name: image
-            label: Image de partage
-            widget: image
-            required: false
-            hint: Image affichée quand l’adresse est partagée
-          - name: imageAlt
-            label: 'Image de partage : texte alternatif'
-            widget: string
-            required: false
-            hint: Décrire l’image ; laisser vide si elle est purement décorative
-        collapsed: true
+          - {
+              name: title,
+              label: Titre pour Google,
+              hint: 'Titre de l’onglet et des résultats de recherche',
+              fallback: title,
+            }
+          - {
+              name: description,
+              label: Description pour Google,
+              hint: Résumé affiché sous le titre dans les résultats de recherche,
+              fallback: false,
+            }
+          - {
+              name: image,
+              label: Image de partage,
+              widget: image,
+              required: false,
+              hint: 'Image affichée quand l’adresse est partagée. Si vide : l’image générale du site est utilisée.',
+            }
+          - {
+              name: imageAlt,
+              label: 'Image de partage : texte alternatif',
+              widget: string,
+              required: false,
+              hint: Décrire l’image ; laisser vide si elle est purement décorative,
+            }
       - name: blocks
         label: Blocs
         widget: list
@@ -1102,22 +1100,24 @@ collections:
           - { name: title, label: Titre, widget: string, hint: Titre affiché }
           - { name: text, label: Texte, widget: markdown, hint: Texte affiché dans ce bloc }
           - name: seo
-            label: Référencement
-            widget: object
-            required: false
-            hint: 'Facultatif : ce que les moteurs de recherche et les réseaux sociaux affichent'
+            label: Référencement (Google et réseaux sociaux)
+            widget: seo
+            site_name: Mouvement Tilt
+            hint: 'Par défaut : titre « Blog » et description « Découvrez nos articles et actualités ». À remplir pour les changer.'
+            collapsed: false
             fields:
-              - name: title
-                label: Titre
-                widget: string
-                required: false
-                hint: Titre de l’onglet et des résultats de recherche ; 60 caractères au plus
-              - name: description
-                label: Description
-                widget: text
-                required: false
-                hint: Résumé affiché par les moteurs de recherche ; 160 caractères au plus
-            collapsed: true
+              - {
+                  name: title,
+                  label: Titre pour Google,
+                  hint: 'Titre de l’onglet et des résultats de recherche',
+                  fallback: false,
+                }
+              - {
+                  name: description,
+                  label: Description pour Google,
+                  hint: Résumé affiché sous le titre dans les résultats de recherche,
+                  fallback: false,
+                }
       - name: atlasApproach
         label: 'Atlas : démarche'
         file: src/content/settings/atlas-approach.json
@@ -1140,26 +1140,24 @@ collections:
               hint: Ne déclarer que ce qui a réellement été vérifié,
             }
           - name: seo
-            label: Référencement
-            widget: object
-            required: false
-            hint: 'Facultatif : ce que les moteurs de recherche et les réseaux sociaux affichent'
+            label: Référencement (Google et réseaux sociaux)
+            widget: seo
+            site_name: Mouvement Tilt
+            hint: 'Par défaut : le titre de la page et une description générale sur l’accessibilité. À remplir pour les changer.'
+            collapsed: false
             fields:
               - {
                   name: title,
-                  label: Titre,
-                  widget: string,
-                  required: false,
-                  hint: Titre de l’onglet et des résultats de recherche,
+                  label: Titre pour Google,
+                  hint: 'Titre de l’onglet et des résultats de recherche',
+                  fallback: title,
                 }
               - {
                   name: description,
-                  label: Description,
-                  widget: text,
-                  required: false,
-                  hint: Résumé affiché par les moteurs de recherche,
+                  label: Description pour Google,
+                  hint: Résumé affiché sous le titre dans les résultats de recherche,
+                  fallback: false,
                 }
-            collapsed: true
       - name: postPage
         label: Bas des articles
         file: src/content/settings/post-page.json
@@ -1259,22 +1257,24 @@ collections:
             widget: text
             hint: Texte de cette partie
           - name: seo
-            label: Référencement
-            widget: object
-            required: false
-            hint: 'Facultatif : ce que les moteurs de recherche et les réseaux sociaux affichent'
+            label: Référencement (Google et réseaux sociaux)
+            widget: seo
+            site_name: Mouvement Tilt
+            hint: 'Par défaut : le titre de la page et une description générale sur les membres. À remplir pour les changer.'
+            collapsed: false
             fields:
-              - name: title
-                label: Titre
-                widget: string
-                required: false
-                hint: Titre de l’onglet et des résultats de recherche ; 60 caractères au plus
-              - name: description
-                label: Description
-                widget: text
-                required: false
-                hint: Résumé affiché par les moteurs de recherche ; 160 caractères au plus
-            collapsed: true
+              - {
+                  name: title,
+                  label: Titre pour Google,
+                  hint: 'Titre de l’onglet et des résultats de recherche',
+                  fallback: title,
+                }
+              - {
+                  name: description,
+                  label: Description pour Google,
+                  hint: Résumé affiché sous le titre dans les résultats de recherche,
+                  fallback: false,
+                }
   - name: navigation
     label: 'Menus et bandeau'
     icon: menu
