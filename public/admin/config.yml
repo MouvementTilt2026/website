@@ -12,6 +12,7 @@ media_libraries:
   stock_assets: { providers: [] }
   default:
     config:
+      slugify_filename: true
       transformations:
         raster_image: { format: webp, quality: 82, width: 2560, height: 2560 }
         svg: { optimize: true }
@@ -23,7 +24,7 @@ collections:
     folder: src/content/posts
     format: json
     create: true
-    slug: '{{title}}'
+    slug: { template: '{{title}}', editable: [create] }
     identifier_field: title
     summary: "{{draft | ternary('BROUILLON', 'Publié')}} · {{title}}"
     table_columns:
