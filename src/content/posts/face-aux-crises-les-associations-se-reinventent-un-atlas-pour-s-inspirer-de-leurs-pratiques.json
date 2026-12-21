@@ -1,15 +1,19 @@
 {
+  "draft": false,
   "title": "Face aux crises, les associations se réinventent : un Atlas pour s'inspirer de leurs pratiques",
   "summary": "Subventions en baisse, publics fragilisés, équipes épuisées : face aux crises climatiques et sociales, les associations ne baissent pas les bras, elles se réinventent. Pour faire connaître leurs réponses, le Mouvement Tilt lance l'Atlas des pratiques associatives inspirantes. Cette ressource est née d'un Tour de France en van électrique et s'enrichira de nouvelles associations au fil du temps.",
   "createdAt": "2026-12-18T11:18:00",
   "publishedAt": "2026-12-18T11:18:00",
-  "draft": false,
   "thumbnail": "/src/assets/uploads/Bannière Articles Tilt.webp",
   "thumbnailAlt": "Retrouvez l'atlas des associations qui se transforment en ligne.",
   "tags": [
     "etudes-et-publications",
     "actualites"
   ],
+  "seo": {
+    "title": "Face aux crises, les associations se réinventent !",
+    "description": "Subventions en baisse, publics fragilisés, équipes épuisées : face aux crises climatiques et sociales, les associations se réinventent, découvrez comment dans l'Atlas !"
+  },
   "blocks": [
     {
       "type": "text",
